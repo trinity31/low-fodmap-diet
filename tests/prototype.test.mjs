@@ -8,7 +8,9 @@ const recommendation = readFileSync('lib/recommendation.ts', 'utf8');
 const aiRoute = readFileSync('app/api/ai-menu/route.ts', 'utf8');
 
 test('catalog contains the approved initial 10 menu recipes', () => {
-  const menuIds = [...catalog.matchAll(/id: '([^']+)'/g)].map((match) => match[1]).filter((id) => id.includes('-'));
+  const menuIds = [...catalog.split('export const menus: Menu[] = [')[1].matchAll(/^    id: '([^']+)'/gm)]
+    .map((match) => match[1])
+    .filter((id) => id.includes('-'));
   assert.equal(menuIds.length, 10);
   assert.match(catalog, /시금치 달걀 덮밥/);
   assert.match(catalog, /오이 달걀 메밀면/);

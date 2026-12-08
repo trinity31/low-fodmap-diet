@@ -1,6 +1,24 @@
-# 저포드맵 한 끼 추천 웹앱 프로토타입
+# 포드맵 · 저포드맵 한 끼 추천
 
-선택된 디자인 variant A의 모바일 하단 탭 구조를 반영한 Next.js App Router 소스입니다. 탭은 `메뉴 / 식품 분류 / 냉장고 / 즐겨찾기` 순서이며, 홈 역할의 메뉴 탭에서 `메뉴 3개 추천받기`를 가장 눈에 띄게 배치했습니다.
+Juice 디자인을 기존 Next.js 웹앱에 적용했습니다. 데스크톱에서는 상단 탐색과 3열 사진 카드를, 모바일에서는 하단 탐색과 1열 카드를 사용합니다. 민트색 추천 버튼, 파스텔 재료 태그, 레시피 팝업을 반영했습니다. 기존 10개 메뉴, 추천 규칙, 저장 형식은 유지합니다.
+
+## 실행
+
+```sh
+npm ci
+npm run dev
+```
+
+검사: `npm test`, `npm run typecheck`, `npm run build`. 실행 환경에서 Turbopack이 포트 생성 제한으로 실패하면 `npm run build -- --webpack`으로 검사할 수 있습니다.
+
+## 디자인 원본과 에셋
+
+- 원본: [Juice 디자인](https://designs.tryjuice.ai/h/Ojl3AwZ0ZO1RRvM6hsrroDjA_sCQmJR3PTFp9cLjDnE/design.html)
+- 수정하지 않은 HTML: `design/juice-original.html` (47,377 bytes)
+- 원본 SHA-256: `a3593eae3c4840cd4421cb378671049c733a872e1cb78f04261d431e5ec722f9`
+- 앱에 사용하는 이미지와 폰트는 `public/juice/`에 포함되어 외부 Juice 및 Google 서버에 의존하지 않습니다.
+- 폰트: Caveat 700, Noto Sans KR 400·700·900. OFL 라이선스 파일을 함께 포함합니다.
+- 사진은 디자인용 연출 이미지이며 기존 레시피와 정확히 일치하지 않을 수 있어 화면에 표시했습니다. 디자인의 검증 완료 문구와 식품 수치는 가져오지 않았습니다.
 
 ## 포함된 동작
 

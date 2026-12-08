@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>포드맵 — 나에게 맞는 저포드맵 한 끼</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #ffffff;
+      --bg-panel: #f5f3f4;
+      --bg-card: #f7f6f7;
+      --bg-menu: #f8f6f8;
+      --bg-pill: #f5f4f4;
+
+      --ink-primary: #171717;
+      --ink-title: #333333;
+      --ink-secondary: #777777;
+      --ink-muted: #888888;
+      --ink-subtle: #aaaaaa;
+      --ink-btn: #111111;
+
+      --hairline: #eeeeee;
+      --hairline-strong: #dddddd;
+
+      --mint-ribbon: #8de8d2;
+      --mint-panel: #8be9d3;
+      --mint-cta: #80edd0;
+      --mint-circle: #89ebd5;
+      --mint-soft: #edf7f3;
+
+      --pastel-mint: #c2f5e9;
+      --pastel-butter: #fbf5b4;
+      --pastel-sky: #c6e6f9;
+      --pastel-coral: #efc1c0;
+      --pastel-lavender: #d7dbfa;
+
+      --well-1: #eeede7;
+      --well-2: #e8e5de;
+
+      --radius-panel: 30px;
+      --radius-card: 24px;
+      --radius-pill: 25px;
+      --radius-btn: 50px;
+      --radius-img: 18px;
+
+      --shadow-card: 0 8px 16px rgba(0, 0, 0, 0.07);
+      --shadow-hover: 0 12px 24px rgba(0, 0, 0, 0.09);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--ink-primary);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.4;
+      min-height: 100vh;
+    }
+
+    button {
+      font-family: inherit;
+      border: none;
+      background: none;
+      cursor: pointer;
+      color: inherit;
+    }
+
+    /* Top App Navigation */
+    .app-header {
+      height: 84px;
+      border-bottom: 1px solid var(--hairline);
+      background: var(--bg-page);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .app-header-inner {
+      max-width: 1200px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .wordmark {
+      display: inline-flex;
+      align-items: baseline;
+      text-decoration: none;
+      color: var(--ink-primary);
+      user-select: none;
+    }
+
+    .wordmark-ko {
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: -1px;
+    }
+
+    .wordmark-accent {
+      font-family: 'Caveat', cursive;
+      font-size: 26px;
+      font-weight: 700;
+      display: inline-block;
+      transform: rotate(-8deg) translateY(-3px);
+      margin-left: 1px;
+    }
+
+    .app-nav {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-tab {
+      height: 44px;
+      padding: 0 20px;
+      border-radius: 40px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+
+    .nav-tab:hover {
+      background-color: var(--bg-panel);
+      color: var(--ink-primary);
+    }
+
+    .nav-tab.is-active {
+      background-color: var(--ink-primary);
+      color: #ffffff;
+    }
+
+    .nav-tab svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .header-status {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .status-pill {
+      height: 40px;
+      padding: 0 16px;
+      border-radius: 40px;
+      background-color: var(--bg-pill);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink-title);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background-color 160ms ease;
+    }
+
+    .status-pill:hover {
+      background-color: var(--pastel-mint);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--mint-cta);
+    }
+
+    /* Main App Container */
+    .app-main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 32px 72px;
+    }
+
+    .view-panel {
+      display: none;
+    }
+
+    .view-panel.is-active {
+      display: block;
+    }
+
+    /* Home Action Header */
+    .home-top {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+
+    .home-title-group h1 {
+      font-size: 36px;
+      font-weight: 900;
+      letter-spacing: -1.2px;
+      line-height: 1.25;
+      color: var(--ink-primary);
+    }
+
+    .home-title-group p {
+      margin-top: 8px;
+      font-size: 16px;
+      color: var(--ink-secondary);
+    }
+
+    .cta-recommend {
+      height: 60px;
+      padding: 0 28px;
+      border-radius: var(--radius-btn);
+      background-color: var(--mint-cta);
+      color: var(--ink-btn);
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: -0.3px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 8px 18px rgba(128, 237, 208, 0.35);
+      transition: transform 140ms ease, background-color 160ms ease;
+      flex-shrink: 0;
+    }
+
+    .cta-recommend:hover {
+      background-color: var(--mint-ribbon);
+    }
+
+    .cta-recommend:active {
+      transform: scale(0.97);
+    }
+
+    .cta-recommend svg {
+      width: 20px;
+      height: 20px;
+      transition: transform 240ms ease;
+    }
+
+    .cta-recommend:hover svg {
+      transform: rotate(35deg);
+    }
+
+    /* Filter Bar Panel */
+    .filter-panel {
+      background-color: var(--bg-panel);
+      border-radius: var(--radius-panel);
+      padding: 20px 26px;
+      margin-bottom: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .filter-modes {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .filter-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      margin-right: 6px;
+    }
+
+    .mode-btn {
+      height: 40px;
+      padding: 0 18px;
+      border-radius: var(--radius-pill);
+      background-color: #ffffff;
+      color: var(--ink-title);
+      font-size: 14px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: background-color 160ms ease, color 160ms ease, transform 120ms ease;
+    }
+
+    .mode-btn:hover {
+      background-color: var(--mint-soft);
+    }
+
+    .mode-btn.is-active {
+      background-color: var(--ink-primary);
+      color: #ffffff;
+    }
+
+    .mode-btn svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .active-ingredients {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ing-pill {
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--ink-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .ing-mint { background-color: var(--pastel-mint); }
+    .ing-butter { background-color: var(--pastel-butter); }
+    .ing-sky { background-color: var(--pastel-sky); }
+    .ing-coral { background-color: var(--pastel-coral); }
+    .ing-lavender { background-color: var(--pastel-lavender); }
+
+    /* 3-Column Meal Recommendation Grid */
+    .meal-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .meal-card {
+      background-color: var(--bg-menu);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      transition: transform 200ms ease, box-shadow 200ms ease, background-color 200ms ease;
+      cursor: pointer;
+    }
+
+    .meal-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+      background-color: #ffffff;
+    }
+
+    .meal-card-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background-color: var(--well-1);
+      overflow: hidden;
+    }
+
+    .meal-card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 420ms ease;
+    }
+
+    .meal-card:hover .meal-card-media img {
+      transform: scale(1.03);
+    }
+
+    .fav-btn {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.92);
+      color: var(--ink-title);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+      transition: transform 140ms ease, background-color 160ms ease, color 160ms ease;
+      z-index: 2;
+    }
+
+    .fav-btn:hover {
+      transform: scale(1.06);
+      background-color: #ffffff;
+    }
+
+    .fav-btn.is-saved {
+      color: #e05252;
+    }
+
+    .fav-btn.is-saved svg {
+      fill: #e05252;
+      stroke: #e05252;
+    }
+
+    .fav-btn svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    .match-badge {
+      position: absolute;
+      bottom: 12px;
+      left: 14px;
+      padding: 5px 12px;
+      border-radius: 20px;
+      background-color: rgba(255, 255, 255, 0.94);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .meal-card-body {
+      padding: 20px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .meal-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+    }
+
+    .meal-title {
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      color: var(--ink-primary);
+      margin-bottom: 6px;
+    }
+
+    .meal-desc {
+      font-size: 14px;
+      color: var(--ink-secondary);
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    .meal-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .meal-tag {
+      padding: 5px 11px;
+      border-radius: 16px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    /* Secondary Views (Food Classification, Fridge, Favorites) */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+
+    .section-header h2 {
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: -0.8px;
+    }
+
+    .search-box {
+      width: 320px;
+      height: 46px;
+      background-color: var(--bg-panel);
+      border-radius: 40px;
+      padding: 0 8px 0 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .search-box input {
+      border: none;
+      background: none;
+      outline: none;
+      font-family: inherit;
+      font-size: 15px;
+      color: var(--ink-primary);
+      flex: 1;
+    }
+
+    .search-box input::placeholder {
+      color: var(--ink-muted);
+    }
+
+    .search-circle {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background-color: var(--mint-circle);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-primary);
+    }
+
+    .search-circle svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .fodmap-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .fodmap-row {
+      background-color: var(--bg-card);
+      border-radius: 22px;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .fodmap-name {
+      font-size: 16px;
+      font-weight: 900;
+      margin-bottom: 3px;
+    }
+
+    .fodmap-portion {
+      font-size: 14px;
+      color: var(--ink-secondary);
+    }
+
+    .fodmap-badge {
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .badge-low { background-color: var(--pastel-mint); color: var(--ink-primary); }
+    .badge-mid { background-color: var(--pastel-butter); color: var(--ink-primary); }
+    .badge-high { background-color: var(--pastel-coral); color: var(--ink-primary); }
+
+    /* Fridge / Favorites Ingredient Chips */
+    .chip-board {
+      background-color: var(--bg-panel);
+      border-radius: var(--radius-panel);
+      padding: 26px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .toggle-chip {
+      height: 44px;
+      padding: 0 20px;
+      border-radius: var(--radius-pill);
+      background-color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    .toggle-chip.is-checked {
+      background-color: var(--pastel-mint);
+      color: var(--ink-primary);
+      font-weight: 900;
+    }
+
+    .toggle-chip.is-fav {
+      background-color: var(--pastel-butter);
+      color: var(--ink-primary);
+      font-weight: 900;
+    }
+
+    /* Recipe Detail Drawer / Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 23, 23, 0.36);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .recipe-modal {
+      width: 100%;
+      max-width: 720px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background-color: #ffffff;
+      border-radius: var(--radius-panel);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.16);
+    }
+
+    .modal-hero {
+      position: relative;
+      height: 260px;
+      background-color: var(--well-2);
+    }
+
+    .modal-hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.94);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-primary);
+    }
+
+    .modal-body {
+      padding: 28px 32px 34px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .modal-head h2 {
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: -0.7px;
+    }
+
+    .modal-sub {
+      font-size: 14px;
+      color: var(--ink-secondary);
+      margin-top: 4px;
+    }
+
+    .modal-fav-pill {
+      height: 40px;
+      padding: 0 16px;
+      border-radius: 40px;
+      background-color: var(--bg-panel);
+      font-size: 14px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .modal-fav-pill.is-saved {
+      background-color: var(--pastel-coral);
+      color: var(--ink-primary);
+    }
+
+    .recipe-section-title {
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--ink-primary);
+      margin: 22px 0 12px;
+    }
+
+    .recipe-ing-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .recipe-steps {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .recipe-steps li {
+      background-color: var(--bg-card);
+      border-radius: 16px;
+      padding: 14px 18px;
+      font-size: 15px;
+      line-height: 1.55;
+      display: flex;
+      gap: 12px;
+    }
+
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background-color: var(--pastel-mint);
+      font-size: 13px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    @media (max-width: 1024px) {
+      .meal-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .fodmap-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .app-header-inner {
+        padding: 0 16px;
+      }
+      .app-main {
+        padding: 24px 16px 56px;
+      }
+      .home-top {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .meal-grid {
+        grid-template-columns: 1fr;
+      }
+      .header-status {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="app-header-inner">
+      <a href="#home" class="wordmark" aria-label="포드맵 홈">
+        <span class="wordmark-ko">포드</span><span class="wordmark-accent">맵</span>
+      </a>
+
+      <nav class="app-nav" aria-label="주요 메뉴">
+        <button class="nav-tab is-active" data-view="home" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+          홈
+        </button>
+        <button class="nav-tab" data-view="foods" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
+          식품 분류
+        </button>
+        <button class="nav-tab" data-view="fridge" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><line x1="5" y1="10" x2="19" y2="10"/><line x1="9" y1="6.5" x2="9" y2="7.5"/><line x1="9" y1="13.5" x2="9" y2="15.5"/></svg>
+          냉장고
+        </button>
+        <button class="nav-tab" data-view="favorites" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.7-7.5-10.2A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.9c0 5.5-7.5 10.2-7.5 10.2z"/></svg>
+          즐겨찾기
+        </button>
+      </nav>
+
+      <div class="header-status">
+        <button class="status-pill" id="quickFridgeBtn" type="button">
+          <span class="status-dot"></span>
+          냉장고 재료 <span id="fridgeCountBadge">5</span>개
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <!-- HOME VIEW -->
+    <section id="view-home" class="view-panel is-active" aria-label="오늘의 메뉴 추천">
+      <div class="home-top">
+        <div class="home-title-group">
+          <h1>오늘의 저포드맵 한 끼</h1>
+          <p>속 편한 한국 식재료로 고른 1인분 추천 메뉴 3가지</p>
+        </div>
+        <button class="cta-recommend" id="recommendBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          바로 메뉴 추천받기
+        </button>
+      </div>
+
+      <div class="filter-panel">
+        <div class="filter-modes" role="group" aria-label="재료 필터 선택">
+          <span class="filter-label">재료 필터</span>
+          <button class="mode-btn is-active" data-filter="all" type="button">전체 추천</button>
+          <button class="mode-btn" data-filter="fridge" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><line x1="5" y1="10" x2="19" y2="10"/></svg>
+            냉장고 재료
+          </button>
+          <button class="mode-btn" data-filter="fav" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.7-7.5-10.2A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.9c0 5.5-7.5 10.2-7.5 10.2z"/></svg>
+            좋아하는 재료
+          </button>
+        </div>
+
+        <div class="active-ingredients" id="activeFilterPills" aria-live="polite">
+          <span class="ing-pill ing-mint">두부</span>
+          <span class="ing-pill ing-butter">달걀</span>
+          <span class="ing-pill ing-sky">닭가슴살</span>
+          <span class="ing-pill ing-coral">당근</span>
+          <span class="ing-pill ing-lavender">시금치</span>
+        </div>
+      </div>
+
+      <div class="meal-grid" id="mealGrid">
+        <!-- Populated by JS, with initial SSR fallback below -->
+        <article class="meal-card" data-id="1">
+          <div class="meal-card-media">
+            <img src="https://tryjuice.ai/api/photos/fc860ae4-c9a2-468e-9992-7cca872b7cc8/0.jpg" data-img="2" alt="부드러운 연두부 달걀 덮밥 한 그릇" />
+            <button class="fav-btn" type="button" aria-label="즐겨찾기 추가">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.7-7.5-10.2A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.9c0 5.5-7.5 10.2-7.5 10.2z"/></svg>
+            </button>
+          </div>
+          <div class="meal-card-body">
+            <div class="meal-meta"><span>1인분 · 15분</span><span>저포드맵 검증</span></div>
+            <h3 class="meal-title">연두부 달걀 덮밥</h3>
+            <p class="meal-desc">마늘·양파 없이 대파 초록 부분과 간장으로 감칠맛을 낸 부드러운 한 그릇</p>
+            <div class="meal-tags">
+              <span class="meal-tag ing-mint">두부</span>
+              <span class="meal-tag ing-butter">달걀</span>
+              <span class="meal-tag ing-sky">쌀밥</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="meal-card" data-id="2">
+          <div class="meal-card-media">
+            <img src="https://tryjuice.ai/api/photos/fc860ae4-c9a2-468e-9992-7cca872b7cc8/1.jpg" data-img="1" alt="닭가슴살 시금치 참깨 샐러드" />
+            <button class="fav-btn is-saved" type="button" aria-label="즐겨찾기 해제">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.7-7.5-10.2A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.9c0 5.5-7.5 10.2-7.5 10.2z"/></svg>
+            </button>
+          </div>
+          <div class="meal-card-body">
+            <div class="meal-meta"><span>1인분 · 10분</span><span>저포드맵 검증</span></div>
+            <h3 class="meal-title">닭가슴살 시금치 샐러드</h3>
+            <p class="meal-desc">어린 시금치와 당근 채, 들기름 드레싱으로 가볍게 즐기는 단백질 식사</p>
+            <div class="meal-tags">
+              <span class="meal-tag ing-sky">닭가슴살</span>
+              <span class="meal-tag ing-lavender">시금치</span>
+              <span class="meal-tag ing-coral">당근</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="meal-card" data-id="3">
+          <div class="meal-card-media">
+            <img src="https://tryjuice.ai/api/photos/fc860ae4-c9a2-468e-9992-7cca872b7cc8/2.jpg" data-img="1" alt="소고기 무국과 현미밥" />
+            <button class="fav-btn" type="button" aria-label="즐겨찾기 추가">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.7-7.5-10.2A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.9c0 5.5-7.5 10.2-7.5 10.2z"/></svg>
+            </button>
+          </div>
+          <div class="meal-card-body">
+            <div class="meal-meta"><span>1인분 · 25분</span><span>저포드맵 검증</span></div>
+            <h3 class="meal-title">맑은 소고기 무국</h3>
+            <p class="meal-desc">다진 마늘 대신 생강 한 조각으로 깔끔하게 끓여낸 속 편한 국물 요리</p>
+            <div class="meal-tags">
+              <span class="meal-tag ing-mint">소고기</span>
+              <span class="meal-tag ing-sky">무</span>
+              <span class="meal-tag ing-butter">대파 초록잎</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- FOOD CLASSIFICATION VIEW -->
+    <section id="view-foods" class="view-panel" aria-label="식품 포드맵 분류">
+      <div class="section-header">
+        <h2>식품 포드맵 분류</h2>
+        <div class="search-box">
+          <input type="text" id="foodSearchInput" placeholder="식품을 검색하세요 (예: 양파, 무, 두부)" />
+          <span class="search-circle" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </span>
+        </div>
+      </div>
+      <div class="fodmap-grid" id="fodmapGrid"></div>
+    </section>
+
+    <!-- FRIDGE VIEW -->
+    <section id="view-fridge" class="view-panel" aria-label="냉장고 보유 재료">
+      <div class="section-header">
+        <h2>냉장고 보유 재료</h2>
+      </div>
+      <div class="chip-board" id="fridgeBoard"></div>
+    </section>
+
+    <!-- FAVORITES VIEW -->
+    <section id="view-favorites" class="view-panel" aria-label="즐겨찾기">
+      <div class="section-header">
+        <h2>좋아하는 재료</h2>
+      </div>
+      <div class="chip-board" id="favIngBoard" style="margin-bottom: 36px;"></div>
+
+      <div class="section-header">
+        <h2>저장한 메뉴·레시피</h2>
+      </div>
+      <div class="meal-grid" id="savedMealGrid"></div>
+    </section>
+  </main>
+
+  <!-- 1-Serving Recipe Detail Modal -->
+  <div class="modal-backdrop" id="recipeModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="recipe-modal">
+      <div class="modal-hero">
+        <img id="modalImg" src="https://tryjuice.ai/api/photos/fc860ae4-c9a2-468e-9992-7cca872b7cc8/3.jpg" data-img="2" alt="" />
+        <button class="modal-close" id="modalCloseBtn" type="button" aria-label="닫기">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-head">
+          <div>
+            <h2 id="modalTitle">연두부 달걀 덮밥</h2>
+            <p class="modal-sub" id="modalMeta">1인분 · 조리 15분 · 저포드맵</p>
+          </div>
+          <button class="modal-fav-pill" id="modalFavBtn" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.7-7.5-10.2A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.9c0 5.5-7.5 10.2-7.5 10.2z"/></svg>
+            <span id="modalFavText">즐겨찾기</span>
+          </button>
+        </div>
+
+        <div class="recipe-section-title">1인분 재료 (저포드맵 안전 섭취량)</div>
+        <div class="recipe-ing-list" id="modalIngList"></div>
+
+        <div class="recipe-section-title">만드는 법</div>
+        <ol class="recipe-steps" id="modalSteps"></ol>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const RECIPES = [
+      {
+        id: 1,
+        title: "연두부 달걀 덮밥",
+        time: "15분",
+        desc: "마늘·양파 없이 대파 초록 부분과 간장으로 감칠맛을 낸 부드러운 한 그릇",
+        img: "https://tryjuice.ai/api/photos/fc860ae4-c9a2-468e-9992-7cca872b7cc8/0.jpg",
+        mainIngredients: ["두부", "달걀", "쌀밥"],
+        portions: ["연두부 150g", "달걀 2개", "쌀밥 1공기", "대파 초록잎 20g", "저염 간장 1큰술", "참기름 1작은술"],
+        steps: [
+          "대파는 포드맵이 낮은 초록 부분만 송송 썰어 준비합니다.",
+          "팬에 물 3큰술과 간장을 넣고 끓으면 깍둑 썬 연두부를 넣습니다.",
+          "풀어둔 달걀을 가장자리로 천천히 붓고 반숙이 될 때까지 익힙니다.",
+          "따뜻한 쌀밥 위에 올리고 참기름과 대파를 뿌려 완성합니다."
+        ]
+      },
+      {
+        id: 2,
+        title: "닭가슴살 시금치 샐러드",
+        time: "10분",
+        desc: "어린 시금치와 당근 채, 들기름 드레싱으로 가볍게 즐기는 단백질 식사",
+        img: "https://tryjuice.ai/api/photos/fc860ae4-c9a2-468e-9992-7cca872b7cc8/1.jpg",
+        mainIngredients: ["닭가슴살", "시금치", "당근"],
+        portions: ["닭가슴살 120g", "어린 시금치 60g", "당근 40g", "들기름 1큰술", "레몬즙 1작은술"],
+        steps: [
+          "삶은 닭가슴살을 한입 크기로 결대로 찢어줍니다.",
+          "깨끗이 씻은 어린 시금치와 가늘게 채 썬 당근을 볼에 담습니다.",
+          "들기름, 레몬즙, 소금 한 꼬집을 섞어 드레싱을 만듭니다.",
+          "재료를 가볍게 버무려 접시에 담아냅니다."
+        ]
+      },
+      {
+        id: 3,
+        title: "맑은 소고기 무국",
+        time: "25분",
+        desc: "다진 마늘 대신 생강 한 조각으로 깔끔하게 끓여낸 속 편한 국물 요리",
+        img: "https://tryjuice.ai/api/photos/fc860ae4-c9a2-468e-9992-7cca872b7cc8/2.jpg",
+        mainIngredients: ["소고기", "무", "대파 초록잎"],
+        portions: ["소고기 양지 100g", "무 120g", "대파 초록잎 15g", "국간장 1큰술", "참기름 1작은술"],
+        steps: [
+          "무는 나박하게 썰고 소고기는 키친타월로 핏물을 닦아줍니다.",
+          "냄비에 참기름을 두르고 소고기와 무를 중불에서 2분간 볶습니다.",
+          "물 500ml를 붓고 15분간 끓인 뒤 국간장으로 간을 맞춥니다.",
+          "대파 초록잎을 넣고 한소끔 더 끓여 마무리합니다."
+        ]
+      },
+      {
+        id: 4,
+        title: "감자 애호박 계란국",
+        time: "15분",
+        desc: "속이 예민한 아침에도 부담 없이 먹을 수 있는 담백한 1인분 국",
+        img: "https://tryjuice.ai/api/photos/fc860ae4-c9a2-468e-9992-7cca872b7cc8/4.jpg",
+        mainIngredients: ["감자", "애호박", "달걀"],
+        portions: ["감자 1개(100g)", "애호박 65g", "달걀 1개", "멸치 육수 450ml", "소금 약간"],
+        steps: [
+          "감자는 반달 모양으로 얇게 썰고 애호박은 65g 이하로 썰어줍니다.",
+          "멸치 육수가 끓으면 감자를 먼저 넣고 6분간 익힙니다.",
+          "애호박을 넣고 2분 뒤 풀어둔 달걀을 둘러 넣습니다.",
+          "소금으로 간을 맞추고 불을 끕니다."
+        ]
+      },
+      {
+        id: 5,
+        title: "연어 아보카도 쌀밥 볼",
+        time: "12분",
+        desc: "구운 연어와 저포드맵 분량의 아보카도를 곁들인 고소한 덮밥",
+        img: "https://tryjuice.ai/api/photos/fc860ae4-c9a2-468e-9992-7cca872b7cc8/5.jpg",
+        mainIngredients: ["연어", "쌀밥", "오이"],
+        portions: ["생연어 120g", "쌀밥 1공기", "오이 50g", "아보카도 30g(1/8개)", "간장 1작은술"],
+        steps: [
+          "연어에 소금, 후추를 살짝 뿌려 팬에 노릇하게 굽습니다.",
+          "오이는 얇게 썰고 아보카도는 안전 섭취량인 30g만 슬라이스합니다.",
+          "그릇에 쌀밥을 담고 구운 연어와 채소를 올립니다.",
+          "간장을 살짝 둘러 완성합니다."
+        ]
+      },
+      {
+        id: 6,
+        title: "두부 시금치 된장무침",
+        time: "10분",
+        desc: "마늘 없이 구수하게 무쳐내 밥과 잘 어울리는 저포드맵 반찬 한 끼",
+        img: "https://tryjuice.ai/api/photos/fc860ae4-c9a2-468e-9992-7cca872b7cc8/6.jpg",
+        mainIngredients: ["두부", "시금치"],
+        portions: ["단단한 두부 150g", "시금치 75g", "된장 1작은술", "참기름 1작은술", "깨소금 약간"],
+        steps: [
+          "시금치는 끓는 물에 30초 데친 뒤 찬물에 헹궈 물기를 짭니다.",
+          "두부는 면보로 물기를 짜며 곱게 으깹니다.",
+          "볼에 두부, 시금치, 된장, 참기름을 넣고 조물조물 무칩니다.",
+          "접시에 담고 깨소금을 뿌려 완성합니다."
+        ]
+      },
+      {
+        id: 7,
+        title: "닭안심 당근 볶음밥",
+        time: "15분",
+        desc: "양파 대신 당근과 애호박으로 단맛을 살린 깔끔한 1인분 볶음밥",
+        img: "https://tryjuice.ai/api/photos/fc860ae4-c9a2-468e-9992-7cca872b7cc8/7.jpg",
+        mainIngredients: ["닭가슴살", "당근", "달걀", "쌀밥"],
+        portions: ["닭가슴살 100g", "당근 50g", "달걀 1개", "쌀밥 1공기", "굴소스 1작은술"],
+        steps: [
+          "닭가슴살과 당근을 잘게 다져 준비합니다.",
+          "팬에 기름을 두르고 달걀 스크램블을 먼저 만들어 덜어둡니다.",
+          "닭가슴살과 당근을 볶다가 밥과 굴소스를 넣고 센 불에 볶습니다.",
+          "달걀을 다시 넣고 고루 섞어 완성합니다."
+        ]
+      },
+      {
+        id: 8,
+        title: "오이 참치 쌀국수 비빔면",
+        time: "12분",
+        desc: "밀가루 대신 100% 쌀국수 면을 사용해 속이 편안한 새콤 비빔면",
+        img: "https://tryjuice.ai/api/photos/fc860ae4-c9a2-468e-9992-7cca872b7cc8/8.jpg",
+        mainIngredients: ["쌀국수", "오이", "참치"],
+        portions: ["쌀국수 건면 80g", "오이 60g", "기름 뺀 참치 80g", "간장 1큰술", "식초 1큰술"],
+        steps: [
+          "쌀국수 면을 삶아 찬물에 헹궈 물기를 뺍니다.",
+          "오이는 가늘게 채 썰고 참치는 기름을 꽉 짜둡니다.",
+          "간장, 식초, 설탕 1작은술, 참기름을 섞어 소스를 만듭니다.",
+          "면 위에 재료를 올리고 소스를 부어 비벼 먹습니다."
+        ]
+      },
+      {
+        id: 9,
+        title: "부드러운 감자 당근 스프",
+        time: "20분",
+        desc: "유당 없는 락토프리 우유로 끓여 유당불내증에도 안전한 따뜻한 스프",
+        img: "https://tryjuice.ai/api/photos/fc860ae4-c9a2-468e-9992-7cca872b7cc8/9.jpg",
+        mainIngredients: ["감자", "당근", "락토프리 우유"],
+        portions: ["감자 120g", "당근 80g", "락토프리 우유 200ml", "버터 1작은술", "소금 약간"],
+        steps: [
+          "감자와 당근을 얇게 썰어 버터에 가볍게 볶습니다.",
+          "물 150ml를 넣고 채소가 푹 무를 때까지 끓입니다.",
+          "핸드블렌더로 곱게 간 뒤 락토프리 우유를 붓고 약불에 데웁니다.",
+          "소금과 후추로 간을 맞춰 완성합니다."
+        ]
+      },
+      {
+        id: 10,
+        title: "소고기 오이 비빔밥",
+        time: "15분",
+        desc: "고추장 대신 간장 들기름 양념으로 자극 없이 즐기는 담백한 비빔밥",
+        img: "https://tryjuice.ai/api/photos/fc860ae4-c9a2-468e-9992-7cca872b7cc8/10.jpg",
+        mainIngredients: ["소고기", "오이", "당근", "쌀밥"],
+        portions: ["소고기 다짐육 90g", "오이 50g", "당근 40g", "쌀밥 1공기", "들기름 1큰술"],
+        steps: [
+          "소고기 다짐육에 간장 1작은술을 넣고 팬에 볶아줍니다.",
+          "오이와 당근은 채 썰어 소금에 살짝 절였다가 물기를 뺍니다.",
+          "그릇에 밥을 담고 볶은 소고기와 채소를 돌려 담습니다.",
+          "들기름과 간장을 취향껏 둘러 비벼 먹습니다."
+        ]
+      }
+    ];
+
+    const ALL_INGREDIENTS = ["두부", "달걀", "닭가슴살", "당근", "시금치", "소고기", "무", "감자", "애호박", "오이", "연어", "쌀밥"];
+
+    const FODMAP_FOODS = [
+      { name: "두부 (단단한 두부)", portion: "1회 170g 이하 안전", level: "low", label: "저포드맵" },
+      { name: "달걀", portion: "자유롭게 섭취 가능", level: "low", label: "저포드맵" },
+      { name: "당근", portion: "1회 75g 이상 안전", level: "low", label: "저포드맵" },
+      { name: "무", portion: "1회 75g 이하 안전", level: "low", label: "저포드맵" },
+      { name: "대파 (초록 잎)", portion: "초록 부분만 섭취 안전", level: "low", label: "저포드맵" },
+      { name: "애호박", portion: "1회 65g 이하 안전", level: "mid", label: "적정량 주의" },
+      { name: "양파", portion: "소량에도 증상 유발 가능", level: "high", label: "고포드맵" },
+      { name: "마늘", portion: "프럭탄 함량 높음", level: "high", label: "고포드맵" }
+    ];
+
+    const PASTELS = ["ing-mint", "ing-butter", "ing-sky", "ing-coral", "ing-lavender"];
+
+    const state = {
+      activeView: "home",
+      filterMode: "all", // 'all' | 'fridge' | 'fav'
+      fridge: new Set(["두부", "달걀", "닭가슴살", "당근", "시금치"]),
+      favIngredients: new Set(["두부", "소고기", "연어", "감자"]),
+      savedMeals: new Set([2]),
+      currentMeals: [RECIPES[0], RECIPES[1], RECIPES[2]],
+      modalMealId: null
+    };
+
+    function pickMeals() {
+      let pool = [...RECIPES];
+      let matchedIds = new Set();
+
+      if (state.filterMode === "fridge" || state.filterMode === "fav") {
+        const targetSet = state.filterMode === "fridge" ? state.fridge : state.favIngredients;
+        const matched = pool.filter(r => r.mainIngredients.some(i => targetSet.has(i)));
+        matched.forEach(m => matchedIds.add(m.id));
+        const shuffledMatched = matched.sort(() => Math.random() - 0.5);
+
+        if (shuffledMatched.length >= 3) {
+          state.currentMeals = shuffledMatched.slice(0, 3);
+        } else {
+          const rest = pool.filter(r => !matchedIds.has(r.id)).sort(() => Math.random() - 0.5);
+          state.currentMeals = [...shuffledMatched, ...rest].slice(0, 3);
+        }
+      } else {
+        state.currentMeals = pool.sort(() => Math.random() - 0.5).slice(0, 3);
+      }
+      renderMeals();
+    }
+
+    function renderFilterPills() {
+      const container = document.getElementById("activeFilterPills");
+      let list = [];
+      if (state.filterMode === "fridge") list = Array.from(state.fridge);
+      else if (state.filterMode === "fav") list = Array.from(state.favIngredients);
+      else list = ["두부", "달걀", "닭가슴살", "당근", "시금치"];
+
+      if (list.length === 0) {
+        container.innerHTML = `<span style="font-size:13px;color:var(--ink-muted);">등록된 재료가 없습니다</span>`;
+        return;
+      }
+
+      container.innerHTML = list.slice(0, 6).map((ing, idx) =>
+        `<span class="ing-pill ${PASTELS[idx % PASTELS.length]}">${ing}</span>`
+      ).join("");
+    }
+
+    function createMealCardHTML(meal) {
+      const isSaved = state.savedMeals.has(meal.id);
+      const targetSet = state.filterMode === "fridge" ? state.fridge : (state.filterMode === "fav" ? state.favIngredients : null);
+      const matchedIng = targetSet ? meal.mainIngredients.find(i => targetSet.has(i)) : null;
+
+      return `
+        <article class="meal-card" data-id="${meal.id}">
+          <div class="meal-card-media">
+            <img src="${meal.img}" data-img="1" alt="${meal.title}" />
+            ${matchedIng ? `<span class="match-badge">${matchedIng} 포함</span>` : ""}
+            <button class="fav-btn ${isSaved ? "is-saved" : ""}" data-fav-id="${meal.id}" type="button" aria-label="즐겨찾기">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.7-7.5-10.2A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.9c0 5.5-7.5 10.2-7.5 10.2z"/></svg>
+            </button>
+          </div>
+          <div class="meal-card-body">
+            <div class="meal-meta"><span>1인분 · ${meal.time}</span><span>저포드맵 검증</span></div>
+            <h3 class="meal-title">${meal.title}</h3>
+            <p class="meal-desc">${meal.desc}</p>
+            <div class="meal-tags">
+              ${meal.mainIngredients.map((ing, idx) => `<span class="meal-tag ${PASTELS[idx % PASTELS.length]}">${ing}</span>`).join("")}
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderMeals() {
+      const grid = document.getElementById("mealGrid");
+      grid.innerHTML = state.currentMeals.map(createMealCardHTML).join("");
+      renderSavedMeals();
+    }
+
+    function renderSavedMeals() {
+      const grid = document.getElementById("savedMealGrid");
+      const saved = RECIPES.filter(r => state.savedMeals.has(r.id));
+      if (saved.length === 0) {
+        grid.innerHTML = `<p style="color:var(--ink-muted);font-size:15px;">저장한 메뉴가 아직 없습니다. 추천 카드의 하트를 눌러 저장해 보세요.</p>`;
+        return;
+      }
+      grid.innerHTML = saved.map(createMealCardHTML).join("");
+    }
+
+    function renderFoods(query = "") {
+      const grid = document.getElementById("fodmapGrid");
+      const q = query.trim();
+      const items = q ? FODMAP_FOODS.filter(f => f.name.includes(q)) : FODMAP_FOODS;
+      grid.innerHTML = items.map(f => `
+        <div class="fodmap-row">
+          <div>
+            <div class="fodmap-name">${f.name}</div>
+            <div class="fodmap-portion">${f.portion}</div>
+          </div>
+          <span class="fodmap-badge badge-${f.level}">${f.label}</span>
+        </div>
+      `).join("");
+    }
+
+    function renderIngredientBoards() {
+      document.getElementById("fridgeCountBadge").textContent = state.fridge.size;
+
+      document.getElementById("fridgeBoard").innerHTML = ALL_INGREDIENTS.map(ing => `
+        <button class="toggle-chip ${state.fridge.has(ing) ? "is-checked" : ""}" data-fridge-ing="${ing}" type="button">
+          ${state.fridge.has(ing) ? "✓ " : ""}${ing}
+        </button>
+      `).join("");
+
+      document.getElementById("favIngBoard").innerHTML = ALL_INGREDIENTS.map(ing => `
+        <button class="toggle-chip ${state.favIngredients.has(ing) ? "is-fav" : ""}" data-fav-ing="${ing}" type="button">
+          ${state.favIngredients.has(ing) ? "♥ " : ""}${ing}
+        </button>
+      `).join("");
+    }
+
+    function openRecipeModal(id) {
+      const meal = RECIPES.find(r => r.id === id);
+      if (!meal) return;
+      state.modalMealId = id;
+      document.getElementById("modalImg").src = meal.img;
+      document.getElementById("modalImg").alt = meal.title;
+      document.getElementById("modalTitle").textContent = meal.title;
+      document.getElementById("modalMeta").textContent = `1인분 · 조리 ${meal.time} · 저포드맵`;
+      document.getElementById("modalIngList").innerHTML = meal.portions.map((p, idx) =>
+        `<span class="ing-pill ${PASTELS[idx % PASTELS.length]}">${p}</span>`
+      ).join("");
+      document.getElementById("modalSteps").innerHTML = meal.steps.map((s, idx) =>
+        `<li><span class="step-num">${idx + 1}</span><span>${s}</span></li>`
+      ).join("");
+      syncModalFavBtn();
+      document.getElementById("recipeModal").classList.add("is-open");
+    }
+
+    function syncModalFavBtn() {
+      const btn = document.getElementById("modalFavBtn");
+      const text = document.getElementById("modalFavText");
+      const saved = state.savedMeals.has(state.modalMealId);
+      btn.classList.toggle("is-saved", saved);
+      text.textContent = saved ? "저장됨" : "즐겨찾기";
+    }
+
+    function toggleSaveMeal(id) {
+      if (state.savedMeals.has(id)) state.savedMeals.delete(id);
+      else state.savedMeals.add(id);
+      renderMeals();
+      if (state.modalMealId === id) syncModalFavBtn();
+    }
+
+    function switchView(view) {
+      state.activeView = view;
+      document.querySelectorAll(".nav-tab").forEach(btn => {
+        btn.classList.toggle("is-active", btn.dataset.view === view);
+      });
+      document.querySelectorAll(".view-panel").forEach(panel => {
+        panel.classList.toggle("is-active", panel.id === `view-${view}`);
+      });
+    }
+
+    // Event Listeners
+    document.querySelectorAll(".nav-tab").forEach(btn => {
+      btn.addEventListener("click", () => switchView(btn.dataset.view));
+    });
+
+    document.getElementById("quickFridgeBtn").addEventListener("click", () => switchView("fridge"));
+
+    document.getElementById("recommendBtn").addEventListener("click", pickMeals);
+
+    document.querySelectorAll(".mode-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.filterMode = btn.dataset.filter;
+        document.querySelectorAll(".mode-btn").forEach(b => b.classList.toggle("is-active", b === btn));
+        renderFilterPills();
+        pickMeals();
+      });
+    });
+
+    document.addEventListener("click", e => {
+      const favBtn = e.target.closest("[data-fav-id]");
+      if (favBtn) {
+        e.stopPropagation();
+        toggleSaveMeal(Number(favBtn.dataset.favId));
+        return;
+      }
+
+      const card = e.target.closest(".meal-card");
+      if (card) {
+        openRecipeModal(Number(card.dataset.id));
+        return;
+      }
+
+      const fridgeBtn = e.target.closest("[data-fridge-ing]");
+      if (fridgeBtn) {
+        const ing = fridgeBtn.dataset.fridgeIng;
+        if (state.fridge.has(ing)) state.fridge.delete(ing);
+        else state.fridge.add(ing);
+        renderIngredientBoards();
+        renderFilterPills();
+        return;
+      }
+
+      const favIngBtn = e.target.closest("[data-fav-ing]");
+      if (favIngBtn) {
+        const ing = favIngBtn.dataset.favIng;
+        if (state.favIngredients.has(ing)) state.favIngredients.delete(ing);
+        else state.favIngredients.add(ing);
+        renderIngredientBoards();
+        renderFilterPills();
+      }
+    });
+
+    document.getElementById("modalFavBtn").addEventListener("click", () => {
+      if (state.modalMealId != null) toggleSaveMeal(state.modalMealId);
+    });
+
+    document.getElementById("modalCloseBtn").addEventListener("click", () => {
+      document.getElementById("recipeModal").classList.remove("is-open");
+    });
+
+    document.getElementById("recipeModal").addEventListener("click", e => {
+      if (e.target.id === "recipeModal") {
+        document.getElementById("recipeModal").classList.remove("is-open");
+      }
+    });
+
+    document.getElementById("foodSearchInput").addEventListener("input", e => {
+      renderFoods(e.target.value);
+    });
+
+    // Initial Render
+    renderFilterPills();
+    renderMeals();
+    renderFoods();
+    renderIngredientBoards();
+  </script>
+</body>
+</html>
