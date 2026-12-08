@@ -99,9 +99,15 @@ export default function Page() {
       </a>
       <header className="app-header">
         <div className="app-header-inner">
-          <button className="wordmark" type="button" aria-label="포드맵 홈" onClick={() => setTab('메뉴')}>
-            <span className="wordmark-ko">포드</span>
-            <span className="wordmark-accent">맵</span>
+          <button className="wordmark" type="button" aria-label="속편한끼 홈" onClick={() => setTab('메뉴')}>
+            <svg className="wordmark-symbol" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <rect width="36" height="36" rx="13" fill="currentColor" />
+              <g stroke="#171717" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M8 19h20a10 10 0 0 1-20 0ZM14 29h8M18 19v-7" />
+                <path d="M18 14c-5 0-7-3-7-6 5 0 7 3 7 6ZM18 12c0-4 3-6 7-6 0 4-3 6-7 6Z" />
+              </g>
+            </svg>
+            <span className="wordmark-ko">속편한<span className="wordmark-accent">끼</span></span>
           </button>
           <nav className="app-nav bottom-nav" aria-label="주요 메뉴">
             {navItems.map((item) => (
