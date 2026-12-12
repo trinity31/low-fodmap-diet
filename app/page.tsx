@@ -48,7 +48,6 @@ export default function Page() {
   const [tab, setTab] = useState<Tab>('메뉴');
   const [state, setState] = useState<LocalState>(EMPTY_STATE);
   const [filterMode, setFilterMode] = useState<FilterMode>('none');
-  const [seed, setSeed] = useState(11);
   const [selectedMenuId, setSelectedMenuId] = useState<string | null>(null);
   const [query, setQuery] = useState('');
   const [storageError, setStorageError] = useState(false);
@@ -70,7 +69,7 @@ export default function Page() {
   }, [hydrated, state]);
 
   const filterIds = filterMode === 'fridge' ? state.fridge : filterMode === 'favorites' ? state.favorites : [];
-  const recommendation = useMemo(() => getRecommendations(menus, filterIds, seed, 3), [filterIds, seed]);
+  const recommendation = useMemo(() => getRecommendations(menus, filterIds, 11, menus.length), [filterIds]);
   const selectedMenu = menus.find((menu) => menu.id === selectedMenuId) ?? null;
 
   const updateState = (recipe: (previous: LocalState) => LocalState) => setState((previous) => recipe(previous));
@@ -143,12 +142,8 @@ export default function Page() {
             <div className="home-top">
               <div className="home-title-group">
                 <h1>오늘의 저포드맵 한 끼</h1>
-                <p>오늘 한 끼 메뉴를 골라보세요. 나에게 맞는 1인분 추천 메뉴 3가지</p>
+                <p>오늘 한 끼 메뉴를 골라보세요. 1인분 메뉴 {menus.length}가지를 모두 살펴보세요.</p>
               </div>
-              <button className="cta-recommend" type="button" onClick={() => setSeed((value) => value + 7)}>
-                <Icon name="refresh" />
-                메뉴 3개 추천받기
-              </button>
             </div>
             <div className="filter-panel">
               <div className="filter-modes" role="group" aria-label="재료 필터 선택">

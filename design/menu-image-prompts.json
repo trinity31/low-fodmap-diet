@@ -1,0 +1,126 @@
+{
+  "generator": "Built-in image_gen tool",
+  "note": "AI-generated recipe illustrations, not photographs of cooked recipes. Each prompt follows the catalog ingredients and preparation.",
+  "images": [
+    {
+      "id": "rice-egg-spinach-bowl",
+      "prompt": "Use case: photorealistic-natural. Asset type: Korean recipe website food photograph, landscape 4:3. Subject: ONE serving of spinach scrambled egg rice bowl (시금치 달걀 덮밥). In a simple ivory ceramic bowl, visibly white short-grain cooked rice topped with softly cooked yellow scrambled eggs and blanched dark-green spinach, a light sprinkling of sesame seeds. Only these four ingredients. Natural warm window light, beige linen and pale wooden table, appetizing realistic textures, 45-degree slightly overhead camera, entire bowl centered with generous safe margins for cropping. Clean editorial food photography. No extra dishes, no meat, no onion, no garlic, no sauce, no raw egg, no words, no labels, no watermark. Show the finished dish only."
+    },
+    {
+      "id": "chicken-carrot-rice",
+      "prompt": "Use case: photorealistic-natural. Asset type: Korean recipe website food photograph, landscape 4:3. ONE serving of the finished dish only. Simple ivory ceramic dish on beige linen and pale wood table, warm natural window light, realistic appetizing editorial food photography, 45-degree slightly overhead view, entire dish centered with generous safe margins for website cropping. No people, no words, no labels, no watermark, no extra side dishes, no onion, no garlic, no unlisted ingredients, no elaborate sauce. Subject: 닭가슴살 당근 볶음밥: short-grain white rice stir-fried with small diced cooked chicken breast and small orange carrot cubes, a few finely chopped GREEN tops of scallions only. Dry fluffy pale rice grains, no zucchini, no peas, no eggs, no brown sauce."
+    },
+    {
+      "id": "salmon-cucumber-rice",
+      "prompt": "Use case: photorealistic-natural. Asset type: Korean recipe website food photograph, landscape 4:3. ONE serving of the finished dish only. Simple ivory ceramic dish on beige linen and pale wood table, warm natural window light, realistic appetizing editorial food photography, 45-degree slightly overhead view, entire dish centered with generous safe margins for website cropping. No people, no words, no labels, no watermark, no extra side dishes, no onion, no garlic, no unlisted ingredients, no elaborate sauce. Subject: 연어 오이 밥상: a plate with white short-grain rice, a fully cooked golden pan-seared salmon fillet, fresh cucumber half-moon slices and two small sheets of plain dark roasted seaweed beside rice. No avocado, no salad leaves, no radish, no sesame."
+    },
+    {
+      "id": "potato-egg-salad-bowl",
+      "prompt": "Use case: photorealistic-natural. Asset type: Korean recipe website food photograph, landscape 4:3. ONE serving of the finished dish only. Simple ivory ceramic dish on beige linen and pale wood table, warm natural window light, realistic appetizing editorial food photography, 45-degree slightly overhead view, entire dish centered with generous safe margins for website cropping. No people, no words, no labels, no watermark, no extra side dishes, no onion, no garlic, no unlisted ingredients, no elaborate sauce. Subject: 감자 달걀 샐러드 볼: a bowl of bite-sized boiled yellow potato pieces and fully hard-boiled egg wedges gently combined with thin cucumber slices and a few thin carrot slices. Dry salad, no soup, no broth, no dressing, no mayonnaise, no lettuce."
+    },
+    {
+      "id": "buckwheat-cucumber-egg",
+      "prompt": "Use case: photorealistic-natural. Asset type: Korean recipe website food photograph, landscape 4:3. ONE serving of the finished dish only. Simple ivory ceramic dish on beige linen and pale wood table, warm natural window light, realistic appetizing editorial food photography, 45-degree slightly overhead view, entire dish centered with generous safe margins for website cropping. No people, no words, no labels, no watermark, no extra side dishes, no onion, no garlic, no unlisted ingredients, no elaborate sauce. Subject: 오이 달걀 메밀면: chilled grayish-brown buckwheat soba noodles in a shallow bowl, topped with julienned fresh cucumber, one hard-boiled egg cut into two halves with fully set yolks, lightly sprinkled sesame seeds. No meat, no tuna, no red sauce, no soup, no pasta."
+    },
+    {
+      "id": "beef-spinach-rice",
+      "prompt": "Use case: photorealistic-natural. Asset type: Korean recipe website food photograph, landscape 4:3. ONE serving of the finished dish only. Simple ivory ceramic dish on beige linen and pale wood table, warm natural window light, realistic appetizing editorial food photography, 45-degree slightly overhead view, entire dish centered with generous safe margins for website cropping. No people, no words, no labels, no watermark, no extra side dishes, no onion, no garlic, no unlisted ingredients, no elaborate sauce. Subject: 소고기 시금치 밥: cooked short-grain white rice in a bowl, topped with simply pan-cooked thin slices of beef and blanched dark green spinach, very few finely sliced GREEN tops of scallions. No mushrooms, no bean sprouts, no carrots, no cucumber, no brown sauce, no sesame."
+    },
+    {
+      "id": "tofu-carrot-zucchini",
+      "prompt": "Use case: photorealistic-natural. Asset type: Korean recipe website food photograph, landscape 4:3. ONE serving of the finished dish only. Simple ivory ceramic dish on beige linen and pale wood table, warm natural window light, realistic appetizing editorial food photography, 45-degree slightly overhead view, entire dish centered with generous safe margins for website cropping. No people, no words, no labels, no watermark, no extra side dishes, no onion, no garlic, no unlisted ingredients, no elaborate sauce. Subject: 두부 당근 애호박 구이: thick slices of golden pan-seared firm tofu, thin orange carrot slices and Korean zucchini half-moon slices, each distinctly visible, arranged beside a small mound of white short-grain rice on one plate. No spinach, no sesame, no sauce, no other vegetables."
+    },
+    {
+      "id": "seaweed-egg-rice-roll",
+      "prompt": "Use case: photorealistic-natural. Asset type: Korean recipe website food photograph, landscape 4:3. ONE serving of the finished dish only. Simple ivory ceramic dish on beige linen and pale wood table, warm natural window light, realistic appetizing editorial food photography, 45-degree slightly overhead view, entire dish centered with generous safe margins for website cropping. No people, no words, no labels, no watermark, no extra side dishes, no onion, no garlic, no unlisted ingredients, no elaborate sauce. Subject: 김 달걀 밥말이: several neatly sliced Korean seaweed rice rolls on a simple ivory plate, dark roasted seaweed outer wrap enclosing WHITE rice with bright yellow thin cooked egg omelet strips and a little finely julienned carrot in the center. Cut cross sections clearly show the seaweed-rice-egg-carrot layers. No meat, no cucumber, no pickled radish, no spinach, no sesame, no sauce, no pasta."
+    },
+    {
+      "id": "tomato-chicken-potato",
+      "prompt": "Use case: photorealistic-natural. Asset type: Korean recipe website food photograph, landscape 4:3. ONE serving of the finished dish only. Simple ivory ceramic dish on beige linen and pale wood table, warm natural window light, realistic appetizing editorial food photography, 45-degree slightly overhead view, entire dish centered with generous safe margins for website cropping. No people, no words, no labels, no watermark, no extra side dishes, no onion, no garlic, no unlisted ingredients, no elaborate sauce. Subject: 토마토 닭감자 팬구이: pan-roasted pieces of fully cooked chicken breast and thin golden potato slices with lightly warmed red small tomato wedges and a very few finely sliced GREEN scallion tops, served on a single ivory plate. No rice, no zucchini, no carrots, no pasta, no sauce."
+    },
+    {
+      "id": "spinach-salmon-buckwheat",
+      "prompt": "Use case: photorealistic-natural. Asset type: Korean recipe website food photograph, landscape 4:3. ONE serving of the finished dish only. Simple ivory ceramic dish on beige linen and pale wood table, warm natural window light, realistic appetizing editorial food photography, 45-degree slightly overhead view, entire dish centered with generous safe margins for website cropping. No people, no words, no labels, no watermark, no extra side dishes, no onion, no garlic, no unlisted ingredients, no elaborate sauce. Subject: 시금치 연어 메밀면: a bowl of grayish-brown cooked buckwheat soba noodles topped with a golden fully cooked pan-seared salmon fillet and blanched dark green spinach, lightly sprinkled sesame seeds. Noodles must be clearly visible under salmon, no rice, no eggs, no cucumber, no avocado, no red sauce, no broth."
+    },
+    {
+      "id": "chicken-spinach-rice-porridge",
+      "prompt": "Use case: photorealistic-natural. Asset type: Korean recipe website food image, landscape 4:3. One finished single-serving dish in ivory ceramics, warm natural window light, beige linen on pale wood, consistent clean editorial food photography. Slightly overhead 45 degree view, centered with safe crop margins. No people, words, labels, watermark, onion, garlic, or unlisted garnishes. Only the named ingredients, no imagined sauces. Subject: Thick creamy WHITE RICE PORRIDGE with small shreds of fully cooked chicken breast, chopped dark green spinach and tiny orange carrot pieces in ONE ivory bowl. Visible softened rice texture; not a dry rice bowl. Only these ingredients and water."
+    },
+    {
+      "id": "beef-potato-rice-soup",
+      "prompt": "Use case: photorealistic-natural. Asset type: Korean recipe website food image, landscape 4:3. One finished single-serving dish in ivory ceramics, warm natural window light, beige linen on pale wood, consistent clean editorial food photography. Slightly overhead 45 degree view, centered with safe crop margins. No people, words, labels, watermark, onion, garlic, or unlisted garnishes. Only the named ingredients, no imagined sauces. Subject: CLEAR BROTH RICE SOUP in one ivory bowl with white rice partly submerged, fully cooked thin beef slices, soft pale potato slices and a few green scallion-top rings. Visible clear broth. No noodles, no red soup."
+    },
+    {
+      "id": "tofu-egg-steamed-rice",
+      "prompt": "Use case: photorealistic-natural. Asset type: Korean recipe website food image, landscape 4:3. One finished single-serving dish in ivory ceramics, warm natural window light, beige linen on pale wood, consistent clean editorial food photography. Slightly overhead 45 degree view, centered with safe crop margins. No people, words, labels, watermark, onion, garlic, or unlisted garnishes. Only the named ingredients, no imagined sauces. Subject: A small ivory ramekin of fully set pale YELLOW STEAMED EGG CUSTARD with visible small firm white tofu cubes and finely diced orange carrot. A small mound of white rice beside the ramekin on a single ivory serving plate. No soup, no other ingredients."
+    },
+    {
+      "id": "salmon-potato-spinach-plate",
+      "prompt": "Use case: photorealistic-natural. Asset type: Korean recipe website food image, landscape 4:3. One finished single-serving dish in ivory ceramics, warm natural window light, beige linen on pale wood, consistent clean editorial food photography. Slightly overhead 45 degree view, centered with safe crop margins. No people, words, labels, watermark, onion, garlic, or unlisted garnishes. Only the named ingredients, no imagined sauces. Subject: ONE ivory plate with a fully cooked golden pan-seared salmon fillet, a mound of pale MASHED POTATOES and blanched dark green spinach, light sesame sprinkle. No rice, no butter, no cream, no sauces."
+    },
+    {
+      "id": "chicken-cucumber-rice-balls",
+      "prompt": "Use case: photorealistic-natural. Asset type: Korean recipe website food image, landscape 4:3. One finished single-serving dish in ivory ceramics, warm natural window light, beige linen on pale wood, consistent clean editorial food photography. Slightly overhead 45 degree view, centered with safe crop margins. No people, words, labels, watermark, onion, garlic, or unlisted garnishes. Only the named ingredients, no imagined sauces. Subject: Four small OVAL RICE BALLS, each white rice mixed with shredded cooked chicken breast and tiny green cucumber cubes, each wrapped with one narrow dark roasted seaweed belt, arranged on ONE ivory plate. No eggs, no sesame, not sliced kimbap."
+    },
+    {
+      "id": "beef-zucchini-fried-rice",
+      "prompt": "Use case: photorealistic-natural. Asset type: Korean recipe website food image, landscape 4:3. One finished single-serving dish in ivory ceramics, warm natural window light, beige linen on pale wood, consistent clean editorial food photography. Slightly overhead 45 degree view, centered with safe crop margins. No people, words, labels, watermark, onion, garlic, or unlisted garnishes. Only the named ingredients, no imagined sauces. Subject: Dry fluffy short-grain FRIED RICE with small cooked brown beef pieces, small green Korean zucchini cubes and small orange carrot cubes on ONE ivory plate. No chicken, no egg, no peas, no sauce."
+    },
+    {
+      "id": "carrot-spinach-omelet-rice",
+      "prompt": "Use case: photorealistic-natural. Asset type: Korean recipe website food image, landscape 4:3. One finished single-serving dish in ivory ceramics, warm natural window light, beige linen on pale wood, consistent clean editorial food photography. Slightly overhead 45 degree view, centered with safe crop margins. No people, words, labels, watermark, onion, garlic, or unlisted garnishes. Only the named ingredients, no imagined sauces. Subject: A folded golden YELLOW OMELET with visible finely diced orange carrots and dark green spinach, fully cooked egg, beside a mound of white rice on ONE ivory plate. No sauce, no cheese, no other vegetables."
+    },
+    {
+      "id": "tofu-carrot-seaweed-rice-balls",
+      "prompt": "Use case: photorealistic-natural. Asset type: Korean recipe website food image, landscape 4:3. One finished single-serving dish in ivory ceramics, warm natural window light, beige linen on pale wood, consistent clean editorial food photography. Slightly overhead 45 degree view, centered with safe crop margins. No people, words, labels, watermark, onion, garlic, or unlisted garnishes. Only the named ingredients, no imagined sauces. Subject: Five ROUND WHITE RICE BALLS mixed with crumbled firm tofu and finely diced orange carrot, their exteriors lightly coated with scattered dark seaweed flakes, on ONE ivory plate. No chicken, no egg, no sesame, not sliced rolls."
+    },
+    {
+      "id": "chicken-spinach-soba-soup",
+      "prompt": "Use case: photorealistic-natural. Asset type: Korean recipe website food image, landscape 4:3. One finished single-serving dish in ivory ceramics, warm natural window light, beige linen on pale wood, consistent clean editorial food photography. Slightly overhead 45 degree view, centered with safe crop margins. No people, words, labels, watermark, onion, garlic, or unlisted garnishes. Only the named ingredients, no imagined sauces. Subject: Warm gray-brown SOBA NOODLES visibly in CLEAR BROTH with strips of fully cooked white chicken breast, dark green spinach and a few green scallion-top rings in ONE ivory bowl. No red soup, no egg, no rice."
+    },
+    {
+      "id": "beef-cucumber-soba-salad",
+      "prompt": "Use case: photorealistic-natural. Asset type: Korean recipe website food image, landscape 4:3. One finished single-serving dish in ivory ceramics, warm natural window light, beige linen on pale wood, consistent clean editorial food photography. Slightly overhead 45 degree view, centered with safe crop margins. No people, words, labels, watermark, onion, garlic, or unlisted garnishes. Only the named ingredients, no imagined sauces. Subject: Cold gray-brown SOBA NOODLE SALAD topped with fully cooked thin brown beef strips, fresh julienned green cucumber and orange carrot on ONE shallow ivory bowl. Dry no broth, no lettuce, no sauce, no eggs."
+    },
+    {
+      "id": "tofu-tomato-soba",
+      "prompt": "Use case: photorealistic-natural. Asset type: Korean recipe website food image, landscape 4:3. One finished single-serving dish in ivory ceramics, warm natural window light, beige linen on pale wood, consistent clean editorial food photography. Slightly overhead 45 degree view, centered with safe crop margins. No people, words, labels, watermark, onion, garlic, or unlisted garnishes. Only the named ingredients, no imagined sauces. Subject: Pan-tossed gray-brown SOBA NOODLES with golden firm tofu cubes, a SMALL amount of red tomato chunks and a few green scallion-top rings on ONE ivory plate. Noodles remain brown, not red sauce, no pasta, no rice."
+    },
+    {
+      "id": "salmon-carrot-fried-rice",
+      "prompt": "Use case: photorealistic-natural. Asset type: Korean recipe website food image, landscape 4:3. One finished single-serving dish in ivory ceramics, warm natural window light, beige linen on pale wood, consistent clean editorial food photography. Slightly overhead 45 degree view, centered with safe crop margins. No people, words, labels, watermark, onion, garlic, or unlisted garnishes. Only the named ingredients, no imagined sauces. Subject: Short-grain WHITE FRIED RICE with small pink-orange flakes of fully cooked salmon, tiny orange carrot cubes and green scallion-top rings on ONE ivory plate. Salmon FLAKES mixed into rice, no whole fillet, no eggs, no avocado."
+    },
+    {
+      "id": "potato-spinach-frittata",
+      "prompt": "Use case: photorealistic-natural. Asset type: Korean recipe website food image, landscape 4:3. One finished single-serving dish in ivory ceramics, warm natural window light, beige linen on pale wood, consistent clean editorial food photography. Slightly overhead 45 degree view, centered with safe crop margins. No people, words, labels, watermark, onion, garlic, or unlisted garnishes. Only the named ingredients, no imagined sauces. Subject: A thick round golden egg FRITTATA cut into triangular wedges, with visible thin pale potato slices, dark green spinach and small orange carrot flecks within its fully set yellow egg interior, on ONE ivory plate. No rice, no cheese, no pastry crust."
+    },
+    {
+      "id": "egg-zucchini-rice-porridge",
+      "prompt": "Use case: photorealistic-natural. Asset type: Korean recipe website food image, landscape 4:3. One finished single-serving dish in ivory ceramics, warm natural window light, beige linen on pale wood, consistent clean editorial food photography. Slightly overhead 45 degree view, centered with safe crop margins. No people, words, labels, watermark, onion, garlic, or unlisted garnishes. Only the named ingredients, no imagined sauces. Subject: Thick WHITE RICE PORRIDGE with small green zucchini pieces, tiny orange carrot pieces and delicate fully cooked yellow egg ribbons in ONE ivory bowl. No spinach, no chicken, no meat, no broth separate from rice."
+    },
+    {
+      "id": "chicken-potato-patties",
+      "prompt": "Use case: photorealistic-natural. Asset type: Korean recipe website food image, landscape 4:3. One finished single-serving dish in ivory ceramics, warm natural window light, beige linen on pale wood, consistent clean editorial food photography. Slightly overhead 45 degree view, centered with safe crop margins. No people, words, labels, watermark, onion, garlic, or unlisted garnishes. Only the named ingredients, no imagined sauces. Subject: Three small flattened golden POTATO AND CHICKEN PATTIES with subtle visible shredded cooked chicken and tiny carrot flecks, fresh cucumber half-moon slices beside them on ONE ivory plate. No bun, no bread crumbs, no rice, no egg, no sauce."
+    },
+    {
+      "id": "beef-carrot-rice-balls",
+      "prompt": "Use case: photorealistic-natural. Asset type: Korean recipe website food image, landscape 4:3. One finished single-serving dish in ivory ceramics, warm natural window light, beige linen on pale wood, consistent clean editorial food photography. Slightly overhead 45 degree view, centered with safe crop margins. No people, words, labels, watermark, onion, garlic, or unlisted garnishes. Only the named ingredients, no imagined sauces. Subject: Four small TRIANGULAR RICE BALLS, white rice visibly mixed with finely minced fully cooked brown beef and tiny orange carrot cubes, sprinkled with sesame seeds on ONE ivory plate. No seaweed wrapping, no chicken, no egg."
+    },
+    {
+      "id": "tofu-cucumber-rice-bowl",
+      "prompt": "Use case: photorealistic-natural. Asset type: Korean recipe website food image, landscape 4:3. One finished single-serving dish in ivory ceramics, warm natural window light, beige linen on pale wood, consistent clean editorial food photography. Slightly overhead 45 degree view, centered with safe crop margins. No people, words, labels, watermark, onion, garlic, or unlisted garnishes. Only the named ingredients, no imagined sauces. Subject: WHITE RICE BOWL topped with golden pan-seared firm tofu cubes, fresh julienned green cucumber and scattered dark roasted seaweed flakes in ONE ivory bowl. No carrot, no sesame, no egg, no sauce."
+    },
+    {
+      "id": "salmon-zucchini-rice-porridge",
+      "prompt": "Use case: photorealistic-natural. Asset type: Korean recipe website food image, landscape 4:3. One finished single-serving dish in ivory ceramics, warm natural window light, beige linen on pale wood, consistent clean editorial food photography. Slightly overhead 45 degree view, centered with safe crop margins. No people, words, labels, watermark, onion, garlic, or unlisted garnishes. Only the named ingredients, no imagined sauces. Subject: Thick WHITE RICE PORRIDGE with small pink flakes of fully cooked salmon, small green zucchini cubes and a few green scallion-top rings in ONE ivory bowl. Salmon FLAKES, no whole fillet, no carrots, no spinach."
+    },
+    {
+      "id": "tomato-egg-rice",
+      "prompt": "Use case: photorealistic-natural. Asset type: Korean recipe website food image, landscape 4:3. One finished single-serving dish in ivory ceramics, warm natural window light, beige linen on pale wood, consistent clean editorial food photography. Slightly overhead 45 degree view, centered with safe crop margins. No people, words, labels, watermark, onion, garlic, or unlisted garnishes. Only the named ingredients, no imagined sauces. Subject: WHITE FRIED RICE mixed with fluffy fully cooked YELLOW SCRAMBLED EGGS, a SMALL amount of red tomato pieces and green scallion-top rings on ONE ivory plate. No ketchup, no red sauce, no meat, no carrots."
+    },
+    {
+      "id": "chicken-zucchini-steamed-rice",
+      "prompt": "Use case: photorealistic-natural. Asset type: Korean recipe website food image, landscape 4:3. One finished single-serving dish in ivory ceramics, warm natural window light, beige linen on pale wood, consistent clean editorial food photography. Slightly overhead 45 degree view, centered with safe crop margins. No people, words, labels, watermark, onion, garlic, or unlisted garnishes. Only the named ingredients, no imagined sauces. Subject: A WHITE RICE BOWL with separate toppings of moist fully cooked chicken breast strips, gently STEAMED green Korean zucchini half-moons and thin orange carrot slices. Plain pale steamed appearance, no browned fried rice, no sauce, no scallions."
+    }
+  ]
+}

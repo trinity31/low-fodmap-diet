@@ -3,7 +3,6 @@ import Image from 'next/image';
 import { foodItems } from '../lib/catalog';
 import type { Menu } from '../lib/types';
 import { Icon } from './icon';
-import { menuImage } from './menu-card';
 
 export function RecipeDetail({
   menu,
@@ -48,8 +47,8 @@ export function RecipeDetail({
     >
       <div className="recipe-modal">
         <div className="modal-hero">
-          <Image src={menuImage(menu)} alt="" fill sizes="(max-width: 720px) 100vw, 760px" />
-          <span className="photo-caption">연출 이미지</span>
+          <Image src={menu.imageSrc} alt={`${menu.name} AI 생성 이미지`} fill sizes="(max-width: 720px) 100vw, 760px" />
+          <span className="photo-caption">AI 생성 이미지</span>
           <button className="modal-close" type="button" onClick={onClose} aria-label="레시피 닫기">
             <Icon name="close" />
           </button>

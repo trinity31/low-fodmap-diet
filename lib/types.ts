@@ -15,6 +15,7 @@ export type RecipeIngredient = {
 export type Menu = {
   id: string;
   name: string;
+  imageSrc: string;
   summary: string;
   mainIngredientIds: string[];
   ingredients: RecipeIngredient[];
