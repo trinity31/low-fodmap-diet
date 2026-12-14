@@ -1,0 +1,105 @@
+{
+  "tool": "built-in image_gen",
+  "recipes": [
+    {
+      "id": "chicken-eggplant-green-beans",
+      "prompt": "Use case: photorealistic-natural. Asset type: Korean recipe app food photograph, landscape 4:3. One single-serving dish on ivory ceramic, beige linen and pale wood, soft natural window light, realistic editorial food photography, slightly overhead 45-degree angle, centered with safe crop margins. Subject: a plate of golden skinless chicken pieces, soft purple-skinned eggplant chunks, short green beans and a small mound of white rice. No sauce. No people, text, labels, logos, watermark, onion, garlic, or extra garnishes. Show only the specified food."
+    },
+    {
+      "id": "tofu-pumpkin-millet-bowl",
+      "prompt": "Use case: photorealistic-natural. Asset type: Korean recipe app food photograph, landscape 4:3. One single-serving dish on ivory ceramic, beige linen and pale wood, soft natural window light, realistic editorial food photography, slightly overhead 45-degree angle, centered with safe crop margins. Subject: an ivory rice bowl of white rice mixed with tiny yellow millet grains, golden firm tofu cubes, orange kabocha wedges and cooked gray oyster mushrooms. No people, text, labels, logos, watermark, onion, garlic, or extra garnishes. Show only the specified food."
+    },
+    {
+      "id": "pork-cabbage-sprout-rice",
+      "prompt": "Use case: photorealistic-natural. Asset type: Korean recipe app food photograph, landscape 4:3. One single-serving dish on ivory ceramic, beige linen and pale wood, soft natural window light, realistic editorial food photography, slightly overhead 45-degree angle, centered with safe crop margins. Subject: a bowl of lightly browned fried white rice with tiny cooked pork pieces, pale shredded cabbage and white mung bean sprouts. No green onion. No people, text, labels, logos, watermark, onion, garlic, or extra garnishes. Show only the specified food."
+    },
+    {
+      "id": "shrimp-bok-choy-bamboo-rice",
+      "prompt": "Use case: photorealistic-natural. Asset type: Korean recipe app food photograph, landscape 4:3. One single-serving dish on ivory ceramic, beige linen and pale wood, soft natural window light, realistic editorial food photography, slightly overhead 45-degree angle, centered with safe crop margins. Subject: a white rice bowl topped with pink cooked shrimp, small emerald bok choy leaves and pale sliced canned bamboo shoots. Light glaze, no thick sauce. No people, text, labels, logos, watermark, onion, garlic, or extra garnishes. Show only the specified food."
+    },
+    {
+      "id": "fish-taro-turnip-soup",
+      "prompt": "Use case: photorealistic-natural. Asset type: Korean recipe app food photograph, landscape 4:3. One single-serving dish on ivory ceramic, beige linen and pale wood, soft natural window light, realistic editorial food photography, slightly overhead 45-degree angle, centered with safe crop margins. Subject: clear soup in an ivory bowl containing white cooked fish chunks, pale taro cubes, pale turnip and small orange carrot pieces. A small separate bowl of white rice. No herb garnish. No people, text, labels, logos, watermark, onion, garlic, or extra garnishes. Show only the specified food."
+    },
+    {
+      "id": "buckwheat-broccoli-pepper-bowl",
+      "prompt": "Use case: photorealistic-natural. Asset type: Korean recipe app food photograph, landscape 4:3. One single-serving dish on ivory ceramic, beige linen and pale wood, soft natural window light, realistic editorial food photography, slightly overhead 45-degree angle, centered with safe crop margins. Subject: a grain bowl of brown triangular buckwheat groats, small broccoli florets and green bell pepper strips with one halved hard-boiled egg. Not noodles. No people, text, labels, logos, watermark, onion, garlic, or extra garnishes. Show only the specified food."
+    },
+    {
+      "id": "mushroom-kale-brown-rice",
+      "prompt": "Use case: photorealistic-natural. Asset type: Korean recipe app food photograph, landscape 4:3. One single-serving dish on ivory ceramic, beige linen and pale wood, soft natural window light, realistic editorial food photography, slightly overhead 45-degree angle, centered with safe crop margins. Subject: creamy brown-rice risotto with small pale canned button mushroom slices, chopped cooked dark-green kale and melted pale cheddar. No raw mushroom garnish. No people, text, labels, logos, watermark, onion, garlic, or extra garnishes. Show only the specified food."
+    },
+    {
+      "id": "tomato-mozzarella-potato-bake",
+      "prompt": "Use case: photorealistic-natural. Asset type: Korean recipe app food photograph, landscape 4:3. One single-serving dish on ivory ceramic, beige linen and pale wood, soft natural window light, realistic editorial food photography, slightly overhead 45-degree angle, centered with safe crop margins. Subject: a small ivory baking dish with tender potato chunks, red cooked canned tomato and lightly browned melted mozzarella over a set egg base. No basil garnish. No people, text, labels, logos, watermark, onion, garlic, or extra garnishes. Show only the specified food."
+    },
+    {
+      "id": "quinoa-cabbage-beet-salad",
+      "prompt": "Use case: photorealistic-natural. Asset type: Korean recipe app food photograph, landscape 4:3. One single-serving dish on ivory ceramic, beige linen and pale wood, soft natural window light, realistic editorial food photography, slightly overhead 45-degree angle, centered with safe crop margins. Subject: a quinoa salad with thin purple cabbage, a few small deep-red pickled beet cubes, pale green lettuce and cucumber, a small lemon wedge. Modest vegetables, no tomatoes. No people, text, labels, logos, watermark, onion, garlic, or extra garnishes. Show only the specified food."
+    },
+    {
+      "id": "lime-peanut-tofu-wraps",
+      "prompt": "Use case: photorealistic-natural. Asset type: Korean recipe app food photograph, landscape 4:3. One single-serving dish on ivory ceramic, beige linen and pale wood, soft natural window light, realistic editorial food photography, slightly overhead 45-degree angle, centered with safe crop margins. Subject: three green lettuce wraps filled with white rice, golden firm tofu batons, cucumber strips and finely chopped peanuts, with one small lime wedge. No onion or cilantro. No people, text, labels, logos, watermark, onion, garlic, or extra garnishes. Show only the specified food."
+    },
+    {
+      "id": "corn-rice-egg-pancakes",
+      "prompt": "Use case: photorealistic-natural. Asset type: Korean recipe app food photograph, landscape 4:3. One single-serving dish on ivory ceramic, beige linen and pale wood, soft natural window light, realistic editorial food photography, slightly overhead 45-degree angle, centered with safe crop margins. Subject: three small golden-yellow corn-and-rice flour pancakes, a tiny drizzle of maple syrup, on one ivory plate. No berries, butter, cream or unlisted toppings. No people, text, labels, logos, watermark, onion, garlic, or extra garnishes. Show only the specified food. The batter is made only from finely milled flour. Absolutely NO whole corn kernels, corn pieces, corn chunks or visible corn grains anywhere; smooth golden yellow pancake surfaces."
+    },
+    {
+      "id": "potato-millet-vegetable-pancakes",
+      "prompt": "Use case: photorealistic-natural. Asset type: Korean recipe app food photograph, landscape 4:3. One single-serving dish on ivory ceramic, beige linen and pale wood, soft natural window light, realistic editorial food photography, slightly overhead 45-degree angle, centered with safe crop margins. Subject: four small thin Korean vegetable pancakes, golden beige with finely shredded orange carrot and chopped spinach visible. No scallions, onion, dipping sauce or garnish. No people, text, labels, logos, watermark, onion, garlic, or extra garnishes. Show only the specified food."
+    },
+    {
+      "id": "buckwheat-sorghum-banana-pancakes",
+      "prompt": "Use case: photorealistic-natural. Asset type: Korean recipe app food photograph, landscape 4:3. One single-serving dish on ivory ceramic, beige linen and pale wood, soft natural window light, realistic editorial food photography, slightly overhead 45-degree angle, centered with safe crop margins. Subject: three small rustic brown buckwheat-and-sorghum pancakes containing mashed banana, no visible topping. A tiny firm pale banana piece beside them, no syrup or berries. No people, text, labels, logos, watermark, onion, garlic, or extra garnishes. Show only the specified food."
+    },
+    {
+      "id": "beer-rice-battered-fish",
+      "prompt": "Use case: photorealistic-natural. Asset type: Korean recipe app food photograph, landscape 4:3. One single-serving dish on ivory ceramic, beige linen and pale wood, soft natural window light, realistic editorial food photography, slightly overhead 45-degree angle, centered with safe crop margins. Subject: two golden crisp rice-flour-battered white fish pieces baked, beside a few pale golden potato wedges on an ivory plate. No beer glass, no sauces, no herbs. No people, text, labels, logos, watermark, onion, garlic, or extra garnishes. Show only the specified food."
+    },
+    {
+      "id": "blueberry-seed-soy-oatmeal",
+      "prompt": "Use case: photorealistic-natural. Asset type: Korean recipe app food photograph, landscape 4:3. One single-serving dish on ivory ceramic, beige linen and pale wood, soft natural window light, realistic editorial food photography, slightly overhead 45-degree angle, centered with safe crop margins. Subject: one small bowl of creamy oatmeal made with soy-protein milk, topped with a modest cluster of blueberries and a light dusting of ground flax and tiny chia seeds. No banana or nuts. No people, text, labels, logos, watermark, onion, garlic, or extra garnishes. Show only the specified food."
+    },
+    {
+      "id": "kiwi-raspberry-seed-yogurt",
+      "prompt": "Use case: photorealistic-natural. Asset type: Korean recipe app food photograph, landscape 4:3. One single-serving dish on ivory ceramic, beige linen and pale wood, soft natural window light, realistic editorial food photography, slightly overhead 45-degree angle, centered with safe crop margins. Subject: a small ivory bowl of plain white yogurt topped with a few green kiwi pieces, a few red raspberries, a light sprinkle of pale hemp hearts and sunflower seeds. No honey or granola. No people, text, labels, logos, watermark, onion, garlic, or extra garnishes. Show only the specified food."
+    },
+    {
+      "id": "mandarin-nut-rice-cakes",
+      "prompt": "Use case: photorealistic-natural. Asset type: Korean recipe app food photograph, landscape 4:3. One single-serving dish on ivory ceramic, beige linen and pale wood, soft natural window light, realistic editorial food photography, slightly overhead 45-degree angle, centered with safe crop margins. Subject: two round white puffed rice cakes, not Korean sticky rice cakes, thinly spread with plain yogurt and topped with a few mandarin segments and finely chopped macadamia and pecan nuts. No people, text, labels, logos, watermark, onion, garlic, or extra garnishes. Show only the specified food."
+    },
+    {
+      "id": "dragon-fruit-orange-pine-nut-yogurt",
+      "prompt": "Use case: photorealistic-natural. Asset type: Korean recipe app food photograph, landscape 4:3. One single-serving dish on ivory ceramic, beige linen and pale wood, soft natural window light, realistic editorial food photography, slightly overhead 45-degree angle, centered with safe crop margins. Subject: plain yogurt in a small ivory bowl with white dragon-fruit cubes dotted with black seeds, a few orange segments and a sparse sprinkle of pine nuts. No other fruit. No people, text, labels, logos, watermark, onion, garlic, or extra garnishes. Show only the specified food."
+    },
+    {
+      "id": "pineapple-brazil-nut-quinoa",
+      "prompt": "Use case: photorealistic-natural. Asset type: Korean recipe app food photograph, landscape 4:3. One single-serving dish on ivory ceramic, beige linen and pale wood, soft natural window light, realistic editorial food photography, slightly overhead 45-degree angle, centered with safe crop margins. Subject: an ivory bowl containing pale cooked quinoa mixed with white yogurt, a few yellow pineapple cubes and a very light sprinkle of finely chopped Brazil nut. No other nuts or seeds. No people, text, labels, logos, watermark, onion, garlic, or extra garnishes. Show only the specified food."
+    },
+    {
+      "id": "chestnut-walnut-pumpkin-seed-porridge",
+      "prompt": "Use case: photorealistic-natural. Asset type: Korean recipe app food photograph, landscape 4:3. One single-serving dish on ivory ceramic, beige linen and pale wood, soft natural window light, realistic editorial food photography, slightly overhead 45-degree angle, centered with safe crop margins. Subject: a small bowl of creamy white rice porridge with soft pale-golden chestnut pieces and a sparse topping of finely chopped walnuts and green pumpkin seeds. No black sesame. No people, text, labels, logos, watermark, onion, garlic, or extra garnishes. Show only the specified food."
+    },
+    {
+      "id": "peanut-seed-popcorn",
+      "prompt": "Use case: photorealistic-natural. Asset type: Korean recipe app food photograph, landscape 4:3. One single-serving dish on ivory ceramic, beige linen and pale wood, soft natural window light, realistic editorial food photography, slightly overhead 45-degree angle, centered with safe crop margins. Subject: a small bowl of plain fluffy white popcorn mixed with a few roasted peanuts and sparse sunflower seeds. No butter, caramel coating, salt granules or extra ingredients. No people, text, labels, logos, watermark, onion, garlic, or extra garnishes. Show only the specified food."
+    },
+    {
+      "id": "green-tea-soy-latte",
+      "prompt": "Use case: photorealistic-natural. Asset type: Korean recipe app food photograph, landscape 4:3. One single-serving dish on ivory ceramic, beige linen and pale wood, soft natural window light, realistic editorial food photography, slightly overhead 45-degree angle, centered with safe crop margins. Subject: one ivory ceramic mug holding a pale beige-green tea and soy-milk latte with a smooth surface, no matcha powder, foam art, tea leaves or garnish. No people, text, labels, logos, watermark, onion, garlic, or extra garnishes. Show only the specified food."
+    },
+    {
+      "id": "rooibos-lactose-free-milk-tea",
+      "prompt": "Use case: photorealistic-natural. Asset type: Korean recipe app food photograph, landscape 4:3. One single-serving dish on ivory ceramic, beige linen and pale wood, soft natural window light, realistic editorial food photography, slightly overhead 45-degree angle, centered with safe crop margins. Subject: one ivory ceramic mug containing warm light amber-beige rooibos milk tea, smooth surface, no tea leaves, cinnamon, cookies or other garnish. No people, text, labels, logos, watermark, onion, garlic, or extra garnishes. Show only the specified food."
+    },
+    {
+      "id": "peppermint-lime-tea",
+      "prompt": "Use case: photorealistic-natural. Asset type: Korean recipe app food photograph, landscape 4:3. One single-serving dish on ivory ceramic, beige linen and pale wood, soft natural window light, realistic editorial food photography, slightly overhead 45-degree angle, centered with safe crop margins. Subject: one clear glass mug containing pale yellow-green peppermint tea with one very small lime wedge inside. No fresh mint leaves, honey, sugar or other garnish. No people, text, labels, logos, watermark, onion, garlic, or extra garnishes. Show only the specified food."
+    },
+    {
+      "id": "coffee-almond-latte",
+      "prompt": "Use case: photorealistic-natural. Asset type: Korean recipe app food photograph, landscape 4:3. One single-serving dish on ivory ceramic, beige linen and pale wood, soft natural window light, realistic editorial food photography, slightly overhead 45-degree angle, centered with safe crop margins. Subject: one ivory ceramic mug containing a light brown coffee-and-almond-milk latte with a smooth surface. No latte art, almond garnish, cookies or cream. No people, text, labels, logos, watermark, onion, garlic, or extra garnishes. Show only the specified food."
+    }
+  ]
+}

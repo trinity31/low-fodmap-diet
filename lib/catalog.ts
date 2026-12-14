@@ -1,5 +1,6 @@
 import type { FoodItem, Menu } from './types';
 import seedFoods from '../data/foods-seed.json';
+import expandedMenus from '../data/menus-expanded.json';
 
 // Keep the legacy seed crosswalk separate from names used by the expanded menu catalog.
 export const menuFoods = seedFoods as FoodItem[];
@@ -25,7 +26,7 @@ export const foodItems: FoodItem[] = [
   { id: 'garlic', name: '마늘', category: '채소', fodmap: '고포드맵', serving: '제외 권장', note: '첫 버전에서는 추천 재료로 쓰지 않습니다.' }
 ];
 
-export const menus: Menu[] = [
+const originalMenus: Menu[] = [
   {
     id: 'rice-egg-spinach-bowl',
     imageSrc: '/menus/rice-egg-spinach-bowl.webp',
@@ -297,3 +298,5 @@ export const menus: Menu[] = [
     steps: ['닭가슴살은 작게 썰어 끓는 물에서 속까지 완전히 익힙니다.', '애호박과 당근을 얇게 썹니다.', '내열 그릇에 밥을 담고 닭가슴살과 채소, 물 2큰술을 올립니다.', '김이 오른 찜기에 넣어 채소가 부드러워질 때까지 8~10분 쪄서 담습니다.']
   }
 ];
+
+export const menus: Menu[] = [...originalMenus, ...expandedMenus];
