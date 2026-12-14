@@ -47,20 +47,20 @@ test('curated display names override legacy labels without replacing ingredient 
   assert.equal(seed.length,201);
 });
 
-test('only the three reviewed Edamam decisions replace research classifications with dated provenance', () => {
+test('the three reverted ingredients use original research classifications and provenance without Edamam data', () => {
   const seed=buildFoodSeed(research,foodItems,'2026-12-13');
   const ids=['goji_berry_dried','xylitol','coconut_flour'];
   const changed=seed.filter(food=>research.some(row=>row.id===food.id && row.fodmap!==food.fodmap));
-  assert.deepEqual(changed.map(food=>food.id).sort(),[...ids].sort());
+  assert.deepEqual(changed,[]);
   for(const id of ids) {
     const food=seed.find(food=>food.id===id);
-    assert.equal(food.fodmap,'저포드맵');
-    assert.equal(food.checkedAt,'2026-12-14');
-    assert.equal(food.evidence,'secondary');
+    const original=research.find(row=>row.id===id);
+    assert.equal(food.fodmap,'고포드맵');
+    assert.equal(food.checkedAt,'2026-12-13');
+    assert.equal(food.evidence,original.evidence_level);
     assert.equal(food.serving,'');
-    assert.ok(food.sourceUrls.includes('https://developer.edamam.com/food-database-api-docs'));
-    assert.match(food.note,/FODMAP_FREE/);
-    assert.match(food.note,/섭취량/);
-    assert.equal(research.find(row=>row.id===id).fodmap,'고포드맵');
+    assert.deepEqual(food.sourceUrls,original.source_urls);
+    assert.equal(food.note,original.note);
+    assert.doesNotMatch(JSON.stringify(food),/Edamam|FODMAP_FREE|edamam\.com/);
   }
 });

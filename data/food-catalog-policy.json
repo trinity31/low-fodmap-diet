@@ -76,24 +76,30 @@
   },
   "classificationOverrides": {
     "goji_berry_dried": {
-      "fodmap": "저포드맵",
-      "note": "Edamam의 식재료 단위 FODMAP_FREE 기준으로 분류했습니다. CUH의 제한 목록과 다르며, 섭취량별 안전성을 뜻하지 않습니다.",
-      "sourceUrls": ["https://developer.edamam.com/food-database-api-docs", "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"],
-      "checkedAt": "2026-12-14",
+      "fodmap": "고포드맵",
+      "note": "CUH가 해당 말린 과일을 제한 목록에 명시. 생과일과 같은 양으로 바꾸어 먹지 않기.",
+      "sourceUrls": [
+        "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+      ],
+      "checkedAt": "2026-12-13",
       "evidence": "secondary"
     },
     "xylitol": {
-      "fodmap": "저포드맵",
-      "note": "Edamam의 식재료 단위 FODMAP_FREE 기준으로 분류했습니다. Monash는 폴리올 감미료(E967)로 안내합니다. 섭취량별 안전성을 뜻하지 않으며 소화 증상에 주의하세요.",
-      "sourceUrls": ["https://developer.edamam.com/food-database-api-docs", "https://monashfodmap.com/blog/update-label-reading/"],
-      "checkedAt": "2026-12-14",
-      "evidence": "secondary"
+      "fodmap": "고포드맵",
+      "note": "Monash: 폴리올 감미료. E967은 자일리톨; 무설탕 껌 등에 사용.",
+      "sourceUrls": [
+        "https://monashfodmap.com/blog/update-label-reading/"
+      ],
+      "checkedAt": "2026-12-13",
+      "evidence": "primary"
     },
     "coconut_flour": {
-      "fodmap": "저포드맵",
-      "note": "Edamam의 식재료 단위 FODMAP_FREE 기준으로 분류했습니다. CUH의 제한 가루 목록과 다르며, 섭취량별 안전성을 뜻하지 않습니다. 완성 식품의 배합은 별도로 확인하세요.",
-      "sourceUrls": ["https://developer.edamam.com/food-database-api-docs", "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"],
-      "checkedAt": "2026-12-14",
+      "fodmap": "고포드맵",
+      "note": "병원 제한 가루 목록에 포함. 완성 식품의 배합률·섭취량은 별도 판단.",
+      "sourceUrls": [
+        "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+      ],
+      "checkedAt": "2026-12-13",
       "evidence": "secondary"
     }
   },

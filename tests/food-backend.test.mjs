@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs';
 
 const seed = {id:'legacy-1',name:'사과',category:'과일',fodmap:'고포드맵',serving:'',note:'기존 분류',aliases:['apple'],sourceUrls:[],checkedAt:'2026-12-13',evidence:'limited',origin:'seed'};
 const load = () => import('../lib/server/food-repository.ts');
-test('reviewed Edamam corrections migrate existing seed grades and provenance without touching other or web records',async()=>{
+test('restoring original research migrates Edamam seed grades and provenance without touching other or web records',async()=>{
  const {openDatabase,FoodRepository}=await load();
  const dir=await mkdtemp(join(tmpdir(),'food-edamam-'));
  let db;
@@ -17,13 +17,16 @@ test('reviewed Edamam corrections migrate existing seed grades and provenance wi
   const catalog=JSON.parse(readFileSync('data/foods-seed.json','utf8'));
   const corrections=catalog.filter(food=>['goji_berry_dried','xylitol','coconut_flour'].includes(food.id));
   assert.equal(corrections.length,3);
-  for(const food of corrections)await repo.complete(food.name,{...food,fodmap:'고포드맵',note:'이전 근거',checkedAt:'2026-12-13',sourceUrls:[],evidence:'primary'});
+  for(const food of corrections)await repo.complete(food.name,{...food,fodmap:'저포드맵',note:'Edamam FODMAP_FREE',checkedAt:'2026-12-14',sourceUrls:['https://developer.edamam.com/food-database-api-docs'],evidence:'secondary'});
   await repo.complete(seed.name,seed);
   await repo.initialize([...corrections,{...seed,fodmap:'저포드맵'}]);
   await repo.initialize([...corrections,{...seed,fodmap:'저포드맵'}]);
-  for(const food of corrections)assert.deepEqual(await repo.find(food.name),food);
+  for(const food of corrections) {
+   assert.equal(food.fodmap,'고포드맵');
+   assert.deepEqual(await repo.find(food.name),food);
+  }
   assert.deepEqual(await repo.find(seed.name),seed);
-  const web={...corrections[1],origin:'web',fodmap:'고포드맵',note:'사용자 추가 근거'};
+  const web={...corrections[1],origin:'web',fodmap:'주의',note:'사용자 추가 근거'};
   await db.query('UPDATE fodmap_foods SET record=$2::jsonb WHERE id=$1',[web.id,JSON.stringify(web)]);
   await repo.initialize(corrections);
   assert.deepEqual(await repo.find(web.name),web);
