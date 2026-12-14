@@ -54,12 +54,15 @@ export class FoodRepository {
       // Apply catalog retirements to existing seed rows without touching user-added foods.
       await tx.query("DELETE FROM fodmap_keys WHERE food_id IN (SELECT id FROM fodmap_foods WHERE id=ANY($1::text[]) AND record->>'origin'='seed')",[catalogPolicy.retiredSeedIds]);
       await tx.query("DELETE FROM fodmap_foods WHERE id=ANY($1::text[]) AND record->>'origin'='seed'",[catalogPolicy.retiredSeedIds]);
+      const classificationOverrides: Record<string, object> = catalogPolicy.classificationOverrides;
       for (const food of seeds) {
         const inserted = await tx.query('INSERT INTO fodmap_foods(id,record) VALUES ($1,$2::jsonb) ON CONFLICT DO NOTHING RETURNING id', [food.id, JSON.stringify(food)]);
         let changed=inserted.rows.length>0;
-        if(!changed && Object.hasOwn(catalogPolicy.displayNames,food.id)) {
-          // Scope notes change only when explicitly curated; classifications and evidence stay intact.
-          const metadata=JSON.stringify({name:food.name,aliases:food.aliases,...(Object.hasOwn(catalogPolicy.notes,food.id)?{note:food.note}:{})});
+        const rename=Object.hasOwn(catalogPolicy.displayNames,food.id);
+        const classification=classificationOverrides[food.id];
+        if(!changed && (rename || classification)) {
+          // Only explicitly reviewed overrides may replace a stored seed classification.
+          const metadata=JSON.stringify({...(rename?{name:food.name,aliases:food.aliases,...(Object.hasOwn(catalogPolicy.notes,food.id)?{note:food.note}:{})}:{}),...classification});
           const updated=await tx.query("UPDATE fodmap_foods SET record=record || $2::jsonb WHERE id=$1 AND record->>'origin'='seed' AND NOT (record @> $2::jsonb) RETURNING id",[food.id,metadata]);
           changed=updated.rows.length>0;
         }

@@ -23,6 +23,7 @@ export function buildFoodSeed(research, legacy, checkedAt) {
       aliases: [...new Set([row.name_ko, row.id.replaceAll('_', ' '), ...(policy.aliases[id] ?? [])])].filter(x => x !== name),
       sourceUrls: [...new Set(row.source_urls)], checkedAt,
       evidence: row.evidence_level, origin: 'seed',
+      ...(policy.classificationOverrides[id] ?? {}),
     };
   });
   const sources = ['https://www.monashfodmap.com/about-fodmap-and-ibs/frequently-asked-questions/'];

@@ -3,9 +3,33 @@ import assert from 'node:assert/strict';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { readFileSync } from 'node:fs';
 
 const seed = {id:'legacy-1',name:'사과',category:'과일',fodmap:'고포드맵',serving:'',note:'기존 분류',aliases:['apple'],sourceUrls:[],checkedAt:'2026-12-13',evidence:'limited',origin:'seed'};
 const load = () => import('../lib/server/food-repository.ts');
+test('reviewed Edamam corrections migrate existing seed grades and provenance without touching other or web records',async()=>{
+ const {openDatabase,FoodRepository}=await load();
+ const dir=await mkdtemp(join(tmpdir(),'food-edamam-'));
+ let db;
+ try {
+  db=await openDatabase({FOOD_LOCAL_DB_PATH:dir});
+  const repo=new FoodRepository(db);await repo.initialize([]);
+  const catalog=JSON.parse(readFileSync('data/foods-seed.json','utf8'));
+  const corrections=catalog.filter(food=>['goji_berry_dried','xylitol','coconut_flour'].includes(food.id));
+  assert.equal(corrections.length,3);
+  for(const food of corrections)await repo.complete(food.name,{...food,fodmap:'고포드맵',note:'이전 근거',checkedAt:'2026-12-13',sourceUrls:[],evidence:'primary'});
+  await repo.complete(seed.name,seed);
+  await repo.initialize([...corrections,{...seed,fodmap:'저포드맵'}]);
+  await repo.initialize([...corrections,{...seed,fodmap:'저포드맵'}]);
+  for(const food of corrections)assert.deepEqual(await repo.find(food.name),food);
+  assert.deepEqual(await repo.find(seed.name),seed);
+  const web={...corrections[1],origin:'web',fodmap:'고포드맵',note:'사용자 추가 근거'};
+  await db.query('UPDATE fodmap_foods SET record=$2::jsonb WHERE id=$1',[web.id,JSON.stringify(web)]);
+  await repo.initialize(corrections);
+  assert.deepEqual(await repo.find(web.name),web);
+  assert.equal((await repo.list('',50,0)).total,4);
+ } finally {if(db)await db.close();await rm(dir,{recursive:true,force:true});}
+});
 test('database is configuration-required without explicit persistence and forbids Vercel local storage',async()=>{
  const {openDatabase}=await load();
  await assert.rejects(()=>openDatabase({}),/database_configuration_required/);

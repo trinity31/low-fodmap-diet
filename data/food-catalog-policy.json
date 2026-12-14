@@ -74,6 +74,29 @@
     "hard_cheese": ["숙성 치즈(체더 등 단단한 치즈)"],
     "button_mushroom_canned_drained": ["양송이버섯(소금물 통조림·물기 제거)"]
   },
+  "classificationOverrides": {
+    "goji_berry_dried": {
+      "fodmap": "저포드맵",
+      "note": "Edamam의 식재료 단위 FODMAP_FREE 기준으로 분류했습니다. CUH의 제한 목록과 다르며, 섭취량별 안전성을 뜻하지 않습니다.",
+      "sourceUrls": ["https://developer.edamam.com/food-database-api-docs", "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"],
+      "checkedAt": "2026-12-14",
+      "evidence": "secondary"
+    },
+    "xylitol": {
+      "fodmap": "저포드맵",
+      "note": "Edamam의 식재료 단위 FODMAP_FREE 기준으로 분류했습니다. Monash는 폴리올 감미료(E967)로 안내합니다. 섭취량별 안전성을 뜻하지 않으며 소화 증상에 주의하세요.",
+      "sourceUrls": ["https://developer.edamam.com/food-database-api-docs", "https://monashfodmap.com/blog/update-label-reading/"],
+      "checkedAt": "2026-12-14",
+      "evidence": "secondary"
+    },
+    "coconut_flour": {
+      "fodmap": "저포드맵",
+      "note": "Edamam의 식재료 단위 FODMAP_FREE 기준으로 분류했습니다. CUH의 제한 가루 목록과 다르며, 섭취량별 안전성을 뜻하지 않습니다. 완성 식품의 배합은 별도로 확인하세요.",
+      "sourceUrls": ["https://developer.edamam.com/food-database-api-docs", "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"],
+      "checkedAt": "2026-12-14",
+      "evidence": "secondary"
+    }
+  },
   "notes": {
     "kidney_beans_dried_cooked": "건조 강낭콩을 삶은 형태 기준. Monash가 고GOS 콩류로 명시. 통조림·물기 제거 형태와 구별.",
     "lentils_dried_green_cooked": "건조 그린 렌틸콩을 삶아 물을 버린 형태 기준. 소량 저포드맵 분량이 있으며 통조림과 양 기준이 다름.",

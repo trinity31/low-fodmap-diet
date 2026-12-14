@@ -43,3 +43,11 @@
 ## 기존 DB 반영
 
 초기화 시 제외 정책의 ID 중 `origin: seed`인 항목과 검색 키만 제거한다. 명칭 변경도 명시한 초기 항목의 이름·별칭과 별도로 명시한 조건 설명에만 적용한다. 사용자 추가 식품과 기존 식품 분류를 일괄 덮어쓰지 않으며, 반복 초기화해도 결과가 같아야 한다.
+
+## Edamam 기준을 선택한 3개 항목
+
+2026-12-14 API 대조 결과와 사용자 결정에 따라 구기자(건조), 자일리톨, 코코넛가루를 고포드맵에서 저포드맵으로 변경했다. `classificationOverrides`에 명시한 이 3개 초기 식품에만 분류·설명·출처·확인일·근거 수준 변경을 적용한다. 공개자료 조사 원본은 변경하지 않으며, 사용자 추가 식품은 보존한다.
+
+대응 식품 ID는 각각 `food_anx5vlda46400xa1w6bcyav2oj2a`(Goji Berries, Dried), `food_acklt2ha01jg1ibylrrfvbzylpz8`(Birch Xylitol), `food_bc5181abdls6iab2osjpha7jjzpo`(Coconut Meal/Flour)다. 세 식품 모두 개별 `/nutrients` 요청에서 `FODMAP_FREE`가 확인됐고, 자일리톨은 재조회로도 확인했다. 인증 정보나 API 응답 원문은 저장소에 포함하지 않는다.
+
+Edamam 지원 답변에 따르면 이 라벨은 섭취량과 무관한 식재료 단위 판정이다. 검증된 저포드맵 섭취량으로 해석하지 않으며 권장량을 만들어 넣지 않는다. CUH는 건조 구기자와 코코넛가루를 제한 목록에, Monash는 자일리톨을 폴리올 감미료로 안내하므로, 상세 설명에 기준 차이와 섭취 시 주의를 남긴다. 출처는 [Edamam 공식 문서](https://developer.edamam.com/food-database-api-docs)와 기존 자료를 함께 표시하고, 실험실 직접 검사 근거로 오인하지 않도록 `secondary`로 저장한다.

@@ -46,3 +46,21 @@ test('curated display names override legacy labels without replacing ingredient 
   assert.ok(egg.aliases.includes('계란'));
   assert.equal(seed.length,201);
 });
+
+test('only the three reviewed Edamam decisions replace research classifications with dated provenance', () => {
+  const seed=buildFoodSeed(research,foodItems,'2026-12-13');
+  const ids=['goji_berry_dried','xylitol','coconut_flour'];
+  const changed=seed.filter(food=>research.some(row=>row.id===food.id && row.fodmap!==food.fodmap));
+  assert.deepEqual(changed.map(food=>food.id).sort(),[...ids].sort());
+  for(const id of ids) {
+    const food=seed.find(food=>food.id===id);
+    assert.equal(food.fodmap,'저포드맵');
+    assert.equal(food.checkedAt,'2026-12-14');
+    assert.equal(food.evidence,'secondary');
+    assert.equal(food.serving,'');
+    assert.ok(food.sourceUrls.includes('https://developer.edamam.com/food-database-api-docs'));
+    assert.match(food.note,/FODMAP_FREE/);
+    assert.match(food.note,/섭취량/);
+    assert.equal(research.find(row=>row.id===id).fodmap,'고포드맵');
+  }
+});
