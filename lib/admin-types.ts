@@ -8,3 +8,4 @@ export type AdminFoodRequest={
  recipe:Menu|null;recipePublished:boolean;generating:boolean;processing:boolean;
 };
 export type AdminAction='research'|'saveFood'|'approve'|'reject'|'generateRecipe'|'saveRecipe'|'publishRecipe';
+export type PaidUsage=Record<'hour'|'day',{used:number;limit:number;resetsAt:string}>;

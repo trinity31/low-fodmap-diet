@@ -27,6 +27,7 @@ test('admin paid limits are shared and failures do not publish food or leak prov
   for(const [query,expected] of [['실패 재료',502],['초과 재료',429]]){
    const {id}=await (await c.handlers.requestsPOST(request('/api/food-requests',{query}))).json();
    const r=await c.handlers.actionPOST(request('/api/admin/requests',{id,action:'research',version:1},cookie));
+   if(expected===429){const error=await r.clone().json();assert.equal(error.scope,'day');assert.equal(error.limit,1);assert.ok(Number.isFinite(Date.parse(error.retryAt)));}
    assert.equal(r.status,expected);assert.ok(!(await r.text()).includes('provider-private-detail'));assert.equal(await c.foods.find(query),null);
   }
   assert.equal(calls,1);
