@@ -20,6 +20,19 @@ test('synthetic transport exercises Responses request and validates actual searc
  });
  assert.equal(calls,1);assert.equal(result.fodmap,'저포드맵');assert.equal(result.origin,'web');assert.deepEqual(result.sourceUrls,[url]);
 });
+test('PDF page fragments refer to the same retrieved document, while different paths and query strings do not',async()=>{
+ const {researchFood}=await import('../lib/server/food-provider.ts');
+ const document='https://fodmapfriendly.com/wp-content/uploads/2021/07/Low-FODMAP-Foods-Checklist.pdf';
+ const response=(source,citation,portionVerified=true)=>{
+  const data=answer({name:'레디시',sourceUrls:[citation],serving:'75g',portionVerified});
+  const body=envelope(data);body.output[0].action.sources=[{type:'url',url:source}];return Response.json(body);
+ };
+ for(const [retrieved,cited] of [[document+'#page=1',document],[document,document+'#page=1']]){
+  const food=await researchFood('레디시',config,async()=>response(retrieved,cited));assert.equal(food.fodmap,'저포드맵');assert.deepEqual(food.sourceUrls,[cited]);
+ }
+ const uncertain=await researchFood('레디시',config,async()=>response(document+'#page=1',document,false));assert.equal(uncertain.fodmap,'주의');
+ for(const citation of [document.replace('Checklist','Other'),document+'?different=1','https://evil.example/checklist.pdf'])await assert.rejects(()=>researchFood('레디시',config,async()=>response(document+'#page=1',citation)),/provider_failed/);
+});
 test('provider rejects unrelated names, aliases, substrings and preparation variants',async()=>{
  const {researchFood}=await import('../lib/server/food-provider.ts');
  for(const changes of [
