@@ -58,16 +58,16 @@ try {
   }
   assert.ok(ready, 'production app readiness');
   let catalog;
-  await check('real PostgreSQL route seeds all 241 foods and keeps 3 labels', async () => {
+  await check('real PostgreSQL route seeds all 202 foods and keeps 3 labels', async () => {
     const r = await fetch(origin + '/api/foods?limit=1000'); assert.equal(r.status, 200);
-    catalog = await r.json(); assert.equal(catalog.total, 241); assert.equal(catalog.items.length, 241);
-    assert.equal(new Set(catalog.items.map(x => x.id)).size, 241);
+    catalog = await r.json(); assert.equal(catalog.total, 202); assert.equal(catalog.items.length, 202);
+    assert.equal(new Set(catalog.items.map(x => x.id)).size, 202);
     assert.equal(catalog.researchAvailable, false);
     for (const food of catalog.items) assert.ok(['저포드맵', '주의', '고포드맵'].includes(food.fodmap));
   });
   await check('repeat GET preserves seed cardinality', async () => {
     const r = await fetch(origin + '/api/foods?limit=10&offset=10'); const data = await r.json();
-    assert.equal(data.total, 241); assert.equal(data.items.length, 10);
+    assert.equal(data.total, 202); assert.equal(data.items.length, 10);
   });
   await check('full DB search finds imported food outside original 18', async () => {
     const r = await fetch(origin + '/api/foods?q=' + encodeURIComponent('블루베리')); const data = await r.json();
@@ -110,8 +110,21 @@ try {
     const berryId = catalog.items.find(x => x.name === '블루베리').id;
     assert.ok(stored.fridge.includes('potato')); assert.ok(stored.fridge.includes(berryId)); assert.deepEqual(stored.savedMenus, ['rice-egg-spinach-bowl']);
     await page.reload(); await page.getByRole('button', { name: '냉장고', exact: true }).click();
-    await page.getByRole('button', { name: /블루베리/ }).waitFor();
-    assert.ok((await page.getByRole('button', { name: /블루베리/ }).getAttribute('aria-pressed')) === 'true');
+    await page.getByRole('button', { name: '블루베리 삭제', exact: true }).waitFor();
+    assert.equal(await page.locator('.selected-ingredient').count(), 2);
+  });
+  await check('fridge and favorites show only saved ingredients and remove them independently', async () => {
+    await page.getByRole('button', { name: '블루베리 삭제', exact: true }).click();
+    assert.equal(await page.locator('.selected-ingredient').count(), 1);
+    let stored = JSON.parse(await page.evaluate(() => localStorage.getItem('lowfodmap-state')));
+    assert.deepEqual(stored.fridge, ['potato']); assert.deepEqual(stored.favorites, ['rice']);
+    await page.getByRole('button', { name: '즐겨찾기', exact: true }).click();
+    assert.equal(await page.locator('.selected-ingredient').count(), 1);
+    await page.getByRole('button', { name: '쌀밥 삭제', exact: true }).click();
+    assert.equal(await page.locator('.selected-ingredient').count(), 0);
+    stored = JSON.parse(await page.evaluate(() => localStorage.getItem('lowfodmap-state')));
+    assert.deepEqual(stored.fridge, ['potato']); assert.deepEqual(stored.favorites, []);
+    assert.deepEqual(stored.savedMenus, ['rice-egg-spinach-bowl']);
   });
   await check('mobile remains in viewport with 3 classification labels', async () => {
     await page.setViewportSize({ width: 390, height: 844 });
@@ -130,10 +143,10 @@ try {
   const inspection = new Pool({ connectionString: dbUrl, max: 1 });
   try {
     const persisted = await inspection.query('SELECT COUNT(*) AS total FROM fodmap_foods');
-    assert.equal(Number(persisted.rows[0].total), 241);
+    assert.equal(Number(persisted.rows[0].total), 202);
   } finally { await inspection.end(); }
   fs.writeFileSync(path.join(evidence, 'local-acceptance.json'), JSON.stringify({ passed: true, tests, realPostgreSQL: true,
-    realProductionBrowser: true, realProviderCalls: 0, paidPosts, pageErrors, totalFoods: 241 }, null, 2));
+    realProductionBrowser: true, realProviderCalls: 0, paidPosts, pageErrors, totalFoods: 202 }, null, 2));
   console.log('ACCEPTANCE_PASSED', tests.length);
 } catch (error) {
   fs.writeFileSync(path.join(evidence, 'local-acceptance-failure.json'), JSON.stringify({ passed: false, completedTests: tests, error: String(error) }, null, 2));

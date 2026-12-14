@@ -465,18 +465,6 @@
     "evidence_level": "primary"
   },
   {
-    "id": "bulgur_wheat",
-    "name_ko": "불구르(밀)",
-    "category": "곡류·면·빵",
-    "fodmap": "주의",
-    "note": "병원 제한 목록이나 Monash는 소량의 저포드맵 분량 제시. 양 확인 필요.",
-    "source_urls": [
-      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/",
-      "https://www.monashfodmap.com/blog/getting-enough-fibre/"
-    ],
-    "evidence_level": "secondary"
-  },
-  {
     "id": "sourdough_bread",
     "name_ko": "사워도우 빵",
     "category": "곡류·면·빵",

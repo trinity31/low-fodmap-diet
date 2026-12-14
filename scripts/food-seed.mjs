@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import policy from '../data/food-catalog-policy.json' with {type:'json'};
 
 /** Explicit identity crosswalks only: do not collapse generic fish into salmon. */
 const LEGACY = {
@@ -11,13 +12,15 @@ const LEGACY = {
 
 export function buildFoodSeed(research, legacy, checkedAt) {
   const oldById = new Map(legacy.map(food => [food.id, food]));
-  const seed = research.map(row => {
+  const retired = new Set(policy.retiredSeedIds);
+  const seed = research.filter(row => !retired.has(row.id)).map(row => {
     const id = LEGACY[row.id] ?? (oldById.has(row.id) ? `food-${row.id}` : row.id);
     const old = LEGACY[row.id] ? oldById.get(id) : undefined;
-    const name = old?.name ?? row.name_ko;
+    const name = policy.displayNames[id] ?? old?.name ?? row.name_ko;
     return {
       id, name, category: row.category, fodmap: row.fodmap, serving: '',
-      note: row.note, aliases: [...new Set([row.name_ko, row.id.replaceAll('_', ' ')])].filter(x => x !== name),
+      note: policy.notes[id] ?? row.note,
+      aliases: [...new Set([row.name_ko, row.id.replaceAll('_', ' '), ...(policy.aliases[id] ?? [])])].filter(x => x !== name),
       sourceUrls: [...new Set(row.source_urls)], checkedAt,
       evidence: row.evidence_level, origin: 'seed',
     };

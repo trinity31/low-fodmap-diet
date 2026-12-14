@@ -1,5 +1,6 @@
 // Server boundary: import only from route handlers or other lib/server modules.
 import type { FoodRecord } from '../food-types';
+import catalogPolicy from '../../data/food-catalog-policy.json';
 
 export type Queryable = { query<T = Record<string, unknown>>(sql: string, values?: unknown[]): Promise<{rows: T[]}> };
 export type Database = Queryable & { transaction<T>(fn: (tx: Queryable) => Promise<T>): Promise<T>; close(): Promise<void> };
@@ -50,9 +51,19 @@ export class FoodRepository {
       await tx.query('CREATE TABLE IF NOT EXISTS fodmap_jobs (key TEXT PRIMARY KEY, status TEXT NOT NULL, updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP)');
       await tx.query('CREATE TABLE IF NOT EXISTS fodmap_limits (key TEXT PRIMARY KEY, count INTEGER NOT NULL)');
       await tx.query('SELECT id FROM fodmap_mutex WHERE id=1 FOR UPDATE');
+      // Apply catalog retirements to existing seed rows without touching user-added foods.
+      await tx.query("DELETE FROM fodmap_keys WHERE food_id IN (SELECT id FROM fodmap_foods WHERE id=ANY($1::text[]) AND record->>'origin'='seed')",[catalogPolicy.retiredSeedIds]);
+      await tx.query("DELETE FROM fodmap_foods WHERE id=ANY($1::text[]) AND record->>'origin'='seed'",[catalogPolicy.retiredSeedIds]);
       for (const food of seeds) {
         const inserted = await tx.query('INSERT INTO fodmap_foods(id,record) VALUES ($1,$2::jsonb) ON CONFLICT DO NOTHING RETURNING id', [food.id, JSON.stringify(food)]);
-        if (inserted.rows.length) for (const key of new Set([food.name,...food.aliases].map(normalizeQuery))) {
+        let changed=inserted.rows.length>0;
+        if(!changed && Object.hasOwn(catalogPolicy.displayNames,food.id)) {
+          // Scope notes change only when explicitly curated; classifications and evidence stay intact.
+          const metadata=JSON.stringify({name:food.name,aliases:food.aliases,...(Object.hasOwn(catalogPolicy.notes,food.id)?{note:food.note}:{})});
+          const updated=await tx.query("UPDATE fodmap_foods SET record=record || $2::jsonb WHERE id=$1 AND record->>'origin'='seed' AND NOT (record @> $2::jsonb) RETURNING id",[food.id,metadata]);
+          changed=updated.rows.length>0;
+        }
+        if (changed) for (const key of new Set([food.name,...food.aliases].map(normalizeQuery))) {
           await tx.query('INSERT INTO fodmap_keys(key,food_id) VALUES ($1,$2) ON CONFLICT DO NOTHING', [key,food.id]);
         }
       }

@@ -349,6 +349,26 @@ button {
   flex-wrap: wrap;
 }
 
+.ingredient-filter { min-width: 0; width: 100%; margin: 0; padding: 0; border: 0; }
+.ingredient-filter-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.ingredient-filter .selected-ingredients { margin: 12px 0; }
+.ingredient-filter .selected-ingredients-empty { margin: 12px 0; }
+.ingredient-filter .ingredient-filter-search { width: 100%; max-width: 420px; background: var(--bg-page); border: 1px solid var(--hairline-strong); }
+.ingredient-filter-search input { min-width: 0; width: 100%; }
+.ingredient-filter-search svg { flex: 0 0 20px; width: 20px; height: 20px; }
+.ingredient-filter-search:focus-within { outline: 2px solid var(--ink-primary); outline-offset: 2px; }
+.ingredient-filter-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--ink-secondary); font-size: 13px; }
+.ingredient-filter-actions .mode-btn { padding: 0 12px; border: 1px solid var(--hairline-strong); }
+.ingredient-filter-actions button:disabled { opacity: .5; cursor: not-allowed; }
+.ingredient-filter-choices { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 8px; max-height: 280px; overflow-y: auto; margin-top: 12px; padding: 4px; }
+.ingredient-filter-chip { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; min-height: 44px; padding: 8px 12px; border: 1px solid var(--hairline-strong); border-radius: var(--radius-pill); background: var(--bg-page); color: var(--ink-secondary); font-size: 14px; overflow-wrap: anywhere; text-align: left; }
+.ingredient-filter-chip:hover { background: var(--mint-soft); }
+.ingredient-filter-chip.is-selected { border-color: var(--ink-primary); background: var(--pastel-mint); color: var(--ink-primary); font-weight: 700; }
+.ingredient-filter-result { margin: -12px 0 24px; color: var(--ink-secondary); font-size: 14px; }
+@media (pointer: coarse) {
+  .ingredient-filter-actions .mode-btn { height: 44px; }
+}
+
 .ing-pill {
   padding: 7px 14px;
   border-radius: var(--radius-pill);
@@ -661,6 +681,47 @@ button {
   background-color: var(--pastel-butter);
   color: var(--ink-primary);
   font-weight: 900;
+}
+
+.selected-ingredients {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  width: 100%;
+}
+
+.selected-ingredient {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 6px 6px 6px 16px;
+  border-radius: var(--radius-pill);
+  background: var(--pastel-mint);
+  color: var(--ink-primary);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.favorites-board .selected-ingredient { background: var(--pastel-butter); }
+.selected-ingredient-name { min-width: 0; overflow-wrap: anywhere; }
+.selected-ingredient-remove {
+  display: grid;
+  place-items: center;
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: var(--ink-secondary);
+}
+.selected-ingredient-remove:hover { background: var(--bg-page); color: var(--ink-primary); }
+.selected-ingredient-remove svg { width: 14px; height: 14px; }
+.selected-ingredients-empty { color: var(--ink-secondary); font-size: 14px; }
+
+@media (pointer: coarse) {
+  .selected-ingredient-remove { flex-basis: 44px; width: 44px; height: 44px; }
 }
 
 /* Recipe Detail Drawer / Modal */
@@ -1211,8 +1272,10 @@ h1 {
 /* Catalog additions: retain the existing cards, colors and layout. */
 .food-search-form { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; max-width: 100%; }
 .food-search-form .search-box { min-width: 0; max-width: 100%; }
-.food-research-btn { white-space: nowrap; }
-.food-research-btn:disabled, .catalog-more:disabled { opacity: .5; cursor: not-allowed; }
+.food-research-btn { height: 46px; border: 1px solid var(--ink-primary); background: transparent; color: var(--ink-primary); white-space: nowrap; }
+.food-research-btn:hover:not(:disabled) { background: var(--mint-soft); }
+.food-research-btn:disabled { border-color: var(--hairline-strong); background: var(--bg-panel); color: var(--ink-secondary); cursor: not-allowed; }
+.catalog-more:disabled { opacity: .5; cursor: not-allowed; }
 .catalog-status { margin: 10px 0 18px; color: var(--ink-secondary); font-size: 13px; line-height: 1.7; }
 .food-source { margin-top: 8px; color: var(--ink-secondary); font-size: 12px; line-height: 1.7; overflow-wrap: anywhere; }
 .food-source summary { cursor: pointer; width: fit-content; }

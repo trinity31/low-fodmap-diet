@@ -15,7 +15,9 @@ GET accepts `q` (optional), `limit` (default 50; 1–1000), `offset` (default 0;
 
 ## Runtime configuration
 
-`DATABASE_URL` selects external PostgreSQL (`pg` pool; one acquired client per transaction). Otherwise an explicit `FOOD_LOCAL_DB_PATH` selects persistent PGlite, **only outside Vercel**. There is no fallback DB, automatic in-memory mode, or Vercel filesystem database. Seed initialization imports only `data/foods-seed.json`, is idempotent, and never overwrites an existing record/classification.
+`data/food-catalog-policy.json` curates the initial catalog for Korean grocery shopping, including familiar imports. Retired seed IDs and their lookup keys are removed transactionally during initialization, including existing databases. Retirements apply only to `origin: seed`, preserving user-added web records. Explicitly renamed seed records receive curated name/alias metadata updates. Notes update only for IDs explicitly listed in the policy, retaining preparation conditions omitted from shorter labels. Classifications and evidence remain intact. Original names remain aliases; curated additional aliases preserve earlier display names and the egg synonym 계란.
+
+`DATABASE_URL` selects external PostgreSQL (`pg` pool; one acquired client per transaction). Otherwise an explicit `FOOD_LOCAL_DB_PATH` selects persistent PGlite, **only outside Vercel**. There is no fallback DB, automatic in-memory mode, or Vercel filesystem database. Seed initialization imports `data/foods-seed.json` and the explicit curation policy, is idempotent, and never overwrites an existing classification.
 
 Paid research requires all of `OPENAI_API_KEY`, explicit `OPENAI_MODEL`, `FOOD_RESEARCH_RATE_SECRET` (>=32 characters), and deployed `APP_ORIGIN` (exact HTTPS origin, no trailing slash). Explicit local PGlite can omit `APP_ORIGIN` only for loopback same-origin requests. Invalid explicitly supplied Origin configuration fails closed. Missing provider settings still allow exact canonical/alias DB hits. No live provider credentials were used by the tests.
 
@@ -34,6 +36,6 @@ node --import tsx --test tests/food-backend.test.mjs tests/food-provider.test.mj
 npm run typecheck
 ```
 
-The tests use **real disk-backed PGlite's PostgreSQL engine**, with a **strictly synthetic Responses transport**. `food-routes.test.mjs` calls the actual production Next route exports, verifies lazy initialization with241 seed records, saves a synthetic response, closes the database, reopens it, and confirms a DB cache hit without another provider call. This is not a real OpenAI success or an external PostgreSQL wire-protocol deployment test. RED/GREEN receipts are in `evidence/food-search/backend-*.log`.
+The tests use **real disk-backed PGlite's PostgreSQL engine**, with a **strictly synthetic Responses transport**. `food-routes.test.mjs` calls the actual production Next route exports, verifies lazy initialization with202 seed records, saves a synthetic response, closes the database, reopens it, and confirms a DB cache hit without another provider call. This is not a real OpenAI success or an external PostgreSQL wire-protocol deployment test. RED/GREEN receipts are in `evidence/food-search/backend-*.log`.
 
 No external PostgreSQL server, production DSN, real model compatibility, paid search, or hosting configuration was exercised. Verify those separately after supplying intentional application credentials. Parent owns Next build/browser integration and shared contract/seed/configuration.

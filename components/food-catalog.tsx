@@ -77,11 +77,9 @@ export function FoodCatalog({ client, snapshot, fridge, favorites, onToggleFridg
         </form>
       </div>
       <div className="catalog-status" aria-live="polite">
-        {snapshot.loading ? <p>DB에서 식품을 찾는 중…</p> : snapshot.status === 'ready' && <p>DB 검색 결과 총 {snapshot.total}개 · 현재 {snapshot.items.length}개 표시</p>}
-        {missing && !snapshot.loading && snapshot.status === 'ready' && <p>{snapshot.researchAvailable
-          ? '등록되지 않은 식품은 버튼이나 Enter로만 웹 조사 후 저장합니다.'
-          : '웹 조사는 서버 설정이 필요해요. DB 검색은 계속 사용할 수 있어요.'}</p>}
-        {missing && <p>웹 조사는 AI API 비용이 발생할 수 있어요. 입력만으로는 조사하지 않아요.</p>}
+        {snapshot.loading ? <p>DB에서 식품을 찾는 중…</p> : snapshot.status === 'ready' && <p>총 {snapshot.total}개</p>}
+        {missing && !snapshot.loading && snapshot.status === 'ready' && !snapshot.researchAvailable &&
+          <p>웹 조사는 서버 설정이 필요해요. DB 검색은 계속 사용할 수 있어요.</p>}
         {snapshot.notice && <p>{snapshot.notice}</p>}
       </div>
       {snapshot.error && <p className="warning" role="alert">{snapshot.error} {snapshot.status === 'error' && <>

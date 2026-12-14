@@ -2,11 +2,13 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { foodItems, menus } from '../lib/catalog';
-import { getRecommendations } from '../lib/recommendation';
+import { filterMenusByIngredients, getRecommendations } from '../lib/recommendation';
 import { Icon, type IconName } from '../components/icon';
-import { MenuCard, IngredientPills } from '../components/menu-card';
+import { IngredientPills, MenuCard } from '../components/menu-card';
 import { RecipeDetail } from '../components/recipe-detail';
 import { FoodCatalog, useFoodCatalog } from '../components/food-catalog';
+import { SelectedIngredients } from '../components/selected-ingredients';
+import { IngredientFilter } from '../components/ingredient-filter';
 
 const STORAGE_VERSION = 1;
 const EMPTY_STATE = {
@@ -16,7 +18,7 @@ const EMPTY_STATE = {
   savedMenus: [] as string[],
 };
 type Tab = '메뉴' | '식품 분류' | '냉장고' | '즐겨찾기';
-type FilterMode = 'none' | 'fridge' | 'favorites';
+type FilterMode = 'none' | 'fridge' | 'favorites' | 'ingredients';
 type LocalState = typeof EMPTY_STATE;
 
 function readLocalState(): LocalState {
@@ -49,18 +51,22 @@ export default function Page() {
   const [tab, setTab] = useState<Tab>('메뉴');
   const [state, setState] = useState<LocalState>(EMPTY_STATE);
   const [filterMode, setFilterMode] = useState<FilterMode>('none');
+  const [selectedFilterIds, setSelectedFilterIds] = useState<string[]>([]);
+  const [ingredientQuery, setIngredientQuery] = useState('');
   const [selectedMenuId, setSelectedMenuId] = useState<string | null>(null);
   const [storageError, setStorageError] = useState(false);
   const [hydrated, setHydrated] = useState(false);
   const { client: foodClient, snapshot: foodCatalog } = useFoodCatalog([...state.fridge, ...state.favorites], hydrated);
+  const ingredientChoices = useMemo(() => foodCatalog.status === 'error'
+    ? [...new Map([...foodItems, ...foodCatalog.records].map((food) => [food.id, food])).values()]
+    : foodCatalog.records, [foodCatalog.records, foodCatalog.status]);
   const selectionFoods = useMemo(() => {
-    const available = foodCatalog.status === 'error' ? [...foodItems, ...foodCatalog.records] : foodCatalog.records;
-    const known = new Map(available.map((food) => [food.id, { id: food.id, name: food.name }]));
+    const known = new Map(ingredientChoices.map((food) => [food.id, { id: food.id, name: food.name }]));
     for (const id of [...state.fridge, ...state.favorites]) {
       if (!known.has(id)) known.set(id, { id, name: foodItems.find((food) => food.id === id)?.name ?? `${id} (저장된 재료)` });
     }
     return [...known.values()];
-  }, [foodCatalog.records, foodCatalog.status, state.fridge, state.favorites]);
+  }, [ingredientChoices, state.fridge, state.favorites]);
 
   useEffect(() => {
     setState(readLocalState());
@@ -77,20 +83,36 @@ export default function Page() {
     }
   }, [hydrated, state]);
 
-  const filterIds = filterMode === 'fridge' ? state.fridge : filterMode === 'favorites' ? state.favorites : [];
-  const recommendation = useMemo(() => getRecommendations(menus, filterIds, 11, menus.length), [filterIds]);
+  const sourceFilterIds = filterMode === 'fridge' ? state.fridge : filterMode === 'favorites' ? state.favorites : [];
+  const filterIds = filterMode === 'ingredients' ? selectedFilterIds : sourceFilterIds;
+  const filterAllIngredients = filterMode === 'ingredients';
+  const selectionRequired = filterAllIngredients && filterIds.length === 0;
+  const recommendation = useMemo(() => {
+    if (filterAllIngredients) {
+      const items = filterMenusByIngredients(menus, filterIds);
+      return { items, needsGeneration: filterIds.length > 0 && items.length === 0 };
+    }
+    return getRecommendations(menus, filterIds, 11, menus.length);
+  }, [filterIds, filterAllIngredients]);
   const selectedMenu = menus.find((menu) => menu.id === selectedMenuId) ?? null;
+
+  const selectFilterMode = (mode: FilterMode) => {
+    setFilterMode(mode);
+  };
 
   const updateState = (recipe: (previous: LocalState) => LocalState) => setState((previous) => recipe(previous));
   const toggleFridge = (id: string) =>
     updateState((previous) => ({ ...previous, fridge: toggle(previous.fridge, id) }));
   const toggleFavorite = (id: string) =>
     updateState((previous) => ({ ...previous, favorites: toggle(previous.favorites, id) }));
+  const removeFridge = (id: string) =>
+    updateState((previous) => ({ ...previous, fridge: previous.fridge.filter((item) => item !== id) }));
+  const removeFavorite = (id: string) =>
+    updateState((previous) => ({ ...previous, favorites: previous.favorites.filter((item) => item !== id) }));
   const toggleSavedMenu = (id: string) =>
     updateState((previous) => ({ ...previous, savedMenus: toggle(previous.savedMenus, id) }));
   const savedMenus = menus.filter((menu) => state.savedMenus.includes(menu.id));
 
-  const activeIngredients = filterMode === 'none' ? [] : filterIds;
   const navItems: { tab: Tab; label: string; icon: IconName }[] = [
     { tab: '메뉴', label: '홈', icon: 'home' },
     { tab: '식품 분류', label: '식품 분류', icon: 'search' },
@@ -152,7 +174,9 @@ export default function Page() {
             <div className="home-top">
               <div className="home-title-group">
                 <h1>오늘의 저포드맵 한 끼</h1>
-                <p>오늘 한 끼 메뉴를 골라보세요. 1인분 메뉴 {menus.length}가지를 모두 살펴보세요.</p>
+                <p>{filterAllIngredients
+                  ? '선택한 재료가 모두 들어간 메뉴를 찾아보세요.'
+                  : <>오늘 한 끼 메뉴를 골라보세요. 1인분 메뉴 {menus.length}가지를 모두 살펴보세요.</>}</p>
               </div>
             </div>
             <div className="filter-panel">
@@ -162,7 +186,7 @@ export default function Page() {
                   className={`mode-btn ${filterMode === 'none' ? 'is-active' : ''}`}
                   type="button"
                   aria-pressed={filterMode === 'none'}
-                  onClick={() => setFilterMode('none')}
+                  onClick={() => selectFilterMode('none')}
                 >
                   전체 추천
                 </button>
@@ -170,7 +194,7 @@ export default function Page() {
                   className={`mode-btn ${filterMode === 'fridge' ? 'is-active' : ''}`}
                   type="button"
                   aria-pressed={filterMode === 'fridge'}
-                  onClick={() => setFilterMode('fridge')}
+                  onClick={() => selectFilterMode('fridge')}
                 >
                   <Icon name="fridge" />
                   냉장고 재료
@@ -179,30 +203,53 @@ export default function Page() {
                   className={`mode-btn ${filterMode === 'favorites' ? 'is-active' : ''}`}
                   type="button"
                   aria-pressed={filterMode === 'favorites'}
-                  onClick={() => setFilterMode('favorites')}
+                  onClick={() => selectFilterMode('favorites')}
                 >
                   <Icon name="heart" />
                   좋아하는 재료
                 </button>
+                <button
+                  className={`mode-btn ${filterMode === 'ingredients' ? 'is-active' : ''}`}
+                  type="button"
+                  aria-pressed={filterMode === 'ingredients'}
+                  onClick={() => selectFilterMode('ingredients')}
+                >
+                  <Icon name="search" />
+                  재료 직접 선택
+                </button>
               </div>
-              <div className="active-ingredients" aria-live="polite">
-                {activeIngredients.length ? (
-                  <IngredientPills ids={activeIngredients} foods={selectionFoods} />
-                ) : (
-                  <p className="filter-hint">
-                    {filterMode === 'none'
-                      ? '등록된 메뉴에서 골고루 추천해 드려요.'
-                      : '선택한 목록이 비어 있어 전체 메뉴에서 추천해 드려요.'}
-                  </p>
-                )}
-              </div>
+              {filterAllIngredients ? (
+                <>
+                  {foodCatalog.status === 'loading' && !ingredientChoices.length && <p className="filter-hint" role="status">재료 목록을 불러오는 중…</p>}
+                  {foodCatalog.status === 'error' && <p className="warning" role="alert">{foodCatalog.error} 저장된 재료 목록을 표시합니다.</p>}
+                  <IngredientFilter foods={ingredientChoices} selectedIds={selectedFilterIds}
+                    query={ingredientQuery} onChange={setSelectedFilterIds} onQueryChange={setIngredientQuery} />
+                </>
+              ) : filterMode === 'none' ? (
+                <p className="filter-hint">등록된 메뉴에서 골고루 추천해 드려요.</p>
+              ) : (
+                <div className="active-ingredients">
+                  {sourceFilterIds.length ? <IngredientPills foods={selectionFoods} ids={sourceFilterIds} />
+                    : <p className="filter-hint">담은 재료가 없어요. 식품 분류에서 재료를 추가해 주세요.</p>}
+                </div>
+              )}
             </div>
+            {filterAllIngredients && filterIds.length > 0 && (
+              <p className="ingredient-filter-result" role="status">선택한 재료를 모두 포함하는 메뉴 총 {recommendation.items.length}개</p>
+            )}
+            {selectionRequired && (
+              <div className="empty-state" role="status">
+                <Icon name="search" />
+                <h2>재료를 1개 이상 선택해 주세요</h2>
+                <p>전체 재료 목록에서 검색하거나 골라 주세요. 냉장고에 담지 않은 재료도 선택할 수 있어요.</p>
+              </div>
+            )}
             {recommendation.needsGeneration && (
               <div className="empty-state" role="status">
                 <Icon name="search" />
-                <h2>조건에 맞는 등록 메뉴가 없어요</h2>
-                <p>재료를 바꾸거나 전체 추천을 선택해 주세요. AI 메뉴 생성은 아직 준비 중입니다.</p>
-                <button className="mode-btn is-active" type="button" onClick={() => setFilterMode('none')}>
+                <h2>{filterAllIngredients ? '선택한 재료를 모두 포함하는 메뉴가 없어요' : '조건에 맞는 등록 메뉴가 없어요'}</h2>
+                <p>{filterAllIngredients ? '선택한 재료를 줄이거나 전체 추천을 선택해 주세요.' : '재료를 바꾸거나 전체 추천을 선택해 주세요. AI 메뉴 생성은 아직 준비 중입니다.'}</p>
+                <button className="mode-btn is-active" type="button" onClick={() => selectFilterMode('none')}>
                   전체 추천 보기
                 </button>
               </div>
@@ -233,25 +280,14 @@ export default function Page() {
             <div className="section-header">
               <div>
                 <h1>냉장고 보유 재료</h1>
-                <p className="section-description">가지고 있는 재료를 선택하면 한 끼를 고르기 쉬워져요.</p>
+                <p className="section-description">냉장고에 담은 재료를 확인하고 관리하세요.</p>
               </div>
               <span className="status-pill">총 {state.fridge.length}개</span>
             </div>
-            <p className="catalog-status" role="status">{foodCatalog.loading ? 'DB 식품 목록을 불러오는 중…' : `선택 가능한 재료 ${selectionFoods.length}개`}</p>
             <button className="mode-btn catalog-more" type="button" onClick={() => setTab('식품 분류')}>재료 검색·추가</button>
             <div className="chip-board">
-              {selectionFoods.map((food) => (
-                <button
-                  key={food.id}
-                  type="button"
-                  className={`toggle-chip ${state.fridge.includes(food.id) ? 'is-checked' : ''}`}
-                  aria-pressed={state.fridge.includes(food.id)}
-                  onClick={() => toggleFridge(food.id)}
-                >
-                  {state.fridge.includes(food.id) ? '✓ ' : '+ '}
-                  {food.name}
-                </button>
-              ))}
+              <SelectedIngredients foods={selectionFoods} ids={state.fridge} onRemove={removeFridge}
+                emptyMessage="냉장고에 담은 재료가 없어요." />
             </div>
             <p className="section-description">
               보유 여부만 이 브라우저에 저장됩니다. 수량은 저장하지 않으며 다른 기기와 동기화되지 않습니다.
@@ -260,7 +296,7 @@ export default function Page() {
               className="cta-recommend section-cta"
               type="button"
               onClick={() => {
-                setFilterMode('fridge');
+                selectFilterMode('fridge');
                 setTab('메뉴');
               }}
             >
@@ -276,20 +312,11 @@ export default function Page() {
                 <h1>좋아하는 재료</h1>
                 <p className="section-description">자주 먹는 재료를 모아 나에게 맞는 메뉴를 찾아보세요.</p>
               </div>
+              <span className="status-pill">총 {state.favorites.length}개</span>
             </div>
             <div className="chip-board favorites-board">
-              {selectionFoods.map((food) => (
-                <button
-                  key={food.id}
-                  type="button"
-                  className={`toggle-chip ${state.favorites.includes(food.id) ? 'is-fav' : ''}`}
-                  aria-pressed={state.favorites.includes(food.id)}
-                  onClick={() => toggleFavorite(food.id)}
-                >
-                  {state.favorites.includes(food.id) ? '♥ ' : '♡ '}
-                  {food.name}
-                </button>
-              ))}
+              <SelectedIngredients foods={selectionFoods} ids={state.favorites} onRemove={removeFavorite}
+                emptyMessage="좋아하는 재료가 없어요." />
             </div>
             <button className="mode-btn catalog-more" type="button" onClick={() => setTab('식품 분류')}>재료 검색·추가</button>
             <div className="section-header">

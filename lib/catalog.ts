@@ -9,7 +9,7 @@ export const foodItems: FoodItem[] = [
   { id: 'spinach', name: '시금치', category: '채소', fodmap: '저포드맵', serving: '익힌 것 한 줌', note: '기본 식재료 샘플입니다.' },
   { id: 'cucumber', name: '오이', category: '채소', fodmap: '저포드맵', serving: '반 개', note: '기본 식재료 샘플입니다.' },
   { id: 'tomato', name: '토마토', category: '채소', fodmap: '주의', serving: '작은 것 1개', note: '섭취량 기준 확정 전 표시입니다.' },
-  { id: 'egg', name: '달걀', category: '단백질', fodmap: '저포드맵', serving: '1~2개', note: '단백질 식재료 샘플입니다.' },
+  { id: 'egg', name: '달걀(계란)', category: '단백질', fodmap: '저포드맵', serving: '1~2개', note: '단백질 식재료 샘플입니다.' },
   { id: 'tofu', name: '단단한 두부', category: '단백질', fodmap: '주의', serving: '약 100g', note: '두부 종류별 차이는 검토가 필요합니다.' },
   { id: 'chicken', name: '닭가슴살', category: '단백질', fodmap: '저포드맵', serving: '100g', note: '양념 제품은 제외했습니다.' },
   { id: 'beef', name: '소고기', category: '단백질', fodmap: '저포드맵', serving: '100g', note: '양념 제품은 제외했습니다.' },

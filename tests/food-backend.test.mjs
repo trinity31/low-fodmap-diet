@@ -32,3 +32,60 @@ test('real PGlite persists seeds, aliases and exact variants without overwriting
     assert.deepEqual((await repo.list('%',50,0)).items,[]);
   } finally {if(db)await db.close();await rm(dir,{recursive:true,force:true});}
 });
+test('initialization retires uncommon seed foods and their aliases while preserving user-added foods', async () => {
+ const {openDatabase,FoodRepository}=await load();
+ const dir=await mkdtemp(join(tmpdir(),'food-retired-seed-'));
+ let db;
+ try {
+  db=await openDatabase({FOOD_LOCAL_DB_PATH:dir});
+  let repo=new FoodRepository(db);await repo.initialize([seed]);
+  const retired=[
+    {...seed,id:'bulgur_wheat',name:'불구르(밀)',aliases:['bulgur wheat']},
+    {...seed,id:'persimmon_sharon',name:'감(샤론 품종)',aliases:['persimmon sharon']},
+  ];
+  const saved={...seed,id:'parsnip',name:'저장한 식재료',aliases:[],origin:'web'};
+  for(const food of retired)await repo.complete(food.name,food);
+  await repo.complete(saved.name,saved);
+  await db.close();db=await openDatabase({FOOD_LOCAL_DB_PATH:dir});
+  repo=new FoodRepository(db);await repo.initialize([seed]);
+  await repo.initialize([seed]);
+  for(const food of retired)for(const query of [food.name,...food.aliases])assert.equal(await repo.find(query),null);
+  assert.equal((await repo.find('apple')).id,seed.id);
+  assert.equal((await repo.find(saved.name)).id,saved.id);
+  assert.equal((await repo.list('',50,0)).total,2);
+ } finally {if(db)await db.close();await rm(dir,{recursive:true,force:true});}
+});
+test('seed name corrections preserve existing classifications and old-name lookup', async () => {
+ const {openDatabase,FoodRepository}=await load();
+ const dir=await mkdtemp(join(tmpdir(),'food-seed-names-'));
+ let db;
+ try {
+  db=await openDatabase({FOOD_LOCAL_DB_PATH:dir});
+  const repo=new FoodRepository(db);
+  const old={...seed,id:'edamame',name:'에다마메(풋대두)',aliases:['edamame']};
+  const renamed={...old,name:'풋콩(풋대두)',fodmap:'저포드맵',aliases:[old.name,'edamame']};
+  await repo.initialize([old]);await repo.initialize([renamed]);await repo.initialize([renamed]);
+  for(const query of [old.name,renamed.name,'edamame']) {
+    const found=await repo.find(query);
+    assert.equal(found?.id,old.id);assert.equal(found.name,renamed.name);
+    assert.equal(found.fodmap,old.fodmap);assert.equal(found.note,old.note);
+  }
+  assert.equal((await repo.list('',50,0)).total,1);
+ } finally {if(db)await db.close();await rm(dir,{recursive:true,force:true});}
+});
+test('explicit scope notes migrate with names without changing stored classifications or evidence', async () => {
+ const {openDatabase,FoodRepository}=await load();
+ const dir=await mkdtemp(join(tmpdir(),'food-scope-notes-'));
+ let db;
+ try {
+  db=await openDatabase({FOOD_LOCAL_DB_PATH:dir});
+  const repo=new FoodRepository(db);
+  const old={...seed,id:'korean_large_green_onion',name:'대파(국내 품종·부위 미지정)',aliases:[]};
+  const renamed={...old,name:'대파(흰부분)',note:'국내 대파 흰부분 기준. 직접 검사 근거와 검증된 1회량은 미확인으로 주의. 해외 스프링어니언 초록잎 자료를 적용하지 않음.',fodmap:'저포드맵',evidence:'primary',aliases:[old.name]};
+  await repo.initialize([old]);await repo.initialize([renamed]);
+  const found=await repo.find(renamed.name);
+  assert.equal(found.note,renamed.note);
+  assert.equal(found.fodmap,old.fodmap);assert.equal(found.evidence,old.evidence);
+  assert.equal((await repo.find(old.name)).id,old.id);
+ } finally {if(db)await db.close();await rm(dir,{recursive:true,force:true});}
+});

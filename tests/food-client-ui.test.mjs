@@ -9,12 +9,12 @@ import { parseFoodList } from '../lib/food-client.ts';
 
 test('all actual seed rows omit empty serving copy while retaining names, categories, three labels and source details', () => {
  const { items } = parseFoodList({ items: seed, total: seed.length, offset: 0, limit: 1000, researchAvailable: false });
- assert.equal(items.length, 241);
+ assert.equal(items.length, 202);
  assert.ok(items.every((record) => record.serving === ''));
  assert.deepEqual([...new Set(items.map((record) => record.fodmap))].sort(), ['고포드맵', '저포드맵', '주의'].sort());
  const html = renderToStaticMarkup(React.createElement(FoodCatalog, { ...props, snapshot: { ...snapshot, items, records: items, total: items.length, nextOffset: items.length } }));
  const rows = [...html.matchAll(/<article class="fodmap-row">([\s\S]*?)<\/article>/g)].map((match) => match[1]);
- assert.equal(rows.length, 241);
+ assert.equal(rows.length, 202);
  const markup = (tag, className, text) => renderToStaticMarkup(React.createElement(tag, className ? { className } : null, text));
  for (const [index, record] of items.entries()) {
   const row = rows[index];
@@ -41,11 +41,15 @@ test('catalog renders compact sourced rows, true total and selectable researched
  const html=renderToStaticMarkup(React.createElement(FoodCatalog,props));
  assert.match(html, /<p class="fodmap-portion">채소 · 1회 30g<\/p>/);
  assert.match(html,/추가 재료/); assert.match(html,/주의/); assert.match(html,/<details[^>]*>/); assert.match(html,/AI 웹조사/); assert.match(html,/2026-12-13/); assert.match(html,/총 1001개/); assert.match(html,/더 보기/); assert.match(html,/aria-pressed="true"/);
+ assert.doesNotMatch(html,/DB 검색 결과|현재 \d+개 표시/);
  const pills=renderToStaticMarkup(React.createElement(IngredientPills,{ids:['new'],foods:[food]})); assert.match(pills,/추가 재료/); assert.doesNotMatch(pills,/>new</);
 });
 test('missing food exposes explicit disabled setup action and failure labels legacy fallback',()=>{
  const setup=renderToStaticMarkup(React.createElement(FoodCatalog,{...props,snapshot:{...snapshot,query:'없는 식품',items:[],records:[],total:0,researchAvailable:false}}));
  assert.match(setup,/웹에서 찾아 추가/); assert.match(setup,/disabled/); assert.match(setup,/설정이 필요/);
+ const ready=renderToStaticMarkup(React.createElement(FoodCatalog,{...props,snapshot:{...snapshot,query:'없는 식품',items:[],records:[],total:0}}));
+ assert.match(ready,/웹에서 찾아 추가/);
+ assert.doesNotMatch(ready,/등록되지 않은 식품은 버튼이나 Enter|웹 조사는 AI API 비용|입력만으로는 조사하지/);
  const failure=renderToStaticMarkup(React.createElement(FoodCatalog,{...props,snapshot:{...snapshot,status:'error',error:'DB 연결 실패'},fallback:[food]}));
  assert.match(failure,/DB 연결 실패/); assert.match(failure,/기존 오프라인 목록/);
 });

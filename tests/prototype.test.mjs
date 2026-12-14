@@ -1,10 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import {menus as registeredMenus} from '../lib/catalog.ts';
+import {getRecommendations} from '../lib/recommendation.ts';
 
 const catalog = readFileSync('lib/catalog.ts', 'utf8');
 const page = readFileSync('app/page.tsx', 'utf8');
-const recommendation = readFileSync('lib/recommendation.ts', 'utf8');
 const aiRoute = readFileSync('app/api/ai-menu/route.ts', 'utf8');
 
 test('catalog contains 30 menu recipes', () => {
@@ -24,11 +25,25 @@ test('navigation labels are preserved without a shuffle button', () => {
   assert.match(page, /bottom-nav/);
 });
 
-test('recommendation logic implements match, fallback, and generation-needed branches', () => {
-  assert.match(recommendation, /mainIngredientIds\.some/);
-  assert.match(recommendation, /matched\.length === 0/);
-  assert.match(recommendation, /needsGeneration: true/);
-  assert.match(recommendation, /\.slice\(0, limit\)/);
+test('fridge ingredients match recipe secondary ingredients and prioritize all nine green-onion recipes', () => {
+  assert.ok(registeredMenus.every(menu=>!menu.mainIngredientIds.includes('green-onion-top')));
+  const result=getRecommendations(registeredMenus,['green-onion-top'],11,registeredMenus.length);
+  assert.equal(result.needsGeneration,false);
+  assert.equal(result.items.length,30);
+  assert.equal(new Set(result.items.map(menu=>menu.id)).size,30);
+  const containsGreenOnion=menu=>menu.ingredients.some(ingredient=>ingredient.id==='green-onion-top');
+  assert.ok(result.items.slice(0,9).every(containsGreenOnion));
+  assert.ok(result.items.slice(9).every(menu=>!containsGreenOnion(menu)));
+});
+
+test('an empty ingredient selection shows all registered menus', () => {
+  const result=getRecommendations(registeredMenus,[],11,registeredMenus.length);
+  assert.equal(result.needsGeneration,false);assert.equal(result.items.length,30);
+});
+
+test('unmatched ingredients do not fabricate recipes or report a matching recommendation', () => {
+  const result=getRecommendations(registeredMenus,['unregistered-test-ingredient'],11,registeredMenus.length);
+  assert.deepEqual(result,{items:[],needsGeneration:true});
 });
 
 test('ai route fails closed without pretending to generate recipes', () => {
