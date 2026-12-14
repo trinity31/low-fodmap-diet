@@ -2391,23 +2391,6 @@
     "origin": "seed"
   },
   {
-    "id": "water",
-    "name": "물",
-    "category": "음료",
-    "fodmap": "저포드맵",
-    "serving": "",
-    "note": "CUH 적합 음료. 첨가음료는 별도.",
-    "aliases": [
-      "water"
-    ],
-    "sourceUrls": [
-      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
-    ],
-    "checkedAt": "2026-12-13",
-    "evidence": "secondary",
-    "origin": "seed"
-  },
-  {
     "id": "black_coffee",
     "name": "블랙커피",
     "category": "음료",

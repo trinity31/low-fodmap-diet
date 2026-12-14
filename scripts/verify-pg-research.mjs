@@ -46,11 +46,11 @@ try {
     const first=await handlers.POST(post('합성 검증 식품'));assert.equal(first.status,200);assert.equal((await first.json()).source,'web');
     const cached=await handlers.POST(post('  합성   검증 식품 '));assert.equal(cached.status,200);assert.equal((await cached.json()).source,'database');assert.equal(calls,1);
     assert.equal(await repository.find('합성식품별칭'),null);
-    assert.equal((await repository.list('',1000,0)).total,203);
+    assert.equal((await repository.list('',1000,0)).total,202);
   });
   await check('external pg pool close/reopen preserves newly researched record and all legacy IDs',async()=>{
     await db.close();db=null;db2=await openDatabase(env);const reopened=new FoodRepository(db2);await reopened.initialize(seeds);
-    assert.equal((await reopened.list('',1000,0)).total,203);
+    assert.equal((await reopened.list('',1000,0)).total,202);
     const h=createFoodHandlers({repository:reopened,env,transport:async()=>{throw new Error('must not dispatch');}});
     const r=await h.POST(post('합성 검증 식품'));assert.equal(r.status,200);assert.equal((await r.json()).source,'database');
     for(const id of ['rice','buckwheat','potato','zucchini','carrot','spinach','cucumber','tomato','egg','tofu','chicken','beef','salmon','seaweed','sesame','green-onion-top','onion','garlic'])
@@ -59,9 +59,9 @@ try {
   await check('real pg transaction refuses unrelated provider record without poisoning requested query',async()=>{
     const repo=new FoodRepository(db2);const h=createFoodHandlers({repository:repo,env,transport:async()=>Response.json(envelope(answer({name:'엉뚱한 식품',aliases:[]})))});
     const r=await h.POST(post('관련없는검증검색'));assert.equal(r.status,502);assert.equal(await repo.find('관련없는검증검색'),null);assert.equal(await repo.find('엉뚱한 식품'),null);
-    assert.equal((await repo.list('',1000,0)).total,203);
+    assert.equal((await repo.list('',1000,0)).total,202);
   });
-  fs.writeFileSync(path.join(evidence,'pg-wire-acceptance.json'),JSON.stringify({passed:true,tests,externalPostgreSQL:true,realProviderCalls:0,syntheticProviderCalls:calls,foodsAfterSyntheticInsert:203},null,2));
+  fs.writeFileSync(path.join(evidence,'pg-wire-acceptance.json'),JSON.stringify({passed:true,tests,externalPostgreSQL:true,realProviderCalls:0,syntheticProviderCalls:calls,foodsAfterSyntheticInsert:202},null,2));
   console.log('PG_WIRE_ACCEPTANCE_PASSED',tests.length);
 } catch(error){fs.writeFileSync(path.join(evidence,'pg-wire-failure.json'),JSON.stringify({passed:false,completedTests:tests,error:String(error)},null,2));throw error;}
 finally {

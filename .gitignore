@@ -7,3 +7,5 @@ node_modules/
 evidence/
 playwright-report/
 test-results/
+.vercel
+.env*.local

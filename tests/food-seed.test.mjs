@@ -9,7 +9,7 @@ const research = JSON.parse(readFileSync('data/foods-research.json', 'utf8'));
 test('research catalog becomes a unique sourced seed while preserving all legacy food IDs', () => {
   const seed = buildFoodSeed(research, foodItems, '2026-12-13');
   assert.equal(research.length, 237);
-  assert.equal(seed.length, 202);
+  assert.equal(seed.length, 201);
   assert.equal(new Set(seed.map(x => x.id)).size, seed.length);
   assert.equal(new Set(seed.map(x => x.name)).size, seed.length);
   for (const old of foodItems) {
@@ -26,7 +26,7 @@ test('research catalog becomes a unique sourced seed while preserving all legacy
 });
 test('Korean grocery catalog removes niche imports and uses familiar names without replacing food identities', () => {
   const seed=buildFoodSeed(research,foodItems,'2026-12-13');
-  for(const id of ['persimmon_sharon','parsnip','couscous_wheat','chives','spring_onion_green_tops','radish','salt','black_pepper'])
+  for(const id of ['persimmon_sharon','parsnip','couscous_wheat','chives','spring_onion_green_tops','radish','salt','black_pepper','water'])
     assert.ok(!seed.some(food=>food.id===id),id);
   for(const id of ['banana_firm','avocado','mozzarella','olive_oil','almonds','zucchini','food-zucchini'])
     assert.ok(seed.some(food=>food.id===id),id);
@@ -44,5 +44,5 @@ test('curated display names override legacy labels without replacing ingredient 
   assert.equal(egg.name,'달걀(계란)');
   assert.ok(egg.aliases.includes('달걀'));
   assert.ok(egg.aliases.includes('계란'));
-  assert.equal(seed.length,202);
+  assert.equal(seed.length,201);
 });

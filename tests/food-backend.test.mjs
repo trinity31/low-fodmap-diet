@@ -42,6 +42,7 @@ test('initialization retires uncommon seed foods and their aliases while preserv
   const retired=[
     {...seed,id:'bulgur_wheat',name:'불구르(밀)',aliases:['bulgur wheat']},
     {...seed,id:'persimmon_sharon',name:'감(샤론 품종)',aliases:['persimmon sharon']},
+    {...seed,id:'water',name:'물',aliases:['water']},
   ];
   const saved={...seed,id:'parsnip',name:'저장한 식재료',aliases:[],origin:'web'};
   for(const food of retired)await repo.complete(food.name,food);

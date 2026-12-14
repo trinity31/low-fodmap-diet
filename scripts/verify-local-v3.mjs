@@ -58,16 +58,16 @@ try {
   }
   assert.ok(ready, 'production app readiness');
   let catalog;
-  await check('real PostgreSQL route seeds all 202 foods and keeps 3 labels', async () => {
+  await check('real PostgreSQL route seeds all 201 foods and keeps 3 labels', async () => {
     const r = await fetch(origin + '/api/foods?limit=1000'); assert.equal(r.status, 200);
-    catalog = await r.json(); assert.equal(catalog.total, 202); assert.equal(catalog.items.length, 202);
-    assert.equal(new Set(catalog.items.map(x => x.id)).size, 202);
+    catalog = await r.json(); assert.equal(catalog.total, 201); assert.equal(catalog.items.length, 201);
+    assert.equal(new Set(catalog.items.map(x => x.id)).size, 201);
     assert.equal(catalog.researchAvailable, false);
     for (const food of catalog.items) assert.ok(['저포드맵', '주의', '고포드맵'].includes(food.fodmap));
   });
   await check('repeat GET preserves seed cardinality', async () => {
     const r = await fetch(origin + '/api/foods?limit=10&offset=10'); const data = await r.json();
-    assert.equal(data.total, 202); assert.equal(data.items.length, 10);
+    assert.equal(data.total, 201); assert.equal(data.items.length, 10);
   });
   await check('full DB search finds imported food outside original 18', async () => {
     const r = await fetch(origin + '/api/foods?q=' + encodeURIComponent('블루베리')); const data = await r.json();
@@ -143,10 +143,10 @@ try {
   const inspection = new Pool({ connectionString: dbUrl, max: 1 });
   try {
     const persisted = await inspection.query('SELECT COUNT(*) AS total FROM fodmap_foods');
-    assert.equal(Number(persisted.rows[0].total), 202);
+    assert.equal(Number(persisted.rows[0].total), 201);
   } finally { await inspection.end(); }
   fs.writeFileSync(path.join(evidence, 'local-acceptance.json'), JSON.stringify({ passed: true, tests, realPostgreSQL: true,
-    realProductionBrowser: true, realProviderCalls: 0, paidPosts, pageErrors, totalFoods: 202 }, null, 2));
+    realProductionBrowser: true, realProviderCalls: 0, paidPosts, pageErrors, totalFoods: 201 }, null, 2));
   console.log('ACCEPTANCE_PASSED', tests.length);
 } catch (error) {
   fs.writeFileSync(path.join(evidence, 'local-acceptance-failure.json'), JSON.stringify({ passed: false, completedTests: tests, error: String(error) }, null, 2));

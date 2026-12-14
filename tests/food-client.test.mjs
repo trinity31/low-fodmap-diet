@@ -3,15 +3,15 @@ import assert from 'node:assert/strict';
 import * as client from '../lib/food-client.ts';
 import seed from '../data/foods-seed.json' with { type: 'json' };
 
-test('all 202 real seed records with empty serving pass list and research DTO parsing', () => {
-  assert.equal(seed.length, 202);
+test('all 201 real seed records with empty serving pass list and research DTO parsing', () => {
+  assert.equal(seed.length, 201);
   assert.ok(seed.every((record) => record.serving === ''));
   const payload = { items: seed, total: seed.length, offset: 0, limit: 1000, researchAvailable: false };
   assert.deepEqual(client.parseFoodList(payload), payload);
 });
 
-test('all 202 real seed records with empty serving pass research DTO parsing', () => {
-  assert.equal(seed.length, 202);
+test('all 201 real seed records with empty serving pass research DTO parsing', () => {
+  assert.equal(seed.length, 201);
   assert.ok(seed.every((record) => record.serving === ''));
   for (const record of seed) {
     const research = { food: record, source: 'database', created: false };

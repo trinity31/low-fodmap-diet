@@ -9,12 +9,12 @@ import { parseFoodList } from '../lib/food-client.ts';
 
 test('all actual seed rows omit empty serving copy while retaining names, categories, three labels and source details', () => {
  const { items } = parseFoodList({ items: seed, total: seed.length, offset: 0, limit: 1000, researchAvailable: false });
- assert.equal(items.length, 202);
+ assert.equal(items.length, 201);
  assert.ok(items.every((record) => record.serving === ''));
  assert.deepEqual([...new Set(items.map((record) => record.fodmap))].sort(), ['고포드맵', '저포드맵', '주의'].sort());
  const html = renderToStaticMarkup(React.createElement(FoodCatalog, { ...props, snapshot: { ...snapshot, items, records: items, total: items.length, nextOffset: items.length } }));
  const rows = [...html.matchAll(/<article class="fodmap-row">([\s\S]*?)<\/article>/g)].map((match) => match[1]);
- assert.equal(rows.length, 202);
+ assert.equal(rows.length, 201);
  const markup = (tag, className, text) => renderToStaticMarkup(React.createElement(tag, className ? { className } : null, text));
  for (const [index, record] of items.entries()) {
   const row = rows[index];

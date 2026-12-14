@@ -36,6 +36,6 @@ node --import tsx --test tests/food-backend.test.mjs tests/food-provider.test.mj
 npm run typecheck
 ```
 
-The tests use **real disk-backed PGlite's PostgreSQL engine**, with a **strictly synthetic Responses transport**. `food-routes.test.mjs` calls the actual production Next route exports, verifies lazy initialization with202 seed records, saves a synthetic response, closes the database, reopens it, and confirms a DB cache hit without another provider call. This is not a real OpenAI success or an external PostgreSQL wire-protocol deployment test. RED/GREEN receipts are in `evidence/food-search/backend-*.log`.
+The tests use **real disk-backed PGlite's PostgreSQL engine**, with a **strictly synthetic Responses transport**. `food-routes.test.mjs` calls the actual production Next route exports, verifies lazy initialization with 201 seed records, saves a synthetic response, closes the database, reopens it, and confirms a DB cache hit without another provider call. This is not a real OpenAI success or an external PostgreSQL wire-protocol deployment test. RED/GREEN receipts are in `evidence/food-search/backend-*.log`.
 
 No external PostgreSQL server, production DSN, real model compatibility, paid search, or hosting configuration was exercised. Verify those separately after supplying intentional application credentials. Parent owns Next build/browser integration and shared contract/seed/configuration.

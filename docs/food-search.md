@@ -11,7 +11,7 @@
 
 ## 초기 데이터와 호환성
 
-`data/foods-research.json`은 해외 공개자료 조사 기록 237개다. `data/food-catalog-policy.json`으로 국내 마트 이용 기준에 따른 36개와 기본 조미료 소금·후추 2개를 제외하고 표시명 26개를 관리한다. 일반 생선/연어, 일반 닭고기/닭가슴살, 국내 대파 초록 부분을 구분하기 위한 기존 변형 3개를 더해 `data/foods-seed.json`에는 총 202개를 제공한다. 기존 레시피와 브라우저 저장 데이터의 식재료 ID 18개는 보존한다. 상세 선정 내역은 `docs/korean-food-catalog.md`에 기록한다.
+`data/foods-research.json`은 해외 공개자료 조사 기록 237개다. `data/food-catalog-policy.json`으로 국내 마트 이용 기준에 따른 36개와 기본 조미료 소금·후추 및 물 3개를 제외하고 표시명 26개를 관리한다. 일반 생선/연어, 일반 닭고기/닭가슴살, 국내 대파 초록 부분을 구분하기 위한 기존 변형 3개를 더해 `data/foods-seed.json`에는 총 201개를 제공한다. 기존 레시피와 브라우저 저장 데이터의 식재료 ID 18개는 보존한다. 상세 선정 내역은 `docs/korean-food-catalog.md`에 기록한다.
 
 - 기존 `lowfodmap-state` 키와 `version: 1`은 유지한다.
 - 기존 ID는 새 데이터 ID로 바꾸지 않는다.
