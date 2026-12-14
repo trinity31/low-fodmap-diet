@@ -17,18 +17,19 @@ test('invalid explicit origin or quota configuration cannot advertise paid resea
  assert.equal(researchAvailable({...env,VERCEL:'1',APP_ORIGIN:'http://localhost:3000'}),false);
 });
 test('HTTP unknown -> synthetic web -> durable save -> exact cached query with one billed dispatch',async()=>{
- let calls=0;const ctx=await setup(async()=>{calls++;return Response.json(envelope(answer({aliases:['new food']})));});
+ let calls=0;const ctx=await setup(async()=>{calls++;return Response.json(envelope(answer({name:'테스트 식품',aliases:['다른 식품']})));});
  try {
-  let response=await ctx.handlers.POST(post('new food'));assert.equal(response.status,200);const first=await response.json();
+  let response=await ctx.handlers.POST(post('테스트 식품'));assert.equal(response.status,200);const first=await response.json();
   assert.equal(first.source,'web');assert.equal(first.created,true);assert.equal(first.food.origin,'web');
-  response=await ctx.handlers.POST(post(' NEW FOOD '));const second=await response.json();
+  response=await ctx.handlers.POST(post('  테스트   식품 '));const second=await response.json();
   assert.equal(second.source,'database');assert.equal(second.food.id,first.food.id);assert.equal(calls,1);
+  assert.deepEqual(first.food.aliases,[]);assert.equal(await ctx.repository.find('다른 식품'),null);
   const list=await ctx.handlers.GET(new Request('http://localhost:3000/api/foods?q=테스트&limit=1&offset=0'));
   const data=await list.json();assert.equal(data.total,1);assert.equal(data.items.length,1);assert.equal(data.researchAvailable,true);
  }finally{await ctx.close();}
 });
 test('unrelated provider food never inserts food or keys and repeat remains failed cooldown',async()=>{
- let calls=0;const ctx=await setup(async()=>{calls++;return Response.json(envelope(answer({name:'plain rice',aliases:['rice']})));});
+ let calls=0;const ctx=await setup(async()=>{calls++;return Response.json(envelope(answer({name:'plain rice',aliases:['rice','onion juice']})));});
  try {
   const beforeFoods=await ctx.db.query('SELECT * FROM fodmap_foods ORDER BY id');
   const beforeKeys=await ctx.db.query('SELECT * FROM fodmap_keys ORDER BY key');
@@ -45,21 +46,24 @@ test('unrelated provider food never inserts food or keys and repeat remains fail
   assert.equal((await ctx.db.query('SELECT status FROM fodmap_jobs WHERE key=$1',['onion juice'])).rows[0].status,'failed');
  }finally{await ctx.close();}
 });
-test('normalized exact Korean canonical and English alias persist without variant merging',async()=>{
+test('normalized exact Korean names persist without promoting generated aliases or merging variants',async()=>{
  let calls=0;const ctx=await setup(async()=>{calls++;return Response.json(envelope(answer({name:'양파 주스',aliases:['onion juice']})));});
  try {
-  const first=await ctx.handlers.POST(post(' ONION   JUICE '));assert.equal(first.status,200);
+  const first=await ctx.handlers.POST(post('  양파   주스 '));assert.equal(first.status,200);
   const created=await first.json();assert.equal(created.source,'web');assert.equal(created.food.name,'양파 주스');
-  for(const query of ['onion juice','양파 주스']) {
+  for(const query of ['양파 주스','양파 주스']) {
    const response=await ctx.handlers.POST(post(query));assert.equal(response.status,200);
    const cached=await response.json();assert.equal(cached.source,'database');assert.equal(cached.food.id,created.food.id);
   }
-  assert.equal(calls,1);assert.equal(await ctx.repository.find('onion juice powder'),null);
+  assert.equal(calls,1);assert.equal(await ctx.repository.find('onion juice'),null);
+  assert.equal(await ctx.repository.find('양파 주스 분말'),null);
+  assert.equal((await (await ctx.handlers.POST(post('apple'))).json()).source,'database');
+  assert.equal(calls,1);
  }finally{await ctx.close();}
 });
 test('durable query claim prevents concurrent duplicate dispatch across handler instances',async()=>{
  let calls=0,release,started;const gate=new Promise(r=>release=r);const entered=new Promise(r=>started=r);
- const transport=async()=>{calls++;started();await gate;return Response.json(envelope(answer({aliases:['concurrent']})));};
+ const transport=async()=>{calls++;started();await gate;return Response.json(envelope(answer({name:'concurrent'})));};
  const ctx=await setup(transport);
  try {
   const {createFoodHandlers}=await import('../lib/server/food-http.ts');
@@ -115,10 +119,10 @@ test('unverifiable or timeout provider failure never inserts and leaves durable 
   assert.equal((await timeout.POST(post('unresolved'))).status,409);assert.equal(calls,2);
  }finally{await ctx.close();}
 });
-test('canonical or alias conflict cannot overwrite an existing seed or cache misleading variant',async()=>{
+test('a substituted canonical name cannot overwrite a seed or cache a misleading variant',async()=>{
  const ctx=await setup(async()=>Response.json(envelope(answer({name:'사과',fodmap:'저포드맵',aliases:['apple','apple juice']}))));
  try {
-  assert.equal((await ctx.handlers.POST(post('apple juice'))).status,409);
+  assert.equal((await ctx.handlers.POST(post('apple juice'))).status,502);
   assert.equal(await ctx.repository.find('apple juice'),null);assert.equal((await ctx.repository.find('apple')).fodmap,'고포드맵');
   assert.equal((await ctx.repository.list('',50,0)).total,1);
  }finally{await ctx.close();}

@@ -42,9 +42,10 @@ try {
     return Response.json(envelope(answer({name:'합성 검증 식품',aliases:['합성식품별칭']})));
   };
   const handlers=createFoodHandlers({repository,env,transport});
-  await check('actual pg adapter research inserts record and subsequent alias lookup makes no second provider call',async()=>{
+  await check('actual pg adapter research inserts record and subsequent exact lookup makes no second provider call',async()=>{
     const first=await handlers.POST(post('합성 검증 식품'));assert.equal(first.status,200);assert.equal((await first.json()).source,'web');
-    const cached=await handlers.POST(post('합성식품별칭'));assert.equal(cached.status,200);assert.equal((await cached.json()).source,'database');assert.equal(calls,1);
+    const cached=await handlers.POST(post('  합성   검증 식품 '));assert.equal(cached.status,200);assert.equal((await cached.json()).source,'database');assert.equal(calls,1);
+    assert.equal(await repository.find('합성식품별칭'),null);
     assert.equal((await repository.list('',1000,0)).total,242);
   });
   await check('external pg pool close/reopen preserves newly researched record and all legacy IDs',async()=>{

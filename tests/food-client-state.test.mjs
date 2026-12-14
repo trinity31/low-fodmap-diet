@@ -39,6 +39,22 @@ test('late GET and research do not replace changed query; successful research st
  web.resolve(reply({food:{...food,id:'new',name:'new'},source:'web',created:true})); await research;
  assert.equal(c.snapshot.query,'changed'); assert.equal(c.snapshot.items.length,0); assert.equal(c.snapshot.records[0].id,'new');
 });
+test('returning to a Korean query during research displays the saved food without another POST', async () => {
+ const web=deferred(); const saved={...food,id:'new',name:'새 식재료',aliases:[],origin:'web'};
+ let stored=false,posts=0;
+ const c=new client.FoodCatalogClient(async (url,init) => {
+  if(init?.method==='POST') { posts++; return web.promise; }
+  const query=new URL(url,'http://localhost').searchParams.get('q');
+  return reply(result(stored && query===saved.name ? [saved] : []));
+ });
+ await c.search(saved.name); const pending=c.research();
+ await c.search('다른 식재료'); await c.search(saved.name);
+ stored=true; web.resolve(reply({food:saved,source:'web',created:true})); await pending;
+ assert.equal(c.snapshot.query,saved.name);
+ assert.deepEqual(c.snapshot.items,[saved]); assert.equal(c.snapshot.total,1);
+ assert.equal(c.snapshot.status,'ready'); assert.equal(c.snapshot.researching,false);
+ assert.equal(posts,1);
+});
 test('cached names restore independently of selection IDs and invalid metadata never enters state', () => {
  const c=new client.FoodCatalogClient();
  c.restore([food, { ...food,id:'bad',name:{} }, { ...food,id:'unsafe',sourceUrls:['http://example.com'] }]);

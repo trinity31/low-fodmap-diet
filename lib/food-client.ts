@@ -110,7 +110,10 @@ export class FoodCatalogClient {
         const total = Math.max(items.length, this.snapshot.total + (!existing && data.created ? 1 : 0));
         const nextOffset = this.snapshot.nextOffset >= this.snapshot.total ? total : this.snapshot.nextOffset;
         this.update({ records, items, total, nextOffset, loading: false, status: 'ready', notice: data.source === 'database' ? '저장된 식품을 찾았어요.' : '웹 조사 결과를 DB에 저장했어요. 출처를 확인해 주세요.' });
-      } else this.update({ records });
+      } else {
+        this.update({ records });
+        await this.search();
+      }
     } catch (error) {
       if (revision === this.revision) this.update({ error: error instanceof Error ? error.message : '웹 조사를 완료하지 못했어요.' });
     } finally { this.update({ researching: false }); }

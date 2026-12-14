@@ -28,11 +28,20 @@ test('provider rejects unrelated names, aliases, substrings and preparation vari
   {name:'onion juice concentrate',aliases:['onion juice powder']},
  ])await assert.rejects(()=>researchFood('onion juice',config,async()=>Response.json(envelope(answer(changes)))),/provider_failed/);
 });
-test('provider accepts normalized exact canonical names and returned exact synonyms',async()=>{
+test('a generated Korean alias cannot authorize substituting another ingredient',async()=>{
+ const {researchFood}=await import('../lib/server/food-provider.ts');
+ await assert.rejects(()=>researchFood('양파즙',config,async()=>Response.json(envelope(answer({name:'흰쌀밥',aliases:['양파즙']})))),/provider_failed/);
+});
+test('generated aliases are not promoted to trusted catalog lookup keys',async()=>{
+ const {researchFood}=await import('../lib/server/food-provider.ts');
+ const result=await researchFood('양파즙',config,async()=>Response.json(envelope(answer({name:'양파즙',aliases:['흰쌀밥']}))));
+ assert.equal(result.name,'양파즙'); assert.deepEqual(result.aliases,[]);
+});
+test('provider accepts normalized exact canonical names',async()=>{
  const {researchFood}=await import('../lib/server/food-provider.ts');
  for(const [query,changes] of [
   ['  PLAIN   RICE ',{name:'plain rice',aliases:[]}],
-  ['  ONION   JUICE ',{name:'양파 주스',aliases:['onion juice']}],
+  ['  양파   주스 ',{name:'양파 주스',aliases:[]}],
   ['양파 주스',{name:'양파 주스',aliases:[]}],
  ]) {
   const result=await researchFood(query,config,async()=>Response.json(envelope(answer(changes))));

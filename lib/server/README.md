@@ -25,6 +25,8 @@ A query has one durable pending job, atomically claimed before any provider I/O 
 
 Provider timeout35 seconds, response bound512KiB, JSON-schema structured output, `store:false`, no retries. Sources must be HTTPS on Monash, FODMAP Friendly, CUH NHS, Gloucestershire Hospitals NHS, or A Little Bit Yummy and exactly present in retrieved source metadata. Limited/conflicting evidence, unsupported primary attribution, absent serving, or unverified portion becomes `주의`/`limited`. This is source-backed triage, not laboratory or clinical validation; semantic correctness of model interpretation still requires human oversight.
 
+The current user-facing catalog supports Korean. A newly researched record's canonical name must equal the normalized requested ingredient. Generated aliases neither authorize a name mismatch nor become persisted lookup keys; research records return an empty alias list. Curated aliases already present in the seed catalog remain searchable.
+
 ## Verification
 
 ```sh
