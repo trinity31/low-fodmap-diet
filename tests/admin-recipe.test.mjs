@@ -20,7 +20,7 @@ test('generated recipes must contain the target, use existing low foods and neve
 });
 test('recipe generation remains private until edited approval and published menus match the requested ingredient',async()=>{
  let foodId,calls=0;
- const c=await setup(async(_url,init)=>{calls++;const body=JSON.parse(init.body);return Response.json(body.tools?envelope(answer({name:'새 재료'})):recipeEnvelope(draft(foodId)));});
+ const c=await setup(async(_url,init)=>{calls++;const body=JSON.parse(init.body);return Response.json(body.tools?envelope(answer({name:'새 재료'})):recipeEnvelope(draft(foodId)));},{FOOD_RESEARCH_DAILY_LIMIT:'1',FOOD_RESEARCH_IP_HOURLY_LIMIT:'1'});
  try {
   await c.foods.complete(low.name,low);
   const cookie=await c.login(),{id}=await (await c.handlers.requestsPOST(request('/api/food-requests',{query:'새 재료'}))).json();

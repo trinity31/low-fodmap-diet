@@ -20,17 +20,16 @@ test('research stays private until reviewed approval; edits persist and stale ap
   assert.equal((await action('approve')).status,409);assert.equal(calls,1);
  }finally{await c.close();}
 });
-test('admin paid limits are shared and failures do not publish food or leak provider errors',async()=>{
+test('provider failures do not block later admin investigations or leak provider errors',async()=>{
  let calls=0;const c=await setup(async()=>{calls++;throw new Error('provider-private-detail');},{FOOD_RESEARCH_DAILY_LIMIT:'1'});
  try {
   const cookie=await c.login();
-  for(const [query,expected] of [['실패 재료',502],['초과 재료',429]]){
+  for(const [query,expected] of [['실패 재료',502],['다음 재료',502]]){
    const {id}=await (await c.handlers.requestsPOST(request('/api/food-requests',{query}))).json();
    const r=await c.handlers.actionPOST(request('/api/admin/requests',{id,action:'research',version:1},cookie));
-   if(expected===429){const error=await r.clone().json();assert.equal(error.scope,'day');assert.equal(error.limit,1);assert.ok(Number.isFinite(Date.parse(error.retryAt)));}
    assert.equal(r.status,expected);assert.ok(!(await r.text()).includes('provider-private-detail'));assert.equal(await c.foods.find(query),null);
   }
-  assert.equal(calls,1);
+  assert.equal(calls,2);
  }finally{await c.close();}
 });
 test('request validation, source editing and rejected requests cannot bypass review',async()=>{

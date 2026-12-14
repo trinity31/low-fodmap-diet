@@ -9,7 +9,7 @@ type Runtime={db:Database;handlers:ReturnType<typeof createFoodHandlers>;admin:R
 let pending:Promise<Runtime>|undefined;
 // Explicit allowlist: never inspect unrelated operator credentials/configuration.
 function environment():Environment {
- const names=['DATABASE_URL','FOOD_LOCAL_DB_PATH','VERCEL','OPENAI_API_KEY','OPENAI_MODEL','FOOD_RESEARCH_RATE_SECRET','APP_ORIGIN','FOOD_RESEARCH_DAILY_LIMIT','FOOD_RESEARCH_IP_HOURLY_LIMIT','ADMIN_PASSWORD_HASH'];
+ const names=['DATABASE_URL','FOOD_LOCAL_DB_PATH','VERCEL','OPENAI_API_KEY','OPENAI_MODEL','FOOD_RESEARCH_RATE_SECRET','APP_ORIGIN','ADMIN_PASSWORD_HASH'];
  return Object.fromEntries(names.map(name=>[name,process.env[name]]));
 }
 async function getRuntime():Promise<Runtime> {

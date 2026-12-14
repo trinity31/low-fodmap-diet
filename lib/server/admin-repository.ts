@@ -1,8 +1,7 @@
 import {randomBytes,randomUUID} from 'node:crypto';
 import {FoodRepository,normalizeQuery,type Queryable} from './food-repository';
 import {sessionDigest,SESSION_SECONDS} from './admin-auth';
-import type {AdminFoodRequest,PaidUsage} from '../admin-types';
-import {paidWindows,PaidLimitError} from './admin-quota';
+import type {AdminFoodRequest} from '../admin-types';
 import type {FoodRecord} from '../food-types';
 import type {Menu} from '../types';
 import {recipeDraft} from '../recipe-validation';
@@ -102,24 +101,13 @@ export class AdminRepository {
    await tx.query("UPDATE fodmap_requests SET status='rejected',version=version+1,updated_at=CURRENT_TIMESTAMP WHERE id=$1",[id]);
   });
  }
- async beginWork(id:string,version:number,kind:'food'|'recipe',daily:number,hourly:number){
+ async beginWork(id:string,version:number,kind:'food'|'recipe'){
   const token=randomUUID();
   const item=await this.change(id,version,async(item,tx)=>{
    if(kind==='food'?!!item.approvedFoodId:(!item.approvedFoodId||item.food?.fodmap!=='저포드맵'||item.recipePublished))throw new Error('conflict');
-   const windows=paidWindows();
-   for(const [scope,max,seconds] of [['day',daily,86400],['hour',hourly,3600]] as const){
-    try{await this.limit(windows[scope].key,max,seconds,tx);}
-    catch(error){if(error instanceof Error&&error.message==='rate_limited')throw new PaidLimitError(scope,max,windows[scope].resetsAt);throw error;}
-   }
    await tx.query("UPDATE fodmap_requests SET lease_token=$2,lease_kind=$3,lease_until=CURRENT_TIMESTAMP+INTERVAL '120 seconds',status=CASE WHEN $3='food' THEN 'researching' ELSE status END,version=version+1,updated_at=CURRENT_TIMESTAMP WHERE id=$1",[id,token,kind]);
   });
   return {item,token};
- }
- async paidUsage(daily:number,hourly:number):Promise<PaidUsage>{
-  const windows=paidWindows();
-  const r=await this.db.query<{key:string;count:number}>('SELECT key,count FROM fodmap_admin_limits WHERE key=ANY($1::text[]) AND expires_at>CURRENT_TIMESTAMP',[[windows.day.key,windows.hour.key]]);
-  const counts=new Map(r.rows.map(row=>[row.key,row.count]));
-  return {hour:{used:counts.get(windows.hour.key)??0,limit:hourly,resetsAt:windows.hour.resetsAt},day:{used:counts.get(windows.day.key)??0,limit:daily,resetsAt:windows.day.resetsAt}};
  }
  async finishFood(id:string,token:string,food:FoodRecord){
   const r=await this.db.query("UPDATE fodmap_requests SET food=$3::jsonb,status='review',lease_token=NULL,lease_kind=NULL,lease_until=NULL,version=version+1,updated_at=CURRENT_TIMESTAMP WHERE id=$1 AND lease_token=$2 RETURNING id",[id,token,JSON.stringify(food)]);
