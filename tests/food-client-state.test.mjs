@@ -17,43 +17,22 @@ test('typing is GET-only, aliases normalize, filtering preserves canonical recor
  assert.equal(client.hasExactFood([food],'  백미  '),true);
  assert.equal(client.hasExactFood([food],'쌀가루'),false);
 });
-test('only explicit research posts once; saved result is reusable and exact search is free', async () => {
- const gate=deferred(); const calls=[];
- const c=new client.FoodCatalogClient(async (url,init) => { calls.push([url,init]); return init?.method==='POST' ? gate.promise : reply(result([])); });
- await c.search('새 식품');
- const first=c.research(); const second=c.research();
- assert.equal(calls.filter(([,i])=>i?.method==='POST').length,1);
- assert.deepEqual(JSON.parse(calls.at(-1)[1].body),{query:'새 식품'});
- gate.resolve(reply({food:{...food,id:'new',name:'새 식품',origin:'web'},source:'web',created:true}));
- await Promise.all([first,second]);
- assert.equal(c.snapshot.items[0].id,'new'); assert.equal(c.snapshot.records[0].id,'new');
- assert.equal(c.snapshot.nextOffset,1, 'fully loaded research result must not expose redundant load-more');
- await c.research(); assert.equal(calls.length,2);
+test('explicit addition request posts once without inserting an unapproved food', async () => {
+ const gate=deferred(), calls=[];
+ const c=new client.FoodCatalogClient(async (url,init)=>{calls.push([url,init]);return init?.method==='POST'?gate.promise:reply(result([]));});
+ await c.search('새 식재료'); const first=c.requestAddition(), second=c.requestAddition();
+ assert.equal(calls.filter(([,init])=>init?.method==='POST').length,1);
+ assert.equal(calls.at(-1)[0],'/api/food-requests');
+ gate.resolve(reply({accepted:true,id:'request-id'},202));await Promise.all([first,second]);
+ assert.equal(c.snapshot.items.length,0);assert.equal(c.snapshot.records.length,0);assert.match(c.snapshot.notice,/접수/);
 });
-test('late GET and research do not replace changed query; successful research still enters canonical cache', async () => {
- const old=deferred(), web=deferred();
- const c=new client.FoodCatalogClient(async (url,init) => init?.method==='POST' ? web.promise : url.includes('q=old') ? old.promise : reply(result([])));
- const pending=c.search('old'); await c.search('new'); old.resolve(reply(result([food]))); await pending;
- assert.equal(c.snapshot.query,'new'); assert.equal(c.snapshot.items.length,0);
- const research=c.research(); c.setQuery('changed'); await c.search('changed');
- web.resolve(reply({food:{...food,id:'new',name:'new'},source:'web',created:true})); await research;
- assert.equal(c.snapshot.query,'changed'); assert.equal(c.snapshot.items.length,0); assert.equal(c.snapshot.records[0].id,'new');
-});
-test('returning to a Korean query during research displays the saved food without another POST', async () => {
- const web=deferred(); const saved={...food,id:'new',name:'새 식재료',aliases:[],origin:'web'};
- let stored=false,posts=0;
- const c=new client.FoodCatalogClient(async (url,init) => {
-  if(init?.method==='POST') { posts++; return web.promise; }
-  const query=new URL(url,'http://localhost').searchParams.get('q');
-  return reply(result(stored && query===saved.name ? [saved] : []));
- });
- await c.search(saved.name); const pending=c.research();
- await c.search('다른 식재료'); await c.search(saved.name);
- stored=true; web.resolve(reply({food:saved,source:'web',created:true})); await pending;
- assert.equal(c.snapshot.query,saved.name);
- assert.deepEqual(c.snapshot.items,[saved]); assert.equal(c.snapshot.total,1);
- assert.equal(c.snapshot.status,'ready'); assert.equal(c.snapshot.researching,false);
- assert.equal(posts,1);
+test('late search and request completion never replace a newer search or publish draft data',async()=>{
+ const old=deferred(),addition=deferred();
+ const c=new client.FoodCatalogClient(async(url,init)=>init?.method==='POST'?addition.promise:url.includes('q=old')?old.promise:reply(result([])));
+ const stale=c.search('old');await c.search('새 재료');old.resolve(reply(result([food])));await stale;
+ assert.equal(c.snapshot.query,'새 재료');assert.equal(c.snapshot.items.length,0);
+ const pending=c.requestAddition();await c.search('다른 재료');addition.resolve(reply({accepted:true,id:'one'},202));await pending;
+ assert.equal(c.snapshot.query,'다른 재료');assert.equal(c.snapshot.notice,'');assert.equal(c.snapshot.requesting,false);
 });
 test('cached names restore independently of selection IDs and invalid metadata never enters state', () => {
  const c=new client.FoodCatalogClient();
@@ -63,21 +42,10 @@ test('cached names restore independently of selection IDs and invalid metadata n
  assert.equal(c.snapshot.status,'loading');
  c.restore({ food }); assert.deepEqual(c.snapshot.records,[food]);
 });
-test('failed explicit research can retry and malformed error objects never become React content', async () => {
- let attempts=0;
- const c=new client.FoodCatalogClient(async (_url,init) => {
-  if(init?.method!=='POST') return reply(result([]));
-  attempts++;
-  return attempts===1 ? reply({error:'unavailable',message:{unexpected:true}},503) : reply({food,source:'database',created:false});
- });
- await c.search('쌀'); await c.research();
- assert.equal(c.snapshot.researching,false); assert.equal(c.snapshot.records.length,0); assert.equal(typeof c.snapshot.error,'string');
- await c.research(); assert.equal(attempts,2); assert.equal(c.snapshot.items[0].id,'rice');
-});
-test('setup disabled and database errors never POST or claim live results; malformed responses fail closed', async () => {
+test('request failure can retry; existing results and failed DB searches cannot submit',async()=>{
  let posts=0;
- const c=new client.FoodCatalogClient(async (_url,init) => {if(init?.method==='POST') posts++; return reply({...result([]),researchAvailable:false});});
- await c.search('x'); await c.research(); assert.equal(posts,0);
- const broken=new client.FoodCatalogClient(async () => reply({items:[{name:{}}]}));
- await broken.search('x'); await broken.research(); assert.equal(broken.snapshot.status,'error'); assert.match(broken.snapshot.error,/응답/);
+ const c=new client.FoodCatalogClient(async(_url,init)=>init?.method==='POST'?(++posts===1?reply({error:'down',message:'다시 시도'},503):reply({accepted:true,id:'one'},202)):reply(result([])));
+ await c.search('새 재료');await c.requestAddition();assert.match(c.snapshot.error,/다시/);await c.requestAddition();assert.equal(posts,2);
+ const existing=new client.FoodCatalogClient(async()=>reply(result([food])));await existing.search('쌀');await existing.requestAddition();assert.equal(existing.snapshot.notice,'');
+ const broken=new client.FoodCatalogClient(async()=>reply({items:[{name:{}}]}));await broken.search('새 재료');await broken.requestAddition();assert.equal(broken.snapshot.status,'error');
 });

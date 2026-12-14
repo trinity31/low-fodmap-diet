@@ -1,13 +1,14 @@
 import type {Environment} from './food-repository';
 import type {AdminRepository} from './admin-repository';
-import {readBounded,type ProviderFetch} from './food-provider';
+import {readBounded,researchFood,type ProviderFetch} from './food-provider';
+import {reviewedFood} from './admin-validation';
 import {authConfigured,clientIdentity,passwordVersion,sameSiteRequest,sessionCookie,sessionToken,verifyPassword} from './admin-auth';
 
 const failures={invalid_request:[400,'입력 내용을 확인해 주세요.'],unauthorized:[401,'관리자 로그인이 필요합니다.'],forbidden:[403,'허용되지 않은 요청입니다.'],rate_limited:[429,'요청 한도에 도달했습니다. 잠시 후 다시 시도해 주세요.'],configuration_required:[503,'서버 설정이 필요합니다.'],already_exists:[409,'이미 등록된 식품입니다. 다시 검색해 주세요.'],not_found:[404,'요청을 찾을 수 없습니다.'],conflict:[409,'다른 작업으로 내용이 변경되었습니다. 목록을 새로고침해 주세요.'],provider_failed:[502,'조사 또는 생성 결과를 검증하지 못했습니다. 다시 시도해 주세요.']} as const;
 type Failure=keyof typeof failures;
 export const adminJson=(body:unknown,status=200,headers:Record<string,string>={})=>Response.json(body,{status,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff',...headers}});
 export function adminError(error:unknown):Response {
- const key=error instanceof Error&&Object.hasOwn(failures,error.message)?error.message as Failure:'configuration_required';
+ const key=error instanceof Error&&error.message==='invalid_query'?'invalid_request':error instanceof Error&&Object.hasOwn(failures,error.message)?error.message as Failure:'configuration_required';
  const [status,message]=failures[key];return adminJson({error:key,message},status);
 }
 export async function jsonBody(request:Request,max=16384):Promise<Record<string,unknown>>{
@@ -44,8 +45,30 @@ export function createAdminHandlers({repository,env,transport}:{repository:Admin
   }catch(error){return adminError(error);}},
   async actionPOST(request:Request){try{
    await protect(request,true);
-   // Admin actions are added with their draft/publication transaction in the next slice.
-   void transport;throw new Error('invalid_request');
+   const data=await jsonBody(request);
+   if(typeof data.id!=='string'||data.id.length>80||!Number.isSafeInteger(data.version)||Number(data.version)<1)throw new Error('invalid_request');
+   const id=data.id,version=Number(data.version);
+   if(data.action==='research'){
+    if(!env.OPENAI_API_KEY||!env.OPENAI_MODEL)throw new Error('configuration_required');
+    const daily=paidLimit(env.FOOD_RESEARCH_DAILY_LIMIT,10),hourly=paidLimit(env.FOOD_RESEARCH_IP_HOURLY_LIMIT,3);
+    const {item,token}=await repository.beginWork(id,version,'food',daily,hourly);
+    try{return adminJson({item:await repository.finishFood(id,token,await researchFood(item.query,env,transport))});}
+    catch(error){await repository.failWork(id,token).catch(()=>{});throw new Error(error instanceof Error&&error.message==='conflict'?'conflict':'provider_failed');}
+   }
+   if(data.action==='saveFood'){
+    const item=await repository.get(id);if(!item.food)throw new Error('conflict');
+    return adminJson({item:await repository.saveFood(id,version,reviewedFood(data.food,item.food))});
+   }
+   if(data.action==='approve'){
+    const item=await repository.get(id);if(!item.food)throw new Error('conflict');
+    return adminJson({item:await repository.approve(id,version,data.food?reviewedFood(data.food,item.food):undefined)});
+   }
+   if(data.action==='reject')return adminJson({item:await repository.reject(id,version)});
+   throw new Error('invalid_request');
   }catch(error){return adminError(error);}},
  };
+}
+function paidLimit(value:string|undefined,fallback:number):number{
+ if(value===undefined)return fallback;
+ if(!/^\d+$/.test(value)||Number(value)<1||Number(value)>1000)throw new Error('configuration_required');return Number(value);
 }

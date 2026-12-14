@@ -2,9 +2,10 @@ import {randomBytes,randomUUID} from 'node:crypto';
 import {FoodRepository,normalizeQuery,type Queryable} from './food-repository';
 import {sessionDigest,SESSION_SECONDS} from './admin-auth';
 import type {AdminFoodRequest} from '../admin-types';
+import type {FoodRecord} from '../food-types';
 
 type Row={id:string;query:string;request_count:number;status:AdminFoodRequest['status'];version:number;created_at:Date;updated_at:Date;food:AdminFoodRequest['food'];approved_food_id:string|null;recipe:AdminFoodRequest['recipe'];recipe_published:boolean;lease_until:Date|null;lease_kind:string|null};
-const dto=(r:Row):AdminFoodRequest=>({id:r.id,query:r.query,count:r.request_count,status:r.status,version:r.version,createdAt:r.created_at.toISOString(),updatedAt:r.updated_at.toISOString(),food:r.food,approvedFoodId:r.approved_food_id,recipe:r.recipe,recipePublished:r.recipe_published,generating:r.lease_kind==='recipe'&&!!r.lease_until&&r.lease_until.getTime()>Date.now()});
+const dto=(r:Row):AdminFoodRequest=>({id:r.id,query:r.query,count:r.request_count,status:r.status,version:r.version,createdAt:r.created_at.toISOString(),updatedAt:r.updated_at.toISOString(),food:r.food,approvedFoodId:r.approved_food_id,recipe:r.recipe,recipePublished:r.recipe_published,generating:r.lease_kind==='recipe'&&!!r.lease_until&&r.lease_until.getTime()>Date.now(),processing:!!r.lease_until&&r.lease_until.getTime()>Date.now()});
 
 export class AdminRepository {
  constructor(readonly foods:FoodRepository){}
@@ -66,5 +67,50 @@ export class AdminRepository {
  async get(id:string,tx:Queryable=this.db):Promise<AdminFoodRequest>{
   const r=await tx.query<Row>('SELECT * FROM fodmap_requests WHERE id=$1',[id]);
   if(!r.rows[0])throw new Error('not_found');return dto(r.rows[0]);
+ }
+ async change(id:string,version:number,fn:(item:AdminFoodRequest,tx:Queryable)=>Promise<void>){
+  return this.db.transaction(async tx=>{
+   await tx.query('SELECT id FROM fodmap_mutex WHERE id=1 FOR UPDATE');
+   const item=await this.get(id,tx);
+   if(item.version!==version||item.processing)throw new Error('conflict');
+   await fn(item,tx);return this.get(id,tx);
+  });
+ }
+ async saveFood(id:string,version:number,food:FoodRecord){
+  return this.change(id,version,async(item,tx)=>{
+   if(item.approvedFoodId||!item.food||item.food.id!==food.id)throw new Error('conflict');
+   await tx.query("UPDATE fodmap_requests SET food=$2::jsonb,status='review',version=version+1,updated_at=CURRENT_TIMESTAMP WHERE id=$1",[id,JSON.stringify(food)]);
+  });
+ }
+ async approve(id:string,version:number,reviewed?:FoodRecord){
+  return this.change(id,version,async(item,tx)=>{
+   if(item.status!=='review'||!item.food||item.approvedFoodId)throw new Error('conflict');
+   const food=reviewed??item.food;if(food.id!==item.food.id)throw new Error('conflict');
+   await this.foods.insertReviewed(item.query,food,tx);
+   await tx.query("UPDATE fodmap_requests SET status='approved',approved_food_id=$2,food=$3::jsonb,version=version+1,updated_at=CURRENT_TIMESTAMP WHERE id=$1",[id,food.id,JSON.stringify(food)]);
+  });
+ }
+ async reject(id:string,version:number){
+  return this.change(id,version,async(item,tx)=>{
+   if(item.approvedFoodId)throw new Error('conflict');
+   await tx.query("UPDATE fodmap_requests SET status='rejected',version=version+1,updated_at=CURRENT_TIMESTAMP WHERE id=$1",[id]);
+  });
+ }
+ async beginWork(id:string,version:number,kind:'food'|'recipe',daily:number,hourly:number){
+  const token=randomUUID();
+  const item=await this.change(id,version,async(item,tx)=>{
+   if(kind==='food'?!!item.approvedFoodId:(!item.approvedFoodId||item.food?.fodmap!=='저포드맵'||item.recipePublished))throw new Error('conflict');
+   const now=new Date().toISOString();
+   await this.limit(`paid:day:${now.slice(0,10)}`,daily,86400,tx);await this.limit(`paid:hour:${now.slice(0,13)}`,hourly,3600,tx);
+   await tx.query("UPDATE fodmap_requests SET lease_token=$2,lease_kind=$3,lease_until=CURRENT_TIMESTAMP+INTERVAL '120 seconds',status=CASE WHEN $3='food' THEN 'researching' ELSE status END,version=version+1,updated_at=CURRENT_TIMESTAMP WHERE id=$1",[id,token,kind]);
+  });
+  return {item,token};
+ }
+ async finishFood(id:string,token:string,food:FoodRecord){
+  const r=await this.db.query("UPDATE fodmap_requests SET food=$3::jsonb,status='review',lease_token=NULL,lease_kind=NULL,lease_until=NULL,version=version+1,updated_at=CURRENT_TIMESTAMP WHERE id=$1 AND lease_token=$2 RETURNING id",[id,token,JSON.stringify(food)]);
+  if(!r.rows.length)throw new Error('conflict');return this.get(id);
+ }
+ async failWork(id:string,token:string){
+  await this.db.query("UPDATE fodmap_requests SET status=CASE WHEN approved_food_id IS NOT NULL THEN 'approved' WHEN food IS NOT NULL THEN 'review' ELSE 'pending' END,lease_token=NULL,lease_kind=NULL,lease_until=NULL,version=version+1,updated_at=CURRENT_TIMESTAMP WHERE id=$1 AND lease_token=$2",[id,token]);
  }
 }

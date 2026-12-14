@@ -96,12 +96,19 @@ export class FoodRepository {
   async complete(query:string,food:FoodRecord) {
     await this.db.transaction(async tx=>{
       await tx.query('SELECT id FROM fodmap_mutex WHERE id=1 FOR UPDATE');
-      const keys=[...new Set([query,food.name,...food.aliases].map(normalizeQuery))];
-      for(const key of keys)if(await this.find(key,tx))throw new Error('research_busy');
-      await tx.query('INSERT INTO fodmap_foods(id,record) VALUES($1,$2::jsonb)',[food.id,JSON.stringify(food)]);
-      for(const key of keys)await tx.query('INSERT INTO fodmap_keys(key,food_id) VALUES($1,$2)',[key,food.id]);
+      await this.insertReviewed(query,food,tx);
       await tx.query("UPDATE fodmap_jobs SET status='completed',updated_at=CURRENT_TIMESTAMP WHERE key=$1 AND status='pending'",[query]);
     });
+  }
+  async insertReviewed(query:string,food:FoodRecord,tx:Queryable){
+    const keys=[...new Set([query,food.name,...food.aliases].map(normalizeQuery))];
+    for(const key of keys)if(await this.find(key,tx))throw new Error('already_exists');
+    await tx.query('INSERT INTO fodmap_foods(id,record) VALUES ($1,$2::jsonb)',[food.id,JSON.stringify(food)]);
+    for(const key of keys)await tx.query('INSERT INTO fodmap_keys(key,food_id) VALUES ($1,$2)',[key,food.id]);
+  }
+  async records(ids:string[],tx:Queryable=this.db):Promise<FoodRecord[]>{
+    if(!ids.length)return [];
+    const r=await tx.query<{record:FoodRecord}>('SELECT record FROM fodmap_foods WHERE id=ANY($1::text[])',[ids]);return r.rows.map(item=>item.record);
   }
   async list(query: string, limit: number, offset: number, tx:Queryable=this.db) {
     const key = query.trim() ? normalizeQuery(query) : '';

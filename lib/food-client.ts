@@ -50,13 +50,13 @@ const merge = (previous: FoodRecord[], next: FoodRecord[]) => [...new Map([...pr
 
 export type CatalogSnapshot = {
   query: string; items: FoodRecord[]; records: FoodRecord[]; total: number; nextOffset: number;
-  researchAvailable: boolean; loading: boolean; researching: boolean;
+  researchAvailable: boolean; loading: boolean; requesting: boolean;
   status: 'loading' | 'ready' | 'error'; error: string; notice: string;
 };
 
-/** GET-only discovery; the sole POST lives behind explicit research(). */
+/** Searches only read the public DB. Explicit requests never publish food. */
 export class FoodCatalogClient {
-  snapshot: CatalogSnapshot = { query: '', items: [], records: [], total: 0, nextOffset: 0, researchAvailable: false, loading: true, researching: false, status: 'loading', error: '', notice: '' };
+  snapshot: CatalogSnapshot = { query: '', items: [], records: [], total: 0, nextOffset: 0, researchAvailable: false, loading: true, requesting: false, status: 'loading', error: '', notice: '' };
   private listeners = new Set<() => void>();
   private generation = 0;
   private revision = 0;
@@ -91,32 +91,20 @@ export class FoodCatalogClient {
     }
   }
   async loadMore() { if (!this.snapshot.loading && this.snapshot.nextOffset < this.snapshot.total) await this.search(this.snapshot.query, true); }
-  async research() {
-    const current = this.snapshot;
-    const query = current.query.trim();
-    if (!query || query.length > 100 || current.loading || current.researching || current.status !== 'ready' || !current.researchAvailable || hasExactFood(current.records, query)) return;
+  async requestAddition() {
+    const current = this.snapshot, query = current.query.trim();
+    if (!query || Array.from(query).length > 80 || !/[가-힣]/u.test(query) || current.loading || current.requesting || current.status !== 'ready' || current.total !== 0) return;
     const revision = this.revision;
-    this.update({ researching: true, error: '', notice: '' });
+    this.update({ requesting: true, error: '', notice: '' });
     try {
-      const response = await this.transport('/api/foods/research', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ query }) });
+      const response = await this.transport('/api/food-requests', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ query }) });
       const body: unknown = await response.json();
       if (!response.ok) throw new Error(apiErrorMessage(body));
-      const data = parseFoodResearch(body);
-      const records = merge(this.snapshot.records, [data.food]);
-      if (revision === this.revision) {
-        this.generation++; this.request?.abort();
-        const existing = this.snapshot.items.some((food) => food.id === data.food.id);
-        const items = merge(this.snapshot.items, [data.food]);
-        const total = Math.max(items.length, this.snapshot.total + (!existing && data.created ? 1 : 0));
-        const nextOffset = this.snapshot.nextOffset >= this.snapshot.total ? total : this.snapshot.nextOffset;
-        this.update({ records, items, total, nextOffset, loading: false, status: 'ready', notice: data.source === 'database' ? '저장된 식품을 찾았어요.' : '웹 조사 결과를 DB에 저장했어요. 출처를 확인해 주세요.' });
-      } else {
-        this.update({ records });
-        await this.search();
-      }
+      if (!object(body) || body.accepted !== true || !nonempty(body.id)) return invalid();
+      if (revision === this.revision) this.update({ notice: '요청이 접수되었습니다. 관리자가 검토한 뒤 등록합니다.' });
     } catch (error) {
-      if (revision === this.revision) this.update({ error: error instanceof Error ? error.message : '웹 조사를 완료하지 못했어요.' });
-    } finally { this.update({ researching: false }); }
+      if (revision === this.revision) this.update({ error: error instanceof Error ? error.message : '추가 요청을 완료하지 못했어요.' });
+    } finally { this.update({ requesting: false }); }
   }
   restore(value: unknown) {
     if (!Array.isArray(value) || value.length > 5000) return;

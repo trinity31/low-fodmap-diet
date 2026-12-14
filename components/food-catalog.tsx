@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { FoodCatalogClient, hasExactFood, normalizeFoodQuery, type CatalogSnapshot } from '../lib/food-client';
+import { FoodCatalogClient, normalizeFoodQuery, type CatalogSnapshot } from '../lib/food-client';
 import type { FoodItem } from '../lib/types';
 import { Icon } from './icon';
 
@@ -35,7 +35,7 @@ export function useFoodCatalog(selectedIds: string[], hydrated: boolean) {
 }
 
 type Props = {
-  client: Pick<FoodCatalogClient, 'setQuery' | 'research' | 'search' | 'loadMore'>;
+  client: Pick<FoodCatalogClient, 'setQuery' | 'requestAddition' | 'search' | 'loadMore'>;
   snapshot: CatalogSnapshot;
   fridge: string[];
   favorites: string[];
@@ -46,8 +46,8 @@ type Props = {
 
 export function FoodCatalog({ client, snapshot, fridge, favorites, onToggleFridge, onToggleFavorite, fallback }: Props) {
   const composing = useRef(false);
-  const missing = !!snapshot.query.trim() && !hasExactFood(snapshot.records, snapshot.query);
-  const disabled = snapshot.loading || snapshot.researching || snapshot.status !== 'ready' || !snapshot.researchAvailable || snapshot.query.trim().length > 100;
+  const missing = !!snapshot.query.trim() && snapshot.status === 'ready' && !snapshot.loading && snapshot.total === 0;
+  const disabled = snapshot.loading || snapshot.requesting || snapshot.status !== 'ready' || !/[가-힣]/u.test(snapshot.query) || Array.from(snapshot.query.trim()).length > 80;
   const foods = snapshot.status === 'error'
     ? fallback.filter((food) => normalizeFoodQuery(`${food.name} ${food.category}`).includes(normalizeFoodQuery(snapshot.query)))
     : snapshot.items;
@@ -60,26 +60,24 @@ export function FoodCatalog({ client, snapshot, fridge, favorites, onToggleFridg
         </div>
         <form className="food-search-form" onSubmit={(event) => {
           event.preventDefault();
-          if (!composing.current && missing && !disabled) void client.research();
+          if (!composing.current) void client.search();
         }}>
           <div className="search-box">
             <input type="search" aria-label="식품 검색" placeholder="식품을 검색하세요 (예: 양파, 두부)"
-              value={snapshot.query} maxLength={100}
+              value={snapshot.query} maxLength={80}
               onChange={(event) => client.setQuery(event.target.value)}
               onCompositionStart={() => { composing.current = true; }}
               onCompositionEnd={() => { composing.current = false; }}
               onKeyDown={(event) => { if (event.key === 'Enter' && (event.nativeEvent.isComposing || composing.current || event.keyCode === 229)) event.preventDefault(); }} />
             <span className="search-circle" aria-hidden="true"><Icon name="search" /></span>
           </div>
-          {missing && <button className="mode-btn food-research-btn" type="submit" disabled={disabled}>
-            {snapshot.researching ? '웹에서 찾는 중…' : '웹에서 찾아 추가'}
+          {missing && <button className="mode-btn food-research-btn" type="button" disabled={disabled} onClick={() => { void client.requestAddition(); }}>
+            {snapshot.requesting ? '요청하는 중…' : '결과 추가를 요청하세요'}
           </button>}
         </form>
       </div>
       <div className="catalog-status" aria-live="polite">
         {snapshot.loading ? <p>DB에서 식품을 찾는 중…</p> : snapshot.status === 'ready' && <p>총 {snapshot.total}개</p>}
-        {missing && !snapshot.loading && snapshot.status === 'ready' && !snapshot.researchAvailable &&
-          <p>웹 조사는 서버 설정이 필요해요. DB 검색은 계속 사용할 수 있어요.</p>}
         {snapshot.notice && <p>{snapshot.notice}</p>}
       </div>
       {snapshot.error && <p className="warning" role="alert">{snapshot.error} {snapshot.status === 'error' && <>
@@ -107,7 +105,7 @@ export function FoodCatalog({ client, snapshot, fridge, favorites, onToggleFridg
           </article>
         ))}
       </div>
-      {!snapshot.loading && !foods.length && <p className="empty-state" role="status">검색한 식품이 없어요. 다른 이름으로 찾거나 웹에서 추가해 보세요.</p>}
+      {!snapshot.loading && !foods.length && <p className="empty-state" role="status">검색한 식품이 없어요. 다른 이름으로 찾거나 추가를 요청해 주세요.</p>}
       {snapshot.status === 'ready' && snapshot.nextOffset < snapshot.total && <button className="mode-btn catalog-more" type="button" disabled={snapshot.loading} onClick={() => { void client.loadMore(); }}>더 보기</button>}
     </section>
   );

@@ -1,0 +1,33 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {setup,request} from './helpers/admin-context.mjs';
+import {answer,envelope} from './helpers/food-fixtures.mjs';
+
+test('research stays private until reviewed approval; edits persist and stale approval cannot overwrite',async()=>{
+ let calls=0;const c=await setup(async()=>{calls++;return Response.json(envelope(answer({name:'새 재료'})));});
+ try {
+  const cookie=await c.login();const r=await c.handlers.requestsPOST(request('/api/food-requests',{query:'새 재료'}));const {id}=await r.json();
+  let item=await c.repository.get(id);
+  const action=async(action,extra={},version=item.version)=>c.handlers.actionPOST(request('/api/admin/requests',{id,action,version,...extra},cookie));
+  let response=await action('research');assert.equal(response.status,200);item=(await response.json()).item;
+  assert.equal(item.status,'review');assert.equal(calls,1);assert.equal(await c.foods.find('새 재료'),null);
+  assert.deepEqual(item.food.aliases,[]);
+  const food={...item.food,category:'채소',note:'관리자가 수정한 주의사항'};
+  response=await action('saveFood',{food});assert.equal(response.status,200);item=(await response.json()).item;
+  assert.equal((await action('approve',{},1)).status,409);
+  response=await action('approve');assert.equal(response.status,200);item=(await response.json()).item;
+  assert.equal(item.status,'approved');assert.equal((await c.foods.find('새 재료')).note,food.note);
+  assert.equal((await action('approve')).status,409);assert.equal(calls,1);
+ }finally{await c.close();}
+});
+test('concurrent research dispatches once and rejects substituted foods without catalog writes',async()=>{
+ let release,entered;const gate=new Promise(r=>release=r),started=new Promise(r=>entered=r);let calls=0;
+ const c=await setup(async()=>{calls++;entered();await gate;return Response.json(envelope(answer({name:'다른 재료'})));});
+ try {
+  const cookie=await c.login();const {id}=await (await c.handlers.requestsPOST(request('/api/food-requests',{query:'새 재료'}))).json();
+  const data={id,action:'research',version:1};const first=c.handlers.actionPOST(request('/api/admin/requests',data,cookie));await started;
+  const second=await c.handlers.actionPOST(request('/api/admin/requests',data,cookie));assert.equal(second.status,409);release();
+  assert.equal((await first).status,502);assert.equal(calls,1);assert.equal(await c.foods.find('새 재료'),null);
+  assert.equal((await c.repository.get(id)).status,'pending');
+ }finally{release();await c.close();}
+});

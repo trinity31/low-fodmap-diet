@@ -15,7 +15,7 @@ function environment():Environment {
 async function getRuntime():Promise<Runtime> {
  if(!pending)pending=(async()=>{
   const env=environment();const db=await openDatabase(env);
-  try {const repository=new FoodRepository(db);await repository.initialize(seeds as FoodRecord[]);const admin=new AdminRepository(repository);await admin.initialize();return {db,handlers:createFoodHandlers({repository,env}),admin:createAdminHandlers({repository:admin,env})};}
+  try {const repository=new FoodRepository(db);await repository.initialize(seeds as FoodRecord[]);const admin=new AdminRepository(repository);await admin.initialize();return {db,handlers:createFoodHandlers({repository}),admin:createAdminHandlers({repository:admin,env})};}
   catch(error){await db.close().catch(()=>{});throw error;}
  })().catch(error=>{pending=undefined;throw error;});
  return pending;
