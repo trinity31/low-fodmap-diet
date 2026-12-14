@@ -7,7 +7,7 @@ export function FoodReviewForm({food,busy,onAction}:{food:FoodRecord;busy:boolea
  const id=useId();
  const update=(patch:Partial<FoodRecord>)=>{setDraft(previous=>({...previous,...patch}));setReviewed(false);};
  const payload=()=>({...draft,sourceUrls:sources.split('\n').map(s=>s.trim()).filter(Boolean)});
- return <form className="admin-review" onSubmit={event=>{event.preventDefault();onAction('saveFood',payload());}}>
+ return <form className="admin-review" onSubmit={event=>{event.preventDefault();onAction('saveFood',payload());}}><fieldset disabled={busy}>
   <h3>식재료 조사 결과 검토</h3>
   <div className="admin-fields">
    <label htmlFor={`${id}-name`}>식품명<input id={`${id}-name`} required maxLength={80} value={draft.name} onChange={e=>update({name:e.target.value})}/></label>
@@ -20,6 +20,6 @@ export function FoodReviewForm({food,busy,onAction}:{food:FoodRecord;busy:boolea
   </div>
   <ul className="admin-sources">{food.sourceUrls.map(url=><li key={url}><a href={url} target="_blank" rel="noopener noreferrer">{new URL(url).hostname} ↗</a></li>)}</ul>
   <label className="admin-check"><input type="checkbox" checked={reviewed} onChange={e=>setReviewed(e.target.checked)}/>출처와 분류를 검토했습니다.</label>
-  <div className="admin-actions"><button className="mode-btn" disabled={busy}>초안 저장</button><button className="mode-btn is-active" type="button" disabled={busy||!reviewed} onClick={()=>onAction('approve',payload())}>승인하고 식품 등록</button></div>
- </form>;
+  <div className="admin-actions"><button className="mode-btn" disabled={busy}>초안 저장</button><button className="mode-btn is-active" type="button" disabled={busy||!reviewed} onClick={e=>{if(e.currentTarget.form?.reportValidity())onAction('approve',payload());}}>승인하고 식품 등록</button></div>
+ </fieldset></form>;
 }

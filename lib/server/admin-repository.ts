@@ -3,6 +3,8 @@ import {FoodRepository,normalizeQuery,type Queryable} from './food-repository';
 import {sessionDigest,SESSION_SECONDS} from './admin-auth';
 import type {AdminFoodRequest} from '../admin-types';
 import type {FoodRecord} from '../food-types';
+import type {Menu} from '../types';
+import {recipeDraft} from '../recipe-validation';
 
 type Row={id:string;query:string;request_count:number;status:AdminFoodRequest['status'];version:number;created_at:Date;updated_at:Date;food:AdminFoodRequest['food'];approved_food_id:string|null;recipe:AdminFoodRequest['recipe'];recipe_published:boolean;lease_until:Date|null;lease_kind:string|null};
 const dto=(r:Row):AdminFoodRequest=>({id:r.id,query:r.query,count:r.request_count,status:r.status,version:r.version,createdAt:r.created_at.toISOString(),updatedAt:r.updated_at.toISOString(),food:r.food,approvedFoodId:r.approved_food_id,recipe:r.recipe,recipePublished:r.recipe_published,generating:r.lease_kind==='recipe'&&!!r.lease_until&&r.lease_until.getTime()>Date.now(),processing:!!r.lease_until&&r.lease_until.getTime()>Date.now()});
@@ -11,14 +13,17 @@ export class AdminRepository {
  constructor(readonly foods:FoodRepository){}
  get db(){return this.foods.db;}
  async initialize(){
-  await this.db.query(`CREATE TABLE IF NOT EXISTS fodmap_requests (
+  await this.db.transaction(async tx=>{
+  await tx.query('SELECT id FROM fodmap_mutex WHERE id=1 FOR UPDATE');
+  await tx.query(`CREATE TABLE IF NOT EXISTS fodmap_requests (
    id TEXT PRIMARY KEY,query TEXT UNIQUE NOT NULL,request_count INTEGER NOT NULL DEFAULT 1,
    status TEXT NOT NULL DEFAULT 'pending',version INTEGER NOT NULL DEFAULT 1,
    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
    food JSONB,approved_food_id TEXT REFERENCES fodmap_foods(id),recipe JSONB,recipe_published BOOLEAN NOT NULL DEFAULT FALSE,
    lease_token TEXT,lease_kind TEXT,lease_until TIMESTAMPTZ)`);
-  await this.db.query('CREATE TABLE IF NOT EXISTS fodmap_admin_sessions (token_hash TEXT PRIMARY KEY,password_version TEXT NOT NULL,expires_at TIMESTAMPTZ NOT NULL)');
-  await this.db.query('CREATE TABLE IF NOT EXISTS fodmap_admin_limits (key TEXT PRIMARY KEY,count INTEGER NOT NULL,expires_at TIMESTAMPTZ NOT NULL)');
+  await tx.query('CREATE TABLE IF NOT EXISTS fodmap_admin_sessions (token_hash TEXT PRIMARY KEY,password_version TEXT NOT NULL,expires_at TIMESTAMPTZ NOT NULL)');
+  await tx.query('CREATE TABLE IF NOT EXISTS fodmap_admin_limits (key TEXT PRIMARY KEY,count INTEGER NOT NULL,expires_at TIMESTAMPTZ NOT NULL)');
+  });
  }
  async limit(key:string,max:number,seconds:number,tx?:Queryable):Promise<void>{
   const connection=tx??this.db;
@@ -112,5 +117,26 @@ export class AdminRepository {
  }
  async failWork(id:string,token:string){
   await this.db.query("UPDATE fodmap_requests SET status=CASE WHEN approved_food_id IS NOT NULL THEN 'approved' WHEN food IS NOT NULL THEN 'review' ELSE 'pending' END,lease_token=NULL,lease_kind=NULL,lease_until=NULL,version=version+1,updated_at=CURRENT_TIMESTAMP WHERE id=$1 AND lease_token=$2",[id,token]);
+ }
+ async lowFoods():Promise<FoodRecord[]>{
+  const r=await this.db.query<{record:FoodRecord}>("SELECT record FROM fodmap_foods WHERE record->>'fodmap'='저포드맵' ORDER BY record->>'name'");return r.rows.map(row=>row.record);
+ }
+ async finishRecipe(id:string,token:string,recipe:Menu){
+  const r=await this.db.query('UPDATE fodmap_requests SET recipe=$3::jsonb,recipe_published=FALSE,lease_token=NULL,lease_kind=NULL,lease_until=NULL,version=version+1,updated_at=CURRENT_TIMESTAMP WHERE id=$1 AND lease_token=$2 RETURNING id',[id,token,JSON.stringify(recipe)]);
+  if(!r.rows.length)throw new Error('conflict');return this.get(id);
+ }
+ async saveRecipe(id:string,version:number,value:unknown,publish=false){
+  return this.change(id,version,async(item,tx)=>{
+   if(!item.approvedFoodId||item.food?.fodmap!=='저포드맵'||!item.recipe||item.recipePublished)throw new Error('conflict');
+   // Re-read classifications inside the publication transaction, not from browser choices.
+   const r=await tx.query<{record:FoodRecord}>("SELECT record FROM fodmap_foods WHERE record->>'fodmap'='저포드맵'");
+   const recipe=recipeDraft(value,r.rows.map(row=>row.record),item.approvedFoodId,item.recipe.id);
+   await tx.query('UPDATE fodmap_requests SET recipe=$2::jsonb,recipe_published=$3,version=version+1,updated_at=CURRENT_TIMESTAMP WHERE id=$1',[id,JSON.stringify(recipe),publish]);
+  });
+ }
+ async published(){
+  const r=await this.db.query<{recipe:Menu}>('SELECT recipe FROM fodmap_requests WHERE recipe_published=TRUE ORDER BY created_at,id');
+  const items=r.rows.map(row=>row.recipe),ids=[...new Set(items.flatMap(item=>item.ingredients.map(ingredient=>ingredient.id)))];
+  return {items,foods:await this.foods.records(ids)};
  }
 }

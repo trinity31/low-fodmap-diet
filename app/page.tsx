@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
-import { menuFoods, menus } from '../lib/catalog';
+import { menuFoods, menus as registeredMenus } from '../lib/catalog';
+import { useMenuCatalog } from '../components/use-menu-catalog';
 import { filterMenusByIngredients, getRecommendations } from '../lib/recommendation';
 import { Icon, type IconName } from '../components/icon';
 import { IngredientPills, MenuCard } from '../components/menu-card';
@@ -48,6 +49,7 @@ function toggle(list: string[], id: string) {
 }
 
 export default function Page() {
+  const {menus,foods:publishedFoods,error:menuError,reload:reloadMenus} = useMenuCatalog(registeredMenus);
   const [tab, setTab] = useState<Tab>('메뉴');
   const [state, setState] = useState<LocalState>(EMPTY_STATE);
   const [filterMode, setFilterMode] = useState<FilterMode>('none');
@@ -57,6 +59,7 @@ export default function Page() {
   const [storageError, setStorageError] = useState(false);
   const [hydrated, setHydrated] = useState(false);
   const { client: foodClient, snapshot: foodCatalog } = useFoodCatalog([...state.fridge, ...state.favorites], hydrated);
+  const allMenuFoods = useMemo(() => [...new Map([...menuFoods,...publishedFoods,...foodCatalog.records].map(food=>[food.id,food])).values()],[publishedFoods,foodCatalog.records]);
   const ingredientChoices = useMemo(() => foodCatalog.status === 'error'
     ? [...new Map([...menuFoods, ...foodCatalog.records].map((food) => [food.id, food])).values()]
     : foodCatalog.records, [foodCatalog.records, foodCatalog.status]);
@@ -93,7 +96,7 @@ export default function Page() {
       return { items, needsGeneration: filterIds.length > 0 && items.length === 0 };
     }
     return getRecommendations(menus, filterIds, 11, menus.length);
-  }, [filterIds, filterAllIngredients]);
+  }, [filterIds, filterAllIngredients, menus]);
   const selectedMenu = menus.find((menu) => menu.id === selectedMenuId) ?? null;
 
   const selectFilterMode = (mode: FilterMode) => {
@@ -171,6 +174,7 @@ export default function Page() {
         )}
         {tab === '메뉴' && (
           <section aria-label="오늘의 메뉴 추천">
+            {menuError&&<p className="warning" role="alert">{menuError} 기존 메뉴를 표시합니다. <button className="mode-btn" type="button" onClick={reloadMenus}>다시 시도</button></p>}
             <div className="home-top">
               <div className="home-title-group">
                 <h1>오늘의 저포드맵 한 끼</h1>
@@ -260,6 +264,7 @@ export default function Page() {
                 <MenuCard
                   key={menu.id}
                   menu={menu}
+                  foods={allMenuFoods}
                   eager={index === 0}
                   saved={state.savedMenus.includes(menu.id)}
                   onOpen={() => setSelectedMenuId(menu.id)}
@@ -330,6 +335,7 @@ export default function Page() {
                   <MenuCard
                     key={menu.id}
                     menu={menu}
+                    foods={allMenuFoods}
                     saved
                     onOpen={() => setSelectedMenuId(menu.id)}
                     onToggleSave={() => toggleSavedMenu(menu.id)}
@@ -359,6 +365,7 @@ export default function Page() {
         <RecipeDetail
           key={selectedMenu.id}
           menu={selectedMenu}
+          foods={allMenuFoods}
           fridge={state.fridge}
           saved={state.savedMenus.includes(selectedMenu.id)}
           onClose={() => setSelectedMenuId(null)}

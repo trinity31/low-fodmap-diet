@@ -1309,3 +1309,9 @@ h1 {
 .admin-sources { padding-left: 20px; margin: 16px 0; overflow-wrap: anywhere; }
 .admin-sources a { text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 600px) { .admin-fields { grid-template-columns: 1fr; } .admin-card { padding: 20px; } }
+.admin-page fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.admin-review h4 { margin: 20px 0 12px; }
+.admin-ingredient { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto; align-items: end; gap: 12px; margin-bottom: 12px; }
+.admin-ingredient label { display: grid; gap: 8px; }
+.admin-page input:disabled, .admin-page select:disabled { background: #f4f4f3; color: #555; }
+@media (max-width: 600px) { .admin-ingredient { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .admin-ingredient button { grid-column: 2; justify-self: end; } }

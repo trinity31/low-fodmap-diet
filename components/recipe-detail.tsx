@@ -10,12 +10,14 @@ export function RecipeDetail({
   saved,
   onClose,
   onToggleSave,
+  foods = menuFoods,
 }: {
   menu: Menu;
   fridge: string[];
   saved: boolean;
   onClose: () => void;
   onToggleSave: () => void;
+  foods?: {id:string;name:string}[];
 }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
 
@@ -47,8 +49,8 @@ export function RecipeDetail({
     >
       <div className="recipe-modal">
         <div className="modal-hero">
-          <Image src={menu.imageSrc} alt={`${menu.name} AI 생성 이미지`} fill sizes="(max-width: 720px) 100vw, 760px" />
-          <span className="photo-caption">AI 생성 이미지</span>
+          <Image src={menu.imageSrc} alt={menu.imageSrc === '/menus/recipe-placeholder.svg' ? '' : `${menu.name} AI 생성 이미지`} fill sizes="(max-width: 720px) 100vw, 760px" />
+          <span className="photo-caption">{menu.imageSrc === '/menus/recipe-placeholder.svg' ? '사진 준비 중' : 'AI 생성 이미지'}</span>
           <button className="modal-close" type="button" onClick={onClose} aria-label="레시피 닫기">
             <Icon name="close" />
           </button>
@@ -82,7 +84,7 @@ export function RecipeDetail({
                   <ul className="recipe-ing-list">
                     {group.items.map((item) => (
                       <li className="ing-pill ing-mint" key={item.id}>
-                        {menuFoods.find((food) => food.id === item.id)?.name ?? item.id} · {item.amount}
+                        {foods.find((food) => food.id === item.id)?.name ?? menuFoods.find((food) => food.id === item.id)?.name ?? item.id} · {item.amount}
                       </li>
                     ))}
                   </ul>

@@ -2,6 +2,8 @@
 import {useEffect,useState} from 'react';
 import type {AdminAction,AdminFoodRequest} from '../lib/admin-types';
 import {FoodReviewForm} from './admin-food-review';
+import {RecipeReviewForm} from './admin-recipe-review';
+import type {FoodRecord} from '../lib/food-types';
 
 class AdminHttpError extends Error {constructor(message:string,readonly status:number){super(message);}}
 
@@ -16,9 +18,10 @@ export function AdminDashboard(){
  const [password,setPassword]=useState(''),[error,setError]=useState(''),[busy,setBusy]=useState(false);
  const [items,setItems]=useState<AdminFoodRequest[]>([]),[offset,setOffset]=useState(0),[total,setTotal]=useState(0);
  const [researchAvailable,setResearchAvailable]=useState(false),[notice,setNotice]=useState('');
- async function load(page=0){const data=await adminFetch(`/api/admin/requests?offset=${page}`);setItems(data.items);setTotal(data.total);setOffset(page);setResearchAvailable(data.researchAvailable);}
+ const [foods,setFoods]=useState<FoodRecord[]>([]);
+ async function load(page=0){const data=await adminFetch(`/api/admin/requests?offset=${page}`);setItems(data.items);setTotal(data.total);setOffset(page);setResearchAvailable(data.researchAvailable);setFoods(data.foods);}
  async function act(item:AdminFoodRequest,action:AdminAction,extra:Record<string,unknown>={}){
-  setBusy(true);setError('');setNotice(action==='research'?'웹에서 조사하는 중입니다…':'처리 중입니다…');
+  setBusy(true);setError('');setNotice(action==='research'?'웹에서 조사하는 중입니다…':action==='generateRecipe'?'레시피 1개를 생성하는 중입니다…':'처리 중입니다…');
   try{await adminFetch('/api/admin/requests',{id:item.id,version:item.version,action,...extra});await load(offset);setNotice('처리 내용을 저장했습니다.');}
   catch(e){setNotice('');setError(e instanceof Error?e.message:'처리에 실패했습니다.');if(e instanceof AdminHttpError&&e.status===401){setAuthenticated(false);setItems([]);}else if(e instanceof AdminHttpError&&[409,502].includes(e.status)){await load(offset).catch(()=>{});}}
   finally{setBusy(false);}
@@ -44,6 +47,10 @@ export function AdminDashboard(){
     {!item.approvedFoodId&&<div className="admin-actions"><button className="mode-btn is-active" disabled={busy||item.processing||!researchAvailable} onClick={()=>void act(item,'research')}>{item.processing?'조사 중…':item.food?'다시 웹에서 조사':'웹에서 조사'}</button><button className="mode-btn" disabled={busy||item.processing||item.status==='rejected'} onClick={()=>void act(item,'reject')}>반려</button></div>}
     {item.food&&!item.approvedFoodId&&<FoodReviewForm key={`${item.id}-${item.version}`} food={item.food} busy={busy||item.processing} onAction={(action,food)=>void act(item,action,{food})}/>}
     {item.approvedFoodId&&<p className="data-notice">{item.food?.name} · {item.food?.fodmap} · 식품 목록에 공개되었습니다.</p>}
+    {item.approvedFoodId&&item.food?.fodmap!=='저포드맵'&&<p className="data-notice">주의·고포드맵 식품은 저포드맵 레시피로 자동 생성하지 않습니다.</p>}
+    {item.approvedFoodId&&item.food?.fodmap==='저포드맵'&&!item.recipePublished&&<div className="admin-actions"><button className="mode-btn is-active" disabled={busy||item.processing||!researchAvailable} onClick={()=>void act(item,'generateRecipe')}>{item.generating?'레시피 생성 중…':item.recipe?'레시피 다시 생성 (초안 교체)':'이 재료로 레시피 1개 생성'}</button></div>}
+    {item.recipe&&!item.recipePublished&&<RecipeReviewForm key={`recipe-${item.id}-${item.version}`} recipe={item.recipe} foods={foods} target={item.approvedFoodId!} busy={busy||item.processing} onAction={(action,recipe)=>void act(item,action,{recipe})}/>}
+    {item.recipePublished&&<p className="data-notice">‘{item.recipe?.name}’ 메뉴를 공개했습니다. <a href="/" target="_blank" rel="noopener noreferrer">홈에서 확인 ↗</a></p>}
    </article>)}
    <div className="admin-toolbar"><button className="mode-btn" disabled={busy||offset===0} onClick={()=>void load(offset-50).catch(e=>setError(e.message))}>이전</button><button className="mode-btn" disabled={busy||offset+items.length>=total} onClick={()=>void load(offset+50).catch(e=>setError(e.message))}>다음</button></div>
   </>}
