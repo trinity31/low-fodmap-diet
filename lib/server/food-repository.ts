@@ -103,12 +103,12 @@ export class FoodRepository {
       await tx.query("UPDATE fodmap_jobs SET status='completed',updated_at=CURRENT_TIMESTAMP WHERE key=$1 AND status='pending'",[query]);
     });
   }
-  async list(query: string, limit: number, offset: number) {
+  async list(query: string, limit: number, offset: number, tx:Queryable=this.db) {
     const key = query.trim() ? normalizeQuery(query) : '';
     const needle = `%${key.replace(/[\\%_]/g, '\\$&')}%`;
     const where = "WHERE $1='' OR EXISTS (SELECT 1 FROM fodmap_keys k WHERE k.food_id=f.id AND k.key LIKE $2 ESCAPE '\\')";
-    const count = await this.db.query<{total: string}>(`SELECT COUNT(*) AS total FROM fodmap_foods f ${where}`, [key,needle]);
-    const rows = await this.db.query<{record: FoodRecord}>(`SELECT f.record FROM fodmap_foods f ${where} ORDER BY f.record->>'name', f.id LIMIT $3 OFFSET $4`,[key,needle,limit,offset]);
+    const count = await tx.query<{total: string}>(`SELECT COUNT(*) AS total FROM fodmap_foods f ${where}`, [key,needle]);
+    const rows = await tx.query<{record: FoodRecord}>(`SELECT f.record FROM fodmap_foods f ${where} ORDER BY f.record->>'name', f.id LIMIT $3 OFFSET $4`,[key,needle,limit,offset]);
     return {items:rows.rows.map(r=>r.record),total:Number(count.rows[0].total),limit,offset};
   }
 }
