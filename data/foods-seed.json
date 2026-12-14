@@ -1,0 +1,4148 @@
+[
+  {
+    "id": "peanuts",
+    "name": "땅콩",
+    "category": "견과·씨앗",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "Monash 저포드맵 견과 목록. 무첨가·적정 1회분 기준이며 무제한 섭취 의미 아님.",
+    "aliases": [
+      "peanuts"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/blog/low-fodmap-shopping-list/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "macadamia_nuts",
+    "name": "마카다미아",
+    "category": "견과·씨앗",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "Monash 저포드맵 견과 목록. 무첨가·적정 1회분 기준이며 무제한 섭취 의미 아님.",
+    "aliases": [
+      "macadamia nuts"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/blog/low-fodmap-shopping-list/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "chestnuts",
+    "name": "밤",
+    "category": "견과·씨앗",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "Monash 저포드맵 견과 목록. 무첨가·적정 1회분 기준이며 무제한 섭취 의미 아님.",
+    "aliases": [
+      "chestnuts"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/blog/low-fodmap-shopping-list/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "brazil_nuts",
+    "name": "브라질너트",
+    "category": "견과·씨앗",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "Monash 저포드맵 견과 목록. 무첨가·적정 1회분 기준이며 무제한 섭취 의미 아님.",
+    "aliases": [
+      "brazil nuts"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/blog/low-fodmap-shopping-list/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "flaxseeds",
+    "name": "아마씨",
+    "category": "견과·씨앗",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "Monash 저포드맵 씨앗 목록. 무첨가 제품의 적정 1회분 기준.",
+    "aliases": [
+      "flaxseeds"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/blog/low-fodmap-shopping-list/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "poppy_seeds",
+    "name": "양귀비씨",
+    "category": "견과·씨앗",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "병원 대체 견과·씨앗 목록. 소량 또는 작은 한 줌 등 적당량 기준.",
+    "aliases": [
+      "poppy seeds"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "pine_nuts",
+    "name": "잣",
+    "category": "견과·씨앗",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "병원 대체 견과·씨앗 목록. 소량 또는 작은 한 줌 등 적당량 기준.",
+    "aliases": [
+      "pine nuts"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "sesame",
+    "name": "참깨",
+    "category": "견과·씨앗",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "Monash 저포드맵 씨앗 목록. 무첨가 제품의 적정 1회분 기준.",
+    "aliases": [
+      "sesame seeds"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/blog/low-fodmap-shopping-list/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "chia_seeds",
+    "name": "치아씨드",
+    "category": "견과·씨앗",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "Monash 저포드맵 씨앗 목록. 무첨가 제품의 적정 1회분 기준.",
+    "aliases": [
+      "chia seeds"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/blog/low-fodmap-shopping-list/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "pecans",
+    "name": "피칸",
+    "category": "견과·씨앗",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "Monash 저포드맵 견과 목록. 무첨가·적정 1회분 기준이며 무제한 섭취 의미 아님.",
+    "aliases": [
+      "pecans"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/blog/low-fodmap-shopping-list/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "sunflower_seeds",
+    "name": "해바라기씨",
+    "category": "견과·씨앗",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "Monash 저포드맵 씨앗 목록. 무첨가 제품의 적정 1회분 기준.",
+    "aliases": [
+      "sunflower seeds"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/blog/low-fodmap-shopping-list/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "hemp_seeds",
+    "name": "햄프씨드",
+    "category": "견과·씨앗",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "Monash 저포드맵 씨앗 목록. 무첨가 제품의 적정 1회분 기준.",
+    "aliases": [
+      "hemp seeds"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/blog/low-fodmap-shopping-list/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "walnuts",
+    "name": "호두",
+    "category": "견과·씨앗",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "Monash 저포드맵 견과 목록. 무첨가·적정 1회분 기준이며 무제한 섭취 의미 아님.",
+    "aliases": [
+      "walnuts"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/blog/low-fodmap-shopping-list/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "pumpkin_seeds",
+    "name": "호박씨",
+    "category": "견과·씨앗",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "Monash 저포드맵 씨앗 목록. 무첨가 제품의 적정 1회분 기준.",
+    "aliases": [
+      "pumpkin seeds"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/blog/low-fodmap-shopping-list/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "almonds",
+    "name": "아몬드",
+    "category": "견과·씨앗",
+    "fodmap": "주의",
+    "serving": "",
+    "note": "Monash는 약 10알의 저포드맵 분량 제시. 큰 한 줌으로 늘리지 않도록 양 확인.",
+    "aliases": [
+      "almonds"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/blog/getting-enough-fibre/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "almond_meal",
+    "name": "아몬드가루",
+    "category": "견과·씨앗",
+    "fodmap": "주의",
+    "serving": "",
+    "note": "Monash는 제한된 저포드맵 분량 제시. 아몬드 통알과 같은 무게·부피로 대체 판단하지 않음.",
+    "aliases": [
+      "almond meal"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/blog/getting-enough-fibre/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "hazelnuts",
+    "name": "헤이즐넛",
+    "category": "견과·씨앗",
+    "fodmap": "주의",
+    "serving": "",
+    "note": "Monash는 약 10알의 저포드맵 분량 제시. 큰 한 줌으로 늘리지 않도록 양 확인.",
+    "aliases": [
+      "hazelnuts"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/blog/getting-enough-fibre/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "cashews",
+    "name": "캐슈너트",
+    "category": "견과·씨앗",
+    "fodmap": "고포드맵",
+    "serving": "",
+    "note": "Monash가 고포드맵 견과로 명시. GOS·프럭탄에 주의.",
+    "aliases": [
+      "cashews"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/about-fodmap-and-ibs/high-and-low-fodmap-foods/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "pistachios",
+    "name": "피스타치오",
+    "category": "견과·씨앗",
+    "fodmap": "고포드맵",
+    "serving": "",
+    "note": "Monash가 고포드맵 견과로 명시. GOS·프럭탄에 주의.",
+    "aliases": [
+      "pistachios"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/about-fodmap-and-ibs/high-and-low-fodmap-foods/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "potato_flour",
+    "name": "감자가루",
+    "category": "곡류·면·빵",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "병원 안내의 대체 가루·증점제. 다른 가루나 첨가물이 섞인 제품은 별도 확인.",
+    "aliases": [
+      "potato flour"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "millet",
+    "name": "기장",
+    "category": "곡류·면·빵",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "병원 안내의 대체 곡류. 무첨가 형태와 적정량 기준.",
+    "aliases": [
+      "millet"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "millet_flour",
+    "name": "기장가루",
+    "category": "곡류·면·빵",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "병원 안내의 대체 가루·증점제. 다른 가루나 첨가물이 섞인 제품은 별도 확인.",
+    "aliases": [
+      "millet flour"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "rice_cakes_plain",
+    "name": "라이스케이크(무첨가 뻥튀기형)",
+    "category": "곡류·면·빵",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "Monash의 plain rice cakes 대안. 한국 떡 전체에 이 분류를 적용하지 않음.",
+    "aliases": [
+      "rice cakes plain"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/about-fodmap-and-ibs/high-and-low-fodmap-foods/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "buckwheat_groats",
+    "name": "메밀 알곡",
+    "category": "곡류·면·빵",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "병원 안내의 대체 곡류. 무첨가 형태와 적정량 기준.",
+    "aliases": [
+      "buckwheat groats"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "buckwheat_flour",
+    "name": "메밀가루",
+    "category": "곡류·면·빵",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "병원 안내의 대체 가루·증점제. 다른 가루나 첨가물이 섞인 제품은 별도 확인.",
+    "aliases": [
+      "buckwheat flour"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "rice",
+    "name": "쌀밥",
+    "category": "곡류·면·빵",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "무첨가 쌀 기준. 병원 안내의 대체 곡류이며 조미 제품은 별도 확인.",
+    "aliases": [
+      "백미",
+      "white rice"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "sorghum_flour",
+    "name": "수수가루",
+    "category": "곡류·면·빵",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "병원 안내의 대체 가루·증점제. 다른 가루나 첨가물이 섞인 제품은 별도 확인.",
+    "aliases": [
+      "sorghum flour"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "rice_flour",
+    "name": "쌀가루",
+    "category": "곡류·면·빵",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "병원 안내의 대체 가루·증점제. 다른 가루나 첨가물이 섞인 제품은 별도 확인.",
+    "aliases": [
+      "rice flour"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "rolled_oats",
+    "name": "압착 귀리(오트밀)",
+    "category": "곡류·면·빵",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "Monash 저포드맵 식품 목록에 포함. 무첨가 제품과 적정 1회분 기준.",
+    "aliases": [
+      "rolled oats"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/blog/low-fodmap-shopping-list/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "arrowroot_starch",
+    "name": "애로루트 전분",
+    "category": "곡류·면·빵",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "병원 안내의 대체 가루·증점제. 다른 가루나 첨가물이 섞인 제품은 별도 확인.",
+    "aliases": [
+      "arrowroot starch"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "maize_flour",
+    "name": "옥수수가루",
+    "category": "곡류·면·빵",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "병원 안내의 대체 가루·증점제. 다른 가루나 첨가물이 섞인 제품은 별도 확인.",
+    "aliases": [
+      "maize flour"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "corn_starch",
+    "name": "옥수수전분",
+    "category": "곡류·면·빵",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "병원 안내의 대체 가루·증점제. 다른 가루나 첨가물이 섞인 제품은 별도 확인.",
+    "aliases": [
+      "corn starch"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "quinoa",
+    "name": "퀴노아",
+    "category": "곡류·면·빵",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "Monash 저포드맵 식품 목록에 포함. 무첨가 제품과 적정 1회분 기준.",
+    "aliases": [
+      "quinoa"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/blog/low-fodmap-shopping-list/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "popcorn_plain",
+    "name": "팝콘(무첨가)",
+    "category": "곡류·면·빵",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "Monash 저포드맵 분량 예시. 마늘·양파·감미료 코팅 제품은 별도 확인.",
+    "aliases": [
+      "popcorn plain"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/blog/getting-enough-fibre/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "polenta",
+    "name": "폴렌타(옥수수죽용 가루)",
+    "category": "곡류·면·빵",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "병원 안내의 대체 곡류. 무첨가 형태와 적정량 기준.",
+    "aliases": [
+      "polenta"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "brown_rice",
+    "name": "현미",
+    "category": "곡류·면·빵",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "무첨가 쌀 기준. 병원 안내의 대체 곡류이며 조미 제품은 별도 확인.",
+    "aliases": [
+      "brown rice"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "gluten_free_bread",
+    "name": "글루텐프리 빵",
+    "category": "곡류·면·빵",
+    "fodmap": "주의",
+    "serving": "",
+    "note": "글루텐프리라도 콩가루·이눌린·꿀 등 성분 때문에 고포드맵일 수 있음.",
+    "aliases": [
+      "gluten free bread"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/blog/low-fodmap-shopping-list/",
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "gluten_free_pasta",
+    "name": "글루텐프리 파스타",
+    "category": "곡류·면·빵",
+    "fodmap": "주의",
+    "serving": "",
+    "note": "쌀·옥수수·퀴노아 기반은 대안. 콩가루 등 고포드맵 원료가 섞일 수 있음.",
+    "aliases": [
+      "gluten free pasta"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/about-fodmap-and-ibs/high-and-low-fodmap-foods/",
+      "https://www.monashfodmap.com/blog/low-fodmap-shopping-list/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "buckwheat",
+    "name": "메밀면",
+    "category": "곡류·면·빵",
+    "fodmap": "주의",
+    "serving": "",
+    "note": "시험된 소바는 저포드맵 분량이 있으나 밀 배합률·제품·섭취량 확인.",
+    "aliases": [
+      "메밀국수(소바)",
+      "soba noodles"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/blog/getting-enough-fibre/",
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "wheat_pasta",
+    "name": "밀 파스타",
+    "category": "곡류·면·빵",
+    "fodmap": "주의",
+    "serving": "",
+    "note": "밀 파스타는 고포드맵 식품 예시. 제품과 양에 따라 달라 일괄 안전 판정 불가.",
+    "aliases": [
+      "wheat pasta"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/about-fodmap-and-ibs/high-and-low-fodmap-foods/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "wheat_noodles",
+    "name": "밀국수(우동·라면·달걀면)",
+    "category": "곡류·면·빵",
+    "fodmap": "주의",
+    "serving": "",
+    "note": "병원 제한 목록의 밀 기반 면. 양·배합과 마늘·양파 등 국물 성분 확인.",
+    "aliases": [
+      "wheat noodles"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "wheat_bread",
+    "name": "밀빵(일반 식빵)",
+    "category": "곡류·면·빵",
+    "fodmap": "주의",
+    "serving": "",
+    "note": "보통 밀빵은 고포드맵 예시. 제조법·양에 따라 달라 밀 함유만으로 일괄 판단 불가.",
+    "aliases": [
+      "wheat bread"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/about-fodmap-and-ibs/high-and-low-fodmap-foods/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "bulgur_wheat",
+    "name": "불구르(밀)",
+    "category": "곡류·면·빵",
+    "fodmap": "주의",
+    "serving": "",
+    "note": "병원 제한 목록이나 Monash는 소량의 저포드맵 분량 제시. 양 확인 필요.",
+    "aliases": [
+      "bulgur wheat"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/",
+      "https://www.monashfodmap.com/blog/getting-enough-fibre/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "sourdough_bread",
+    "name": "사워도우 빵",
+    "category": "곡류·면·빵",
+    "fodmap": "주의",
+    "serving": "",
+    "note": "저포드맵 대안이 있으나 곡물·발효법·양 확인. 사워도우 표기만으로 보장되지 않음.",
+    "aliases": [
+      "sourdough bread"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/",
+      "https://www.monashfodmap.com/blog/low-fodmap-shopping-list/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "rice_noodles",
+    "name": "쌀국수 면",
+    "category": "곡류·면·빵",
+    "fodmap": "주의",
+    "serving": "",
+    "note": "쌀면은 저포드맵 대안이나 밀 혼합·첨가물·1회분 확인. 육수와 소스는 별도.",
+    "aliases": [
+      "rice noodles"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/blog/low-fodmap-shopping-list/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "wheat_grain",
+    "name": "밀",
+    "category": "곡류·면·빵",
+    "fodmap": "고포드맵",
+    "serving": "",
+    "note": "일반 섭취량에서 프럭탄 공급원. 발아·발효 등 가공 형태와 소량은 별도 판단.",
+    "aliases": [
+      "wheat grain"
+    ],
+    "sourceUrls": [
+      "https://gi.org/topics/low-fodmap-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "wheat_flour",
+    "name": "밀가루",
+    "category": "곡류·면·빵",
+    "fodmap": "고포드맵",
+    "serving": "",
+    "note": "병원 제한 가루 목록에 포함. 완성 식품의 배합률·섭취량은 별도 판단.",
+    "aliases": [
+      "wheat flour"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "barley_grain",
+    "name": "보리(일반)",
+    "category": "곡류·면·빵",
+    "fodmap": "고포드맵",
+    "serving": "",
+    "note": "일반 섭취량에서 프럭탄 공급원. 발아·발효 등 가공 형태와 소량은 별도 판단.",
+    "aliases": [
+      "barley grain"
+    ],
+    "sourceUrls": [
+      "https://gi.org/topics/low-fodmap-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "barley_flour",
+    "name": "보리가루",
+    "category": "곡류·면·빵",
+    "fodmap": "고포드맵",
+    "serving": "",
+    "note": "병원 제한 가루 목록에 포함. 완성 식품의 배합률·섭취량은 별도 판단.",
+    "aliases": [
+      "barley flour"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "coconut_flour",
+    "name": "코코넛가루",
+    "category": "곡류·면·빵",
+    "fodmap": "고포드맵",
+    "serving": "",
+    "note": "병원 제한 가루 목록에 포함. 완성 식품의 배합률·섭취량은 별도 판단.",
+    "aliases": [
+      "coconut flour"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "soy_flour",
+    "name": "콩가루(대두)",
+    "category": "곡류·면·빵",
+    "fodmap": "고포드맵",
+    "serving": "",
+    "note": "병원 제한 가루 목록에 포함. 완성 식품의 배합률·섭취량은 별도 판단.",
+    "aliases": [
+      "soy flour"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "couscous_wheat",
+    "name": "쿠스쿠스(밀)",
+    "category": "곡류·면·빵",
+    "fodmap": "고포드맵",
+    "serving": "",
+    "note": "병원 제한 목록의 밀 기반 쿠스쿠스. 글루텐프리 대체품과 구별.",
+    "aliases": [
+      "couscous wheat"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "rye_grain",
+    "name": "호밀",
+    "category": "곡류·면·빵",
+    "fodmap": "고포드맵",
+    "serving": "",
+    "note": "일반 섭취량에서 프럭탄 공급원. 발아·발효 등 가공 형태와 소량은 별도 판단.",
+    "aliases": [
+      "rye grain"
+    ],
+    "sourceUrls": [
+      "https://gi.org/topics/low-fodmap-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "rye_flour",
+    "name": "호밀가루",
+    "category": "곡류·면·빵",
+    "fodmap": "고포드맵",
+    "serving": "",
+    "note": "병원 제한 가루 목록에 포함. 완성 식품의 배합률·섭취량은 별도 판단.",
+    "aliases": [
+      "rye flour"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "guava_ripe",
+    "name": "구아바(잘 익은 것)",
+    "category": "과일",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "Monash 직접 검사에서 잘 익은 구아바 1회분은 저포드맵. 덜 익은 것과 반대 결과.",
+    "aliases": [
+      "guava ripe"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/blog/guava-recipes/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "lime",
+    "name": "라임",
+    "category": "과일",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "공개 저포드맵 대체 과일 목록에 포함. 일반 1회분 기준이며 주스·말린 형태는 별도.",
+    "aliases": [
+      "lime"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "raspberry",
+    "name": "라즈베리",
+    "category": "과일",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "Monash 저포드맵 과일 목록에 포함. 1회분 기준으로 먹고 한 번에 여러 과일을 많이 합치지 않기.",
+    "aliases": [
+      "raspberry"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/blog/low-fodmap-shopping-list/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "lemon",
+    "name": "레몬",
+    "category": "과일",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "공개 저포드맵 대체 과일 목록에 포함. 일반 1회분 기준이며 주스·말린 형태는 별도.",
+    "aliases": [
+      "lemon"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "mandarin",
+    "name": "만다린·귤",
+    "category": "과일",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "Monash 저포드맵 과일 목록에 포함. 1회분 기준으로 먹고 한 번에 여러 과일을 많이 합치지 않기.",
+    "aliases": [
+      "mandarin"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/blog/low-fodmap-shopping-list/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "banana_firm",
+    "name": "바나나(단단하고 끝이 초록)",
+    "category": "과일",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "Monash 저포드맵 과일 목록에 포함. 1회분 기준으로 먹고 한 번에 여러 과일을 많이 합치지 않기.",
+    "aliases": [
+      "banana firm"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/blog/low-fodmap-shopping-list/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "blueberry",
+    "name": "블루베리",
+    "category": "과일",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "Monash 저포드맵 과일 목록에 포함. 1회분 기준으로 먹고 한 번에 여러 과일을 많이 합치지 않기.",
+    "aliases": [
+      "blueberry"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/blog/low-fodmap-shopping-list/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "orange",
+    "name": "오렌지",
+    "category": "과일",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "Monash 저포드맵 과일 목록에 포함. 1회분 기준으로 먹고 한 번에 여러 과일을 많이 합치지 않기.",
+    "aliases": [
+      "orange"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/blog/low-fodmap-shopping-list/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "dragon_fruit",
+    "name": "용과",
+    "category": "과일",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "공개 저포드맵 대체 과일 목록에 포함. 일반 1회분 기준이며 주스·말린 형태는 별도.",
+    "aliases": [
+      "dragon fruit"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "cantaloupe",
+    "name": "칸탈루프 멜론",
+    "category": "과일",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "공개 저포드맵 대체 과일 목록에 포함. 일반 1회분 기준이며 주스·말린 형태는 별도.",
+    "aliases": [
+      "cantaloupe"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/about-fodmap-and-ibs/high-and-low-fodmap-foods/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "kiwifruit",
+    "name": "키위",
+    "category": "과일",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "Monash 저포드맵 과일 목록에 포함. 1회분 기준으로 먹고 한 번에 여러 과일을 많이 합치지 않기.",
+    "aliases": [
+      "kiwifruit"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/blog/low-fodmap-shopping-list/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "pineapple",
+    "name": "파인애플",
+    "category": "과일",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "Monash 저포드맵 과일 목록에 포함. 1회분 기준으로 먹고 한 번에 여러 과일을 많이 합치지 않기.",
+    "aliases": [
+      "pineapple"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/blog/low-fodmap-shopping-list/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "papaya",
+    "name": "파파야",
+    "category": "과일",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "Monash 저포드맵 과일 목록에 포함. 1회분 기준으로 먹고 한 번에 여러 과일을 많이 합치지 않기.",
+    "aliases": [
+      "papaya"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/blog/low-fodmap-shopping-list/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "persimmon_sharon",
+    "name": "감(샤론 품종)",
+    "category": "과일",
+    "fodmap": "주의",
+    "serving": "",
+    "note": "CUH는 샤론감 1/2개로 제한. 국내 단감·홍시 전체에 동일 기준 적용 불가.",
+    "aliases": [
+      "persimmon sharon"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "raisin",
+    "name": "건포도",
+    "category": "과일",
+    "fodmap": "주의",
+    "serving": "",
+    "note": "CUH는 건포도 12g·1큰술 미만으로 제한. 술타나와 별도 항목.",
+    "aliases": [
+      "raisin"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "strawberry",
+    "name": "딸기",
+    "category": "과일",
+    "fodmap": "주의",
+    "serving": "",
+    "note": "Monash 저포드맵 과일 예시지만 재검사 설명은 과당 증가와 양 조절 필요성 언급. 무제한 과일로 분류하지 않음.",
+    "aliases": [
+      "strawberry"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/blog/low-fodmap-shopping-list/",
+      "https://www.monashfodmap.com/blog/retested-foods-why-fodmap-content-might-change/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "lychee_fresh",
+    "name": "리치(생것)",
+    "category": "과일",
+    "fodmap": "주의",
+    "serving": "",
+    "note": "CUH는 4개 미만 40g으로 제한. 통조림 리치와 구분.",
+    "aliases": [
+      "lychee fresh"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "banana_ripe",
+    "name": "바나나(매우 잘 익은 것)",
+    "category": "과일",
+    "fodmap": "주의",
+    "serving": "",
+    "note": "CUH는 매우 익은 바나나를 1/2개 미만·45g 미만으로 제한. 단단한 바나나와 구분.",
+    "aliases": [
+      "banana ripe"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "banana_chips",
+    "name": "바나나칩",
+    "category": "과일",
+    "fodmap": "주의",
+    "serving": "",
+    "note": "Monash 저포드맵 예시지만 CUH는 15개 30g 제한. 첨가물·양 확인.",
+    "aliases": [
+      "banana chips"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/",
+      "https://www.monashfodmap.com/blog/low-fodmap-shopping-list/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "pomegranate",
+    "name": "석류",
+    "category": "과일",
+    "fodmap": "주의",
+    "serving": "",
+    "note": "CUH는 작은 것 1/2개 55g으로 제한.",
+    "aliases": [
+      "pomegranate"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "avocado",
+    "name": "아보카도",
+    "category": "과일",
+    "fodmap": "주의",
+    "serving": "",
+    "note": "CUH는 1/4개 미만 60g으로 제한. 소량 가능하므로 주의로 분류.",
+    "aliases": [
+      "avocado"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "grapefruit",
+    "name": "자몽",
+    "category": "과일",
+    "fodmap": "주의",
+    "serving": "",
+    "note": "CUH는 중간 크기 1/2개 100g으로 제한.",
+    "aliases": [
+      "grapefruit"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "coconut_fresh",
+    "name": "코코넛 과육(생것)",
+    "category": "과일",
+    "fodmap": "주의",
+    "serving": "",
+    "note": "CUH는 생 코코넛 과육 64g으로 제한. 말린 것·코코넛 워터와 구분.",
+    "aliases": [
+      "coconut fresh"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "cranberry_dried",
+    "name": "크랜베리(건조)",
+    "category": "과일",
+    "fodmap": "주의",
+    "serving": "",
+    "note": "CUH는 건크랜베리 12g·1큰술 미만 제한. 생과일과 구분.",
+    "aliases": [
+      "cranberry dried"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "grapes",
+    "name": "포도",
+    "category": "과일",
+    "fodmap": "주의",
+    "serving": "",
+    "note": "CUH의 대체 과일 목록과 달리 Monash 재검사 설명은 과당 증가·양 조절 강조. 품종과 1회량 확인.",
+    "aliases": [
+      "grapes"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/",
+      "https://www.monashfodmap.com/blog/retested-foods-why-fodmap-content-might-change/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "goji_berry_dried",
+    "name": "구기자(건조)",
+    "category": "과일",
+    "fodmap": "고포드맵",
+    "serving": "",
+    "note": "CUH가 해당 말린 과일을 제한 목록에 명시. 생과일과 같은 양으로 바꾸어 먹지 않기.",
+    "aliases": [
+      "goji berry dried"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "guava_unripe",
+    "name": "구아바(덜 익은 것)",
+    "category": "과일",
+    "fodmap": "고포드맵",
+    "serving": "",
+    "note": "Monash 직접 검사에서 덜 익은 구아바는 잘 익은 것과 같은 1회분에 고포드맵.",
+    "aliases": [
+      "guava unripe"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/blog/guava-recipes/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "mango",
+    "name": "망고",
+    "category": "과일",
+    "fodmap": "고포드맵",
+    "serving": "",
+    "note": "공개 고포드맵/제한 과일 목록에 포함. 영구 금지 뜻이 아니며 개인 허용량은 재도입으로 평가.",
+    "aliases": [
+      "mango"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/about-fodmap-and-ibs/high-and-low-fodmap-foods/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "fig_fresh",
+    "name": "무화과(생것)",
+    "category": "과일",
+    "fodmap": "고포드맵",
+    "serving": "",
+    "note": "공개 고포드맵/제한 과일 목록에 포함. 영구 금지 뜻이 아니며 개인 허용량은 재도입으로 평가.",
+    "aliases": [
+      "fig fresh"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/about-fodmap-and-ibs/high-and-low-fodmap-foods/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "peach",
+    "name": "복숭아",
+    "category": "과일",
+    "fodmap": "고포드맵",
+    "serving": "",
+    "note": "공개 고포드맵/제한 과일 목록에 포함. 영구 금지 뜻이 아니며 개인 허용량은 재도입으로 평가.",
+    "aliases": [
+      "peach"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/about-fodmap-and-ibs/high-and-low-fodmap-foods/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "blackberry",
+    "name": "블랙베리",
+    "category": "과일",
+    "fodmap": "고포드맵",
+    "serving": "",
+    "note": "공개 고포드맵/제한 과일 목록에 포함. 영구 금지 뜻이 아니며 개인 허용량은 재도입으로 평가.",
+    "aliases": [
+      "blackberry"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "apple",
+    "name": "사과",
+    "category": "과일",
+    "fodmap": "고포드맵",
+    "serving": "",
+    "note": "공개 고포드맵/제한 과일 목록에 포함. 영구 금지 뜻이 아니며 개인 허용량은 재도입으로 평가.",
+    "aliases": [
+      "apple"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/about-fodmap-and-ibs/high-and-low-fodmap-foods/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "apricot",
+    "name": "살구",
+    "category": "과일",
+    "fodmap": "고포드맵",
+    "serving": "",
+    "note": "공개 고포드맵/제한 과일 목록에 포함. 영구 금지 뜻이 아니며 개인 허용량은 재도입으로 평가.",
+    "aliases": [
+      "apricot"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "pear",
+    "name": "서양배",
+    "category": "과일",
+    "fodmap": "고포드맵",
+    "serving": "",
+    "note": "공개 고포드맵/제한 과일 목록에 포함. 영구 금지 뜻이 아니며 개인 허용량은 재도입으로 평가.",
+    "aliases": [
+      "pear"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/about-fodmap-and-ibs/high-and-low-fodmap-foods/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "watermelon",
+    "name": "수박",
+    "category": "과일",
+    "fodmap": "고포드맵",
+    "serving": "",
+    "note": "공개 고포드맵/제한 과일 목록에 포함. 영구 금지 뜻이 아니며 개인 허용량은 재도입으로 평가.",
+    "aliases": [
+      "watermelon"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/about-fodmap-and-ibs/high-and-low-fodmap-foods/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "nashi_pear",
+    "name": "아시아배(나시배)",
+    "category": "과일",
+    "fodmap": "고포드맵",
+    "serving": "",
+    "note": "공개 고포드맵/제한 과일 목록에 포함. 영구 금지 뜻이 아니며 개인 허용량은 재도입으로 평가.",
+    "aliases": [
+      "nashi pear"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/about-fodmap-and-ibs/high-and-low-fodmap-foods/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "plum",
+    "name": "자두",
+    "category": "과일",
+    "fodmap": "고포드맵",
+    "serving": "",
+    "note": "공개 고포드맵/제한 과일 목록에 포함. 영구 금지 뜻이 아니며 개인 허용량은 재도입으로 평가.",
+    "aliases": [
+      "plum"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/about-fodmap-and-ibs/high-and-low-fodmap-foods/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "nectarine",
+    "name": "천도복숭아",
+    "category": "과일",
+    "fodmap": "고포드맵",
+    "serving": "",
+    "note": "공개 고포드맵/제한 과일 목록에 포함. 영구 금지 뜻이 아니며 개인 허용량은 재도입으로 평가.",
+    "aliases": [
+      "nectarine"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/about-fodmap-and-ibs/high-and-low-fodmap-foods/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "cherry",
+    "name": "체리",
+    "category": "과일",
+    "fodmap": "고포드맵",
+    "serving": "",
+    "note": "공개 고포드맵/제한 과일 목록에 포함. 영구 금지 뜻이 아니며 개인 허용량은 재도입으로 평가.",
+    "aliases": [
+      "cherry"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/about-fodmap-and-ibs/high-and-low-fodmap-foods/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "prune",
+    "name": "푸룬(말린 자두)",
+    "category": "과일",
+    "fodmap": "고포드맵",
+    "serving": "",
+    "note": "CUH가 해당 말린 과일을 제한 목록에 명시. 생과일과 같은 양으로 바꾸어 먹지 않기.",
+    "aliases": [
+      "prune"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "tofu",
+    "name": "단단한 두부",
+    "category": "단백질",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "Monash 분석: 물기 뺀 단단한 두부 기준. 순두부와 구별.",
+    "aliases": [
+      "단단한 두부(물기 제거)",
+      "firm drained tofu"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/blog/talking-tofu/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "egg",
+    "name": "달걀",
+    "category": "단백질",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "Monash: 달걀 자체 기준. 우유·양파 첨가 요리는 별도.",
+    "aliases": [
+      "eggs"
+    ],
+    "sourceUrls": [
+      "https://monashfodmap.com/blog/meat-seafood-eggs-and-cooking-fats-low-fodmap/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "plain_chicken",
+    "name": "닭고기(무양념)",
+    "category": "단백질",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "Monash: 무양념 기준. 마늘·꿀 양념이나 튀김옷은 별도.",
+    "aliases": [
+      "plain chicken"
+    ],
+    "sourceUrls": [
+      "https://monashfodmap.com/blog/meat-seafood-eggs-and-cooking-fats-low-fodmap/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "plain_pork",
+    "name": "돼지고기(무양념)",
+    "category": "단백질",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "Monash: 무양념 기준. 기름진 식사 반응은 별도 확인.",
+    "aliases": [
+      "plain pork"
+    ],
+    "sourceUrls": [
+      "https://monashfodmap.com/blog/meat-seafood-eggs-and-cooking-fats-low-fodmap/",
+      "https://www.monashfodmap.com/about-fodmap-and-ibs/frequently-asked-questions/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "plain_shellfish_squid",
+    "name": "새우·조개·오징어(무양념)",
+    "category": "단백질",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "Monash: 무양념 해산물 기준. 알레르기 안전성 판단과는 별개.",
+    "aliases": [
+      "plain shellfish squid"
+    ],
+    "sourceUrls": [
+      "https://monashfodmap.com/blog/meat-seafood-eggs-and-cooking-fats-low-fodmap/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "plain_fish",
+    "name": "생선(무양념)",
+    "category": "단백질",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "Monash: 무양념 생선·무가향 참치 통조림 등. 소스는 별도.",
+    "aliases": [
+      "plain fish"
+    ],
+    "sourceUrls": [
+      "https://monashfodmap.com/blog/meat-seafood-eggs-and-cooking-fats-low-fodmap/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "beef",
+    "name": "소고기",
+    "category": "단백질",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "Monash: 무양념 기준. 저포드맵이 증상 없음을 보장하지 않음.",
+    "aliases": [
+      "소고기(무양념)",
+      "plain beef"
+    ],
+    "sourceUrls": [
+      "https://monashfodmap.com/blog/meat-seafood-eggs-and-cooking-fats-low-fodmap/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "plain_tempeh",
+    "name": "템페(무양념)",
+    "category": "단백질",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "Monash 저포드맵 예시. 마늘·양파 든 양념 제품은 별도.",
+    "aliases": [
+      "plain tempeh"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/about-fodmap-and-ibs/high-and-low-fodmap-foods/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "processed_meat",
+    "name": "소시지·햄 등 가공육",
+    "category": "단백질",
+    "fodmap": "주의",
+    "serving": "",
+    "note": "Monash: 일부 제품에 마늘·양파 등 첨가. 가공육 전체를 고포드맵으로 단정하지 않음.",
+    "aliases": [
+      "processed meat"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/about-fodmap-and-ibs/high-and-low-fodmap-foods/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "marinated_meat_seafood",
+    "name": "양념육·양념 생선",
+    "category": "단백질",
+    "fodmap": "주의",
+    "serving": "",
+    "note": "Monash: 마늘·꿀·사과소스 등 양념에 따라 달라짐. 원재료 확인.",
+    "aliases": [
+      "marinated meat seafood"
+    ],
+    "sourceUrls": [
+      "https://monashfodmap.com/blog/meat-seafood-eggs-and-cooking-fats-low-fodmap/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "silken_tofu",
+    "name": "순두부·연두부(실켄형)",
+    "category": "단백질",
+    "fodmap": "고포드맵",
+    "serving": "",
+    "note": "Monash 분석: 일반 1회분에서 GOS·프럭탄 높음. 소량은 별도 확인.",
+    "aliases": [
+      "silken tofu"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/blog/talking-tofu/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "oyster_mushroom",
+    "name": "느타리버섯(오이스터)",
+    "category": "버섯",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "Monash 75g 저포드맵 목록의 oyster mushroom. 새송이 등 다른 느타리속 종으로 자동 확장하지 않음.",
+    "aliases": [
+      "oyster mushroom"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/blog/low-fodmap-shopping-list/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "button_mushroom_canned_drained",
+    "name": "양송이버섯(소금물 통조림·배액)",
+    "category": "버섯",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "Monash가 검사한 소금물 통조림 형태. 국물 버리고 헹군 뒤 다시 배액; 생 양송이에 적용 불가.",
+    "aliases": [
+      "button mushroom canned drained"
+    ],
+    "sourceUrls": [
+      "https://monashfodmap.com/recipe/hot-sour-asian-soup/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "porcini_mushroom_dried",
+    "name": "포르치니버섯(건조)",
+    "category": "버섯",
+    "fodmap": "주의",
+    "serving": "",
+    "note": "CUH는 말린 포르치니 2큰술(15g)로 제한. 다른 말린 버섯의 기준으로 쓰지 않음.",
+    "aliases": [
+      "porcini mushroom dried"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "button_mushroom_fresh",
+    "name": "양송이버섯(생것)",
+    "category": "버섯",
+    "fodmap": "고포드맵",
+    "serving": "",
+    "note": "Monash는 일반 생 양송이는 고포드맵이고 소금물 통조림은 다르다고 명시.",
+    "aliases": [
+      "button mushroom fresh"
+    ],
+    "sourceUrls": [
+      "https://monashfodmap.com/recipe/hot-sour-asian-soup/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "enoki_mushroom_fresh",
+    "name": "팽이버섯(생것)",
+    "category": "버섯",
+    "fodmap": "고포드맵",
+    "serving": "",
+    "note": "CUH의 고포드맵 버섯 종류별 목록에 포함. 건조·통조림 형태에 그대로 적용하지 않음.",
+    "aliases": [
+      "enoki mushroom fresh"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "shiitake_mushroom_fresh",
+    "name": "표고버섯(생것)",
+    "category": "버섯",
+    "fodmap": "고포드맵",
+    "serving": "",
+    "note": "CUH의 고포드맵 버섯 종류별 목록에 포함. 건조·통조림 형태에 그대로 적용하지 않음.",
+    "aliases": [
+      "shiitake mushroom fresh"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "soy_protein_milk",
+    "name": "대두단백 기반 두유",
+    "category": "유제품·대체음료",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "Monash: 대두단백 추출물 기반. 통콩 두유와 구별하고 첨가물 확인.",
+    "aliases": [
+      "soy protein milk"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/blog/dairy-alternatives-beverage-and-yoghurt-low-fodmap-options/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "lactose_free_yogurt",
+    "name": "락토프리 요거트",
+    "category": "유제품·대체음료",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "Monash 권장 대안. 이눌린·고포드맵 과일·감미료 첨가 여부 확인.",
+    "aliases": [
+      "lactose free yogurt"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/blog/dairy-alternatives-beverage-and-yoghurt-low-fodmap-options/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "lactose_free_milk",
+    "name": "락토프리 우유",
+    "category": "유제품·대체음료",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "Monash: 유당 분해 우유. 이눌린·과일 등 추가 성분 확인.",
+    "aliases": [
+      "lactose free milk"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/blog/dairy-alternatives-beverage-and-yoghurt-low-fodmap-options/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "mozzarella",
+    "name": "모차렐라 치즈",
+    "category": "유제품·대체음료",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "CUH 적합 대안 목록. 우유 첨가 치즈 소스는 별도.",
+    "aliases": [
+      "mozzarella"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "almond_milk",
+    "name": "아몬드 음료",
+    "category": "유제품·대체음료",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "Monash 저포드맵 대안. 이눌린·꿀 등 첨가물 확인.",
+    "aliases": [
+      "almond milk"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/blog/milk-alternatives/",
+      "https://www.monashfodmap.com/blog/dairy-alternatives-beverage-and-yoghurt-low-fodmap-options/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "hard_cheese",
+    "name": "체더 등 숙성 경성 치즈",
+    "category": "유제품·대체음료",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "Monash: 유당 적은 경성 치즈. 가공 치즈 소스와 구별.",
+    "aliases": [
+      "hard cheese"
+    ],
+    "sourceUrls": [
+      "https://monashfodmap.com/blog/low-fodmap-shopping-list/",
+      "https://www.monashfodmap.com/about-fodmap-and-ibs/high-and-low-fodmap-foods/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "coconut_yogurt",
+    "name": "코코넛 요거트",
+    "category": "유제품·대체음료",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "Monash 시험 일반 1회분 기준. 이눌린·과일 첨가 제품은 별도.",
+    "aliases": [
+      "coconut yogurt"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/blog/dairy-alternatives-beverage-and-yoghurt-low-fodmap-options/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "oat_milk",
+    "name": "귀리 음료(오트밀크)",
+    "category": "유제품·대체음료",
+    "fodmap": "주의",
+    "serving": "",
+    "note": "Monash: 104ml까지 저포드맵, 250ml는 높음. 제품별 확인.",
+    "aliases": [
+      "oat milk"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/blog/dairy-alternatives-beverage-and-yoghurt-low-fodmap-options/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "lactose_free_ice_cream",
+    "name": "락토프리 아이스크림",
+    "category": "유제품·대체음료",
+    "fodmap": "주의",
+    "serving": "",
+    "note": "CUH 대안이나 폴리올·이눌린 첨가 여부에 따라 달라짐.",
+    "aliases": [
+      "lactose free ice cream"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/",
+      "https://monashfodmap.com/blog/update-label-reading/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "rice_milk",
+    "name": "쌀 음료(라이스밀크)",
+    "category": "유제품·대체음료",
+    "fodmap": "주의",
+    "serving": "",
+    "note": "CUH: 200ml 이내. 제품별 확인.",
+    "aliases": [
+      "rice milk"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "uht_coconut_beverage",
+    "name": "코코넛 음료(UHT)",
+    "category": "유제품·대체음료",
+    "fodmap": "주의",
+    "serving": "",
+    "note": "Monash: 무가당 UHT ¾컵은 낮고 250ml는 중간. 통조림과 구별.",
+    "aliases": [
+      "uht coconut beverage"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/blog/dairy-alternatives-beverage-and-yoghurt-low-fodmap-options/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "cream_cheese",
+    "name": "크림치즈",
+    "category": "유제품·대체음료",
+    "fodmap": "주의",
+    "serving": "",
+    "note": "CUH: 40g까지.",
+    "aliases": [
+      "cream cheese"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "sweetened_condensed_milk",
+    "name": "가당 연유",
+    "category": "유제품·대체음료",
+    "fodmap": "고포드맵",
+    "serving": "",
+    "note": "Monash 고포드맵 유제품 예시. 농축 유당 함유.",
+    "aliases": [
+      "sweetened condensed milk"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/about-fodmap-and-ibs/high-and-low-fodmap-foods/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "evaporated_milk",
+    "name": "무가당 농축유(에바밀크)",
+    "category": "유제품·대체음료",
+    "fodmap": "고포드맵",
+    "serving": "",
+    "note": "Monash 고포드맵 예시. 무가당이어도 유당은 남음.",
+    "aliases": [
+      "evaporated milk"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/about-fodmap-and-ibs/high-and-low-fodmap-foods/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "regular_cow_milk",
+    "name": "일반 우유",
+    "category": "유제품·대체음료",
+    "fodmap": "고포드맵",
+    "serving": "",
+    "note": "Monash: 유당 함유 우유의 일반 분량 기준. 저지방도 유당 제거는 아님.",
+    "aliases": [
+      "regular cow milk"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/about-fodmap-and-ibs/high-and-low-fodmap-foods/",
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "regular_ice_cream",
+    "name": "일반 우유 아이스크림",
+    "category": "유제품·대체음료",
+    "fodmap": "고포드맵",
+    "serving": "",
+    "note": "Monash 고포드맵 예시. 유당과 다른 첨가 성분 확인.",
+    "aliases": [
+      "regular ice cream"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/about-fodmap-and-ibs/high-and-low-fodmap-foods/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "regular_yogurt",
+    "name": "일반 플레인 요거트",
+    "category": "유제품·대체음료",
+    "fodmap": "고포드맵",
+    "serving": "",
+    "note": "Monash 일반 예시: 유당 주의. 무가당이 락토프리를 뜻하지 않음.",
+    "aliases": [
+      "regular yogurt"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/about-fodmap-and-ibs/high-and-low-fodmap-foods/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "whole_soybean_milk",
+    "name": "통콩 두유",
+    "category": "유제품·대체음료",
+    "fodmap": "고포드맵",
+    "serving": "",
+    "note": "Monash: 통대두 원료는 GOS가 음료에 남음. 두유 전체와 혼동 금지.",
+    "aliases": [
+      "whole soybean milk"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/blog/dairy-alternatives-beverage-and-yoghurt-low-fodmap-options/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "soy_sauce",
+    "name": "간장",
+    "category": "유지·양념",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "Monash 저포드맵 소스 예시. 마늘·양파 첨가 양념간장은 별도.",
+    "aliases": [
+      "soy sauce"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/about-fodmap-and-ibs/high-and-low-fodmap-foods/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "garlic_infused_oil",
+    "name": "마늘 향미유(건더기 제거)",
+    "category": "유지·양념",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "Monash: 프럭탄은 기름에 녹지 않음. 마늘 건더기·수성 소스와 구별.",
+    "aliases": [
+      "garlic infused oil"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/blog/all-about-onion-garlic-and-infused-oils-on-the-low-fodmap-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "plain_mayonnaise",
+    "name": "마요네즈(기본형)",
+    "category": "유지·양념",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "Monash 저포드맵 예시. 마늘·양파 첨가 아이올리와 구별.",
+    "aliases": [
+      "plain mayonnaise"
+    ],
+    "sourceUrls": [
+      "https://monashfodmap.com/blog/low-fodmap-shopping-list/",
+      "https://www.monashfodmap.com/about-fodmap-and-ibs/frequently-asked-questions/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "mustard",
+    "name": "머스터드",
+    "category": "유지·양념",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "Monash 저포드맵 예시. 꿀·마늘 첨가 제품은 별도.",
+    "aliases": [
+      "mustard"
+    ],
+    "sourceUrls": [
+      "https://monashfodmap.com/blog/low-fodmap-shopping-list/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "miso_paste",
+    "name": "미소 된장",
+    "category": "유지·양념",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "CUH 적합 양념 목록. 한국 된장 전체로 일반화하지 않음.",
+    "aliases": [
+      "miso paste"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "butter",
+    "name": "버터",
+    "category": "유지·양념",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "Monash: 유당 극소량. 지방 자체가 증상을 유발할 수 있음.",
+    "aliases": [
+      "butter"
+    ],
+    "sourceUrls": [
+      "https://monashfodmap.com/blog/meat-seafood-eggs-and-cooking-fats-low-fodmap/",
+      "https://www.monashfodmap.com/about-fodmap-and-ibs/frequently-asked-questions/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "sucrose_table_sugar",
+    "name": "설탕(자당)",
+    "category": "유지·양념",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "Monash: 일반 설탕은 저포드맵. 과당 단독·폴리올과 구별.",
+    "aliases": [
+      "sucrose table sugar"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/about-fodmap-and-ibs/high-and-low-fodmap-foods/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "salt",
+    "name": "소금",
+    "category": "유지·양념",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "CUH 적합. 마늘·양파소금은 별도.",
+    "aliases": [
+      "salt"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "pure_maple_syrup",
+    "name": "순수 메이플 시럽",
+    "category": "유지·양념",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "Monash 저포드맵 예시. 과당시럽 혼합 팬케이크 시럽과 구별.",
+    "aliases": [
+      "pure maple syrup"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/about-fodmap-and-ibs/high-and-low-fodmap-foods/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "steviol_glycosides",
+    "name": "스테비아 감미료(스테비올배당체)",
+    "category": "유지·양념",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "CUH 적합 감미료. 시판 혼합품의 이눌린·폴리올은 별도 확인.",
+    "aliases": [
+      "steviol glycosides"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/",
+      "https://monashfodmap.com/blog/update-label-reading/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "rice_malt_syrup",
+    "name": "쌀 맥아 시럽(라이스몰트)",
+    "category": "유지·양념",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "Monash 저포드맵 예시. 모든 한국 물엿·조청에 동일 적용하지 않음.",
+    "aliases": [
+      "rice malt syrup"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/about-fodmap-and-ibs/high-and-low-fodmap-foods/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "rice_white_vinegar",
+    "name": "쌀식초·화이트 식초",
+    "category": "유지·양념",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "CUH 적합 양념 목록. 과일농축액 첨가 음용식초와 구별.",
+    "aliases": [
+      "rice white vinegar"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/",
+      "https://monashfodmap.com/blog/low-fodmap-shopping-list/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "olive_oil",
+    "name": "올리브유",
+    "category": "유지·양념",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "Monash: 순수 식용유 기준. 고지방 섭취에 대한 반응은 별도.",
+    "aliases": [
+      "olive oil"
+    ],
+    "sourceUrls": [
+      "https://monashfodmap.com/blog/meat-seafood-eggs-and-cooking-fats-low-fodmap/",
+      "https://www.monashfodmap.com/about-fodmap-and-ibs/frequently-asked-questions/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "sesame_oil",
+    "name": "참기름",
+    "category": "유지·양념",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "Monash 식용유 원칙 적용: 순수 오일 기준. 양념 혼합유는 별도.",
+    "aliases": [
+      "sesame oil"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/about-fodmap-and-ibs/frequently-asked-questions/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "glucose_dextrose_syrup",
+    "name": "포도당·포도당 시럽",
+    "category": "유지·양념",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "CUH 적합 감미료. 고과당 옥수수시럽과 다른 성분.",
+    "aliases": [
+      "glucose dextrose syrup"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/",
+      "https://www.monashfodmap.com/blog/sweeteners-and-low-fodmap-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "fish_sauce",
+    "name": "피시소스·액젓",
+    "category": "유지·양념",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "Monash 피시소스 예시; CUH 2큰술. 마늘·과당 첨가 액젓은 별도.",
+    "aliases": [
+      "fish sauce"
+    ],
+    "sourceUrls": [
+      "https://monashfodmap.com/blog/low-fodmap-shopping-list/",
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "black_pepper",
+    "name": "후추",
+    "category": "유지·양념",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "CUH 적합. 혼합시즈닝은 별도.",
+    "aliases": [
+      "black pepper"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/",
+      "https://monashfodmap.com/blog/low-fodmap-shopping-list/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "gochujang",
+    "name": "고추장",
+    "category": "유지·양념",
+    "fodmap": "주의",
+    "serving": "",
+    "note": "Monash 2015 논문: 완제품·분량 검증 필요. 원료·발효만으로 높고 낮음을 단정 불가.",
+    "aliases": [
+      "gochujang"
+    ],
+    "sourceUrls": [
+      "https://researchmgt.monash.edu/ws/files/35444563/35444326_oa.pdf"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "limited",
+    "origin": "seed"
+  },
+  {
+    "id": "oyster_sauce",
+    "name": "굴소스",
+    "category": "유지·양념",
+    "fodmap": "주의",
+    "serving": "",
+    "note": "CUH는 2큰술 미만 제시. 마늘·양파 등 제품 성분 확인.",
+    "aliases": [
+      "oyster sauce"
+    ],
+    "sourceUrls": [
+      "https://monashfodmap.com/blog/low-fodmap-shopping-list/",
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "balsamic_vinegar",
+    "name": "발사믹 식초",
+    "category": "유지·양념",
+    "fodmap": "주의",
+    "serving": "",
+    "note": "CUH: 2큰술 미만. 글레이즈는 별도.",
+    "aliases": [
+      "balsamic vinegar"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "erythritol",
+    "name": "에리스리톨",
+    "category": "유지·양념",
+    "fodmap": "주의",
+    "serving": "",
+    "note": "FODMAP Friendly: 다른 폴리올과 달리 고포드맵 아님. 대량·혼합제품은 주의.",
+    "aliases": [
+      "erythritol"
+    ],
+    "sourceUrls": [
+      "https://fodmapfriendly.com/blog-posts/fodmap-friendly-sweetener-saviors/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "korean_doenjang",
+    "name": "한국 된장",
+    "category": "유지·양념",
+    "fodmap": "주의",
+    "serving": "",
+    "note": "Monash 2015 논문: 완제품 통상 분량 평가 필요. 미소 결과로 단정 불가.",
+    "aliases": [
+      "korean doenjang"
+    ],
+    "sourceUrls": [
+      "https://researchmgt.monash.edu/ws/files/35444563/35444326_oa.pdf",
+      "https://monashfodmap.com/blog/the-low-fodmap-diet-in-east-and-south/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "limited",
+    "origin": "seed"
+  },
+  {
+    "id": "high_fructose_corn_syrup",
+    "name": "고과당 옥수수시럽(HFCS)",
+    "category": "유지·양념",
+    "fodmap": "고포드맵",
+    "serving": "",
+    "note": "Monash: 포도당보다 과당 많은 HFCS-55·80·90 기준. 포도당 시럽과 구별.",
+    "aliases": [
+      "high fructose corn syrup"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/blog/sweeteners-and-low-fodmap-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "honey",
+    "name": "꿀",
+    "category": "유지·양념",
+    "fodmap": "고포드맵",
+    "serving": "",
+    "note": "Monash 고포드맵 감미료 예시. 소량 허용 여부는 별도 확인.",
+    "aliases": [
+      "honey"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/about-fodmap-and-ibs/high-and-low-fodmap-foods/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "mannitol",
+    "name": "만니톨",
+    "category": "유지·양념",
+    "fodmap": "고포드맵",
+    "serving": "",
+    "note": "Monash: 폴리올 감미료. E421은 만니톨; 섭취량에 따라 반응.",
+    "aliases": [
+      "mannitol"
+    ],
+    "sourceUrls": [
+      "https://monashfodmap.com/blog/update-label-reading/",
+      "https://www.monashfodmap.com/blog/sweeteners-and-low-fodmap-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "maltitol",
+    "name": "말티톨",
+    "category": "유지·양념",
+    "fodmap": "고포드맵",
+    "serving": "",
+    "note": "Monash: 폴리올 감미료. E965는 말티톨; 설탕·맥아당과 구별.",
+    "aliases": [
+      "maltitol"
+    ],
+    "sourceUrls": [
+      "https://monashfodmap.com/blog/update-label-reading/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "sorbitol",
+    "name": "소르비톨",
+    "category": "유지·양념",
+    "fodmap": "고포드맵",
+    "serving": "",
+    "note": "Monash: 폴리올 감미료. E420은 소르비톨이며 설탕과 다름.",
+    "aliases": [
+      "sorbitol"
+    ],
+    "sourceUrls": [
+      "https://monashfodmap.com/blog/update-label-reading/",
+      "https://www.monashfodmap.com/blog/sweeteners-and-low-fodmap-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "agave_syrup",
+    "name": "아가베 시럽",
+    "category": "유지·양념",
+    "fodmap": "고포드맵",
+    "serving": "",
+    "note": "CUH 회피 감미료 목록. 천연 감미료라고 저포드맵은 아님.",
+    "aliases": [
+      "agave syrup"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "xylitol",
+    "name": "자일리톨",
+    "category": "유지·양념",
+    "fodmap": "고포드맵",
+    "serving": "",
+    "note": "Monash: 폴리올 감미료. E967은 자일리톨; 무설탕 껌 등에 사용.",
+    "aliases": [
+      "xylitol"
+    ],
+    "sourceUrls": [
+      "https://monashfodmap.com/blog/update-label-reading/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "green_tea",
+    "name": "녹차",
+    "category": "음료",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "Monash 저포드맵 차 예시. 카페인 반응·우유 등 첨가물 별도.",
+    "aliases": [
+      "green tea"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/blog/coping-ibs-during-covid-19-part-2-ibs-specific-self-care/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "rooibos_tea",
+    "name": "루이보스 차",
+    "category": "음료",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "CUH 적합 음료 목록. 치커리·고포드맵 과일 혼합 여부 확인.",
+    "aliases": [
+      "rooibos tea"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "beer",
+    "name": "맥주(일반형)",
+    "category": "음료",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "CUH 적합 목록이나 알코올·탄산은 증상 유발 가능. 과일 첨가형 별도.",
+    "aliases": [
+      "beer"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "water",
+    "name": "물",
+    "category": "음료",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "CUH 적합 음료. 첨가음료는 별도.",
+    "aliases": [
+      "water"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "black_coffee",
+    "name": "블랙커피",
+    "category": "음료",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "CUH 적합 음료. 우유·시럽 별도이며 카페인은 증상 유발 가능.",
+    "aliases": [
+      "black coffee"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "peppermint_tea",
+    "name": "페퍼민트 차",
+    "category": "음료",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "Monash 저포드맵 차 예시. 꿀·고포드맵 혼합차 성분은 별도.",
+    "aliases": [
+      "peppermint tea"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/blog/coping-ibs-during-covid-19-part-2-ibs-specific-self-care/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "kombucha",
+    "name": "콤부차",
+    "category": "음료",
+    "fodmap": "주의",
+    "serving": "",
+    "note": "CUH는 180ml 제한; FODMAP Friendly 고포드맵 결과도 있어 제품·분량 확인.",
+    "aliases": [
+      "kombucha"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/",
+      "https://fodmapfriendly.com/blog-posts/is-kombucha-high-or-low-in-fodmaps/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "black_tea",
+    "name": "홍차",
+    "category": "음료",
+    "fodmap": "주의",
+    "serving": "",
+    "note": "영양사 자료: 250ml 연한 홍차는 낮고 진하게 우리면 중간. 첨가유 별도.",
+    "aliases": [
+      "black tea"
+    ],
+    "sourceUrls": [
+      "https://wholeisticliving.com/2023/09/25/low-fodmap-teas/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "apple_juice",
+    "name": "사과 주스",
+    "category": "음료",
+    "fodmap": "고포드맵",
+    "serving": "",
+    "note": "Monash 고포드맵 예시. 무가당이어도 과일 유래 FODMAP 존재.",
+    "aliases": [
+      "apple juice"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/about-fodmap-and-ibs/high-and-low-fodmap-foods/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "chamomile_tea",
+    "name": "캐모마일 차",
+    "category": "음료",
+    "fodmap": "고포드맵",
+    "serving": "",
+    "note": "Monash: 1컵에서 프럭탄 높음. 허브차 전체가 저포드맵은 아님.",
+    "aliases": [
+      "chamomile tea"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/blog/coping-ibs-during-covid-19-part-2-ibs-specific-self-care/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "eggplant",
+    "name": "가지",
+    "category": "채소",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "Monash 기본 장보기 목록에서 1회 75g 저포드맵 채소로 안내. 무제한 섭취 의미는 아님.",
+    "aliases": [
+      "eggplant"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/blog/low-fodmap-shopping-list/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "potato",
+    "name": "감자",
+    "category": "채소",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "Monash 기본 장보기 목록에서 1회 75g 저포드맵 채소로 안내. 무제한 섭취 의미는 아님.",
+    "aliases": [
+      "potato"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/blog/low-fodmap-shopping-list/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "green_beans",
+    "name": "그린빈",
+    "category": "채소",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "Monash 기본 장보기 목록에서 1회 75g 저포드맵 채소로 안내. 무제한 섭취 의미는 아님.",
+    "aliases": [
+      "green beans"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/blog/low-fodmap-shopping-list/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "swiss_chard",
+    "name": "근대(스위스차드)",
+    "category": "채소",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "CUH 저포드맵 대체 채소 목록에 포함. 일반 1회분을 기준으로 하고 양념·가공 첨가물 확인.",
+    "aliases": [
+      "swiss chard"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "kabocha_pumpkin",
+    "name": "단호박(가보차)",
+    "category": "채소",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "Monash 기본 장보기 목록에서 1회 75g 저포드맵 채소로 안내. 무제한 섭취 의미는 아님.",
+    "aliases": [
+      "kabocha pumpkin"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/blog/low-fodmap-shopping-list/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "carrot",
+    "name": "당근",
+    "category": "채소",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "Monash 기본 장보기 목록에서 1회 75g 저포드맵 채소로 안내. 무제한 섭취 의미는 아님.",
+    "aliases": [
+      "carrot"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/blog/low-fodmap-shopping-list/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "radish",
+    "name": "래디시(서양무)",
+    "category": "채소",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "Monash 기본 장보기 목록에서 1회 75g 저포드맵 채소로 안내. 무제한 섭취 의미는 아님.",
+    "aliases": [
+      "radish"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/blog/low-fodmap-shopping-list/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "broccoli_heads",
+    "name": "브로콜리 꽃부분",
+    "category": "채소",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "Monash 기본 장보기 목록에서 1회 75g 저포드맵 채소로 안내. 무제한 섭취 의미는 아님.",
+    "aliases": [
+      "broccoli heads"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/blog/low-fodmap-shopping-list/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "pickled_beetroot",
+    "name": "비트 피클",
+    "category": "채소",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "Monash 장보기 목록에서 가공 형태 그대로 75g 저포드맵 안내. 양파·마늘 등 첨가물 별도 확인.",
+    "aliases": [
+      "pickled beetroot"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/blog/low-fodmap-shopping-list/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "lettuce",
+    "name": "상추류(lettuce)",
+    "category": "채소",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "Monash 75g 저포드맵 lettuce 목록. 국내 모든 쌈채소·깻잎까지 같은 근거로 확장하지 않음.",
+    "aliases": [
+      "lettuce"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/blog/low-fodmap-shopping-list/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "mung_bean_sprouts",
+    "name": "숙주나물",
+    "category": "채소",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "CUH 저포드맵 대체 채소 목록에 포함. 일반 1회분을 기준으로 하고 양념·가공 첨가물 확인.",
+    "aliases": [
+      "mung bean sprouts"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "turnip",
+    "name": "순무",
+    "category": "채소",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "CUH 저포드맵 대체 채소 목록에 포함. 일반 1회분을 기준으로 하고 양념·가공 첨가물 확인.",
+    "aliases": [
+      "turnip"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "spinach",
+    "name": "시금치",
+    "category": "채소",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "Monash 기본 장보기 목록에서 1회 75g 저포드맵 채소로 안내. 무제한 섭취 의미는 아님.",
+    "aliases": [
+      "spinach"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/blog/low-fodmap-shopping-list/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "white_cabbage",
+    "name": "양배추(흰색)",
+    "category": "채소",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "Monash 기본 장보기 목록에서 1회 75g 저포드맵 채소로 안내. 무제한 섭취 의미는 아님.",
+    "aliases": [
+      "white cabbage"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/blog/low-fodmap-shopping-list/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "cucumber",
+    "name": "오이",
+    "category": "채소",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "Monash 기본 장보기 목록에서 1회 75g 저포드맵 채소로 안내. 무제한 섭취 의미는 아님.",
+    "aliases": [
+      "cucumber"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/blog/low-fodmap-shopping-list/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "red_cabbage",
+    "name": "적양배추",
+    "category": "채소",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "Monash 기본 장보기 목록에서 1회 75g 저포드맵 채소로 안내. 무제한 섭취 의미는 아님.",
+    "aliases": [
+      "red cabbage"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/blog/low-fodmap-shopping-list/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "bamboo_shoots",
+    "name": "죽순",
+    "category": "채소",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "CUH 대체 채소 목록, Monash 저포드맵 수프의 통조림 죽순 근거. 통조림은 배액·헹굼 후 사용.",
+    "aliases": [
+      "bamboo shoots"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/",
+      "https://monashfodmap.com/recipe/hot-sour-asian-soup/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "bok_choy",
+    "name": "청경채",
+    "category": "채소",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "Monash 기본 장보기 목록에서 1회 75g 저포드맵 채소로 안내. 무제한 섭취 의미는 아님.",
+    "aliases": [
+      "bok choy"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/blog/low-fodmap-shopping-list/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "green_bell_pepper",
+    "name": "초록 피망",
+    "category": "채소",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "Monash 기본 장보기 목록에서 1회 75g 저포드맵 채소로 안내. 무제한 섭취 의미는 아님.",
+    "aliases": [
+      "green bell pepper"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/blog/low-fodmap-shopping-list/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "kale",
+    "name": "케일",
+    "category": "채소",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "Monash 기본 장보기 목록에서 1회 75g 저포드맵 채소로 안내. 무제한 섭취 의미는 아님.",
+    "aliases": [
+      "kale"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/blog/low-fodmap-shopping-list/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "taro",
+    "name": "토란",
+    "category": "채소",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "CUH 저포드맵 대체 채소 목록에 포함. 일반 1회분을 기준으로 하고 양념·가공 첨가물 확인.",
+    "aliases": [
+      "taro"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "tomato_canned",
+    "name": "토마토 통조림",
+    "category": "채소",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "Monash 장보기 목록에서 가공 형태 그대로 75g 저포드맵 안내. 양파·마늘 등 첨가물 별도 확인.",
+    "aliases": [
+      "tomato canned"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/blog/low-fodmap-shopping-list/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "parsnip",
+    "name": "파스닙",
+    "category": "채소",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "Monash 기본 장보기 목록에서 1회 75g 저포드맵 채소로 안내. 무제한 섭취 의미는 아님.",
+    "aliases": [
+      "parsnip"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/blog/low-fodmap-shopping-list/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "sweet_potato",
+    "name": "고구마",
+    "category": "채소",
+    "fodmap": "주의",
+    "serving": "",
+    "note": "Monash는 75g 저포드맵으로 안내하지만 CUH는 75g으로 양을 제한하므로 주의.",
+    "aliases": [
+      "sweet potato"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/blog/low-fodmap-shopping-list/",
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "snow_peas",
+    "name": "꼬투리완두(스노피)",
+    "category": "채소",
+    "fodmap": "주의",
+    "serving": "",
+    "note": "Monash 75g 저포드맵 목록과 CUH 망쥬투 20g 제한이 달라 보수적으로 주의.",
+    "aliases": [
+      "snow peas"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/blog/low-fodmap-shopping-list/",
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "korean_large_green_onion",
+    "name": "대파(국내 품종·부위 미지정)",
+    "category": "채소",
+    "fodmap": "주의",
+    "serving": "",
+    "note": "스프링어니언 초록잎만 적합하다는 자료를 국내 대파 전체에 적용할 수 없음. 품종·초록잎/흰대별 추가 확인 필요.",
+    "aliases": [
+      "korean large green onion"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/",
+      "https://www.monashfodmap.com/blog/retested-foods-why-fodmap-content-might-change/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "limited",
+    "origin": "seed"
+  },
+  {
+    "id": "brussels_sprouts",
+    "name": "방울양배추",
+    "category": "채소",
+    "fodmap": "주의",
+    "serving": "",
+    "note": "CUH는 3개 미만(60g)으로 제한하므로 양 확인.",
+    "aliases": [
+      "brussels sprouts"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "butternut_squash",
+    "name": "버터넛스쿼시",
+    "category": "채소",
+    "fodmap": "주의",
+    "serving": "",
+    "note": "CUH는 3큰술 미만(60g)으로 제한. 가보차 단호박과 구분.",
+    "aliases": [
+      "butternut squash"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "beetroot_raw",
+    "name": "비트(생것)",
+    "category": "채소",
+    "fodmap": "주의",
+    "serving": "",
+    "note": "CUH는 생 비트를 2조각 25g으로 제한. 피클과 구분.",
+    "aliases": [
+      "beetroot raw"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "red_bell_pepper",
+    "name": "빨강 파프리카",
+    "category": "채소",
+    "fodmap": "주의",
+    "serving": "",
+    "note": "Monash 고포드맵 예시지만 영양사 검토 자료는 1/4개 미만 소량 가능. 3단계 분류는 주의.",
+    "aliases": [
+      "red bell pepper"
+    ],
+    "sourceUrls": [
+      "https://alittlebityummy.com/blog/changes-in-fodmap-ratings-for-fresh-tomatoes-red-pepper/",
+      "https://www.monashfodmap.com/about-fodmap-and-ibs/high-and-low-fodmap-foods/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "celery",
+    "name": "셀러리 줄기",
+    "category": "채소",
+    "fodmap": "주의",
+    "serving": "",
+    "note": "CUH는 줄기 1/3개(15g) 제한, Monash도 만니톨 많은 채소로 설명.",
+    "aliases": [
+      "celery"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/",
+      "https://www.monashfodmap.com/about-fodmap-and-ibs/high-and-low-fodmap-foods/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "zucchini",
+    "name": "애호박",
+    "category": "채소",
+    "fodmap": "주의",
+    "serving": "",
+    "note": "확인한 공개 자료는 주키니·courgette를 다룸. 애호박 자체 검사 근거 미확인이라 저포드맵으로 추정하지 않음.",
+    "aliases": [
+      "애호박(국내 품종)",
+      "korean zucchini aehobak"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/",
+      "https://www.monashfodmap.com/blog/retested-foods-why-fodmap-content-might-change/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "limited",
+    "origin": "seed"
+  },
+  {
+    "id": "okra",
+    "name": "오크라",
+    "category": "채소",
+    "fodmap": "주의",
+    "serving": "",
+    "note": "CUH는 7꼬투리(75g)로 제한하므로 양 확인.",
+    "aliases": [
+      "okra"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "corn_kernels",
+    "name": "옥수수 알갱이(생·냉동)",
+    "category": "채소",
+    "fodmap": "주의",
+    "serving": "",
+    "note": "Monash 75g 저포드맵 목록과 CUH 스위트콘 제한이 다름. 품종·가공·양 확인.",
+    "aliases": [
+      "corn kernels"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/blog/low-fodmap-shopping-list/",
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "green_peas",
+    "name": "완두콩(생·냉동)",
+    "category": "채소",
+    "fodmap": "주의",
+    "serving": "",
+    "note": "Monash 고포드맵 예시이나 CUH는 1큰술 20g 허용. 통상 반찬 양은 주의.",
+    "aliases": [
+      "green peas"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "food-zucchini",
+    "name": "주키니",
+    "category": "채소",
+    "fodmap": "주의",
+    "serving": "",
+    "note": "CUH 대체 채소 목록의 courgette(주키니) 근거. 국내 애호박과 구분하고 품종·1회량 확인.",
+    "aliases": [
+      "zucchini"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "tomato",
+    "name": "토마토",
+    "category": "채소",
+    "fodmap": "주의",
+    "serving": "",
+    "note": "영양사 검토 자료에서 재검사 후 일반 토마토 1/2개 이하로 양 조절 권고. 통조림과 구분.",
+    "aliases": [
+      "토마토(생것)",
+      "tomato fresh"
+    ],
+    "sourceUrls": [
+      "https://alittlebityummy.com/blog/changes-in-fodmap-ratings-for-fresh-tomatoes-red-pepper/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "fennel_bulb",
+    "name": "펜넬 구근",
+    "category": "채소",
+    "fodmap": "주의",
+    "serving": "",
+    "note": "CUH는 3큰술(60g) 제한. 잎과 구분.",
+    "aliases": [
+      "fennel bulb"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "leek_bulb",
+    "name": "리크 흰부분",
+    "category": "채소",
+    "fodmap": "고포드맵",
+    "serving": "",
+    "note": "공개 고포드맵/제한 목록에 해당. 영구 금지 뜻이 아니며 재도입 시 개인 허용량 평가.",
+    "aliases": [
+      "leek bulb"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/about-fodmap-and-ibs/high-and-low-fodmap-foods/",
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "garlic",
+    "name": "마늘",
+    "category": "채소",
+    "fodmap": "고포드맵",
+    "serving": "",
+    "note": "공개 고포드맵/제한 목록에 해당. 영구 금지 뜻이 아니며 재도입 시 개인 허용량 평가.",
+    "aliases": [
+      "garlic"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/about-fodmap-and-ibs/high-and-low-fodmap-foods/",
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "shallot",
+    "name": "샬롯",
+    "category": "채소",
+    "fodmap": "고포드맵",
+    "serving": "",
+    "note": "공개 고포드맵/제한 목록에 해당. 영구 금지 뜻이 아니며 재도입 시 개인 허용량 평가.",
+    "aliases": [
+      "shallot"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/",
+      "https://fodmapfriendly.com/for-consumers/foods-high-low-fodmap/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "asparagus",
+    "name": "아스파라거스",
+    "category": "채소",
+    "fodmap": "고포드맵",
+    "serving": "",
+    "note": "공개 고포드맵/제한 목록에 해당. 영구 금지 뜻이 아니며 재도입 시 개인 허용량 평가.",
+    "aliases": [
+      "asparagus"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/about-fodmap-and-ibs/high-and-low-fodmap-foods/",
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "artichoke_globe",
+    "name": "아티초크(생것)",
+    "category": "채소",
+    "fodmap": "고포드맵",
+    "serving": "",
+    "note": "공개 고포드맵/제한 목록에 해당. 영구 금지 뜻이 아니며 재도입 시 개인 허용량 평가.",
+    "aliases": [
+      "artichoke globe"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/about-fodmap-and-ibs/high-and-low-fodmap-foods/",
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "onion",
+    "name": "양파",
+    "category": "채소",
+    "fodmap": "고포드맵",
+    "serving": "",
+    "note": "공개 고포드맵/제한 목록에 해당. 영구 금지 뜻이 아니며 재도입 시 개인 허용량 평가.",
+    "aliases": [
+      "onion"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/about-fodmap-and-ibs/high-and-low-fodmap-foods/",
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "cauliflower",
+    "name": "콜리플라워",
+    "category": "채소",
+    "fodmap": "고포드맵",
+    "serving": "",
+    "note": "공개 고포드맵/제한 목록에 해당. 영구 금지 뜻이 아니며 재도입 시 개인 허용량 평가.",
+    "aliases": [
+      "cauliflower"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/",
+      "https://fodmapfriendly.com/for-consumers/foods-high-low-fodmap/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "kidney_beans_canned_drained",
+    "name": "강낭콩(통조림·물기 제거)",
+    "category": "콩류",
+    "fodmap": "주의",
+    "serving": "",
+    "note": "병원 안내에 제한 분량이 있음. 통조림 국물을 버리고 헹구며 건조콩과 구별.",
+    "aliases": [
+      "kidney beans canned drained"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/",
+      "https://monashfodmap.com/about-fodmap-and-ibs/frequently-asked-questions/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "lentils_dried_green_cooked",
+    "name": "그린 렌틸콩(건조콩 삶아 물 버림)",
+    "category": "콩류",
+    "fodmap": "주의",
+    "serving": "",
+    "note": "삶은 그린 렌틸은 소량 저포드맵 분량이 있음. 통조림과 양 기준이 다름.",
+    "aliases": [
+      "lentils dried green cooked"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/blog/getting-enough-fibre/",
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "lentils_dried_red_cooked",
+    "name": "레드 렌틸콩(건조콩 삶아 물 버림)",
+    "category": "콩류",
+    "fodmap": "주의",
+    "serving": "",
+    "note": "병원 안내는 삶은 레드 렌틸을 매우 작은 분량으로 제한. 통조림과 구별.",
+    "aliases": [
+      "lentils dried red cooked"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "lentils_canned_drained",
+    "name": "렌틸콩(통조림·물기 제거)",
+    "category": "콩류",
+    "fodmap": "주의",
+    "serving": "",
+    "note": "통조림 국물을 버리고 헹군 소량은 가능. 건조 렌틸 삶은 것과 양 기준이 다름.",
+    "aliases": [
+      "lentils canned drained"
+    ],
+    "sourceUrls": [
+      "https://monashfodmap.com/about-fodmap-and-ibs/frequently-asked-questions/",
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "butter_beans_canned_drained",
+    "name": "버터빈(통조림·물기 제거)",
+    "category": "콩류",
+    "fodmap": "주의",
+    "serving": "",
+    "note": "FODMAP Friendly는 통조림의 소량만 대안으로 제시. 국물 제거·헹굼 및 양 확인.",
+    "aliases": [
+      "butter beans canned drained"
+    ],
+    "sourceUrls": [
+      "https://fodmapfriendly.com/for-consumers/foods-high-low-fodmap/",
+      "https://monashfodmap.com/about-fodmap-and-ibs/frequently-asked-questions/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "chickpeas_canned_drained",
+    "name": "병아리콩(통조림·물기 제거)",
+    "category": "콩류",
+    "fodmap": "주의",
+    "serving": "",
+    "note": "통조림 국물을 버리고 헹군 소량은 저포드맵. 일반 한 그릇 분량까지 안전하다는 뜻 아님.",
+    "aliases": [
+      "chickpeas canned drained"
+    ],
+    "sourceUrls": [
+      "https://monashfodmap.com/about-fodmap-and-ibs/frequently-asked-questions/",
+      "https://www.monashfodmap.com/blog/getting-enough-fibre/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "edamame",
+    "name": "에다마메(풋대두)",
+    "category": "콩류",
+    "fodmap": "주의",
+    "serving": "",
+    "note": "병원 안내에 1회 제한량이 있는 콩. 성숙 대두의 분류와 구별.",
+    "aliases": [
+      "edamame"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/",
+      "https://gi.org/topics/low-fodmap-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "kidney_beans_dried_cooked",
+    "name": "강낭콩(건조콩을 삶은 것)",
+    "category": "콩류",
+    "fodmap": "고포드맵",
+    "serving": "",
+    "note": "Monash가 고GOS 콩류로 명시. 통조림·물기 제거 형태와 구별.",
+    "aliases": [
+      "kidney beans dried cooked"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/about-fodmap-and-ibs/high-and-low-fodmap-foods/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "black_eyed_peas_cooked",
+    "name": "동부콩(블랙아이드피·삶은 것)",
+    "category": "콩류",
+    "fodmap": "고포드맵",
+    "serving": "",
+    "note": "병원 제한 콩류 목록. 일반 삶은 형태 기준이며 통조림·발효·아주 소량은 별도 확인.",
+    "aliases": [
+      "black eyed peas cooked"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "split_peas_cooked",
+    "name": "말린 쪼갠 완두콩(삶은 것)",
+    "category": "콩류",
+    "fodmap": "고포드맵",
+    "serving": "",
+    "note": "Monash가 고GOS 콩류로 명시. 생완두·풋대두와 다른 식품.",
+    "aliases": [
+      "split peas cooked"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/about-fodmap-and-ibs/high-and-low-fodmap-foods/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "baked_beans",
+    "name": "베이크드빈",
+    "category": "콩류",
+    "fodmap": "고포드맵",
+    "serving": "",
+    "note": "Monash 고GOS 식품 예시. 통조림 콩이라도 소스·양에 따라 저포드맵이 아님.",
+    "aliases": [
+      "baked beans"
+    ],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/about-fodmap-and-ibs/high-and-low-fodmap-foods/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "chickpeas_dried_cooked",
+    "name": "병아리콩(건조콩을 삶은 것)",
+    "category": "콩류",
+    "fodmap": "고포드맵",
+    "serving": "",
+    "note": "일반 삶은 병아리콩은 병원 제한 목록. 통조림 소량 기준을 그대로 적용하지 않음.",
+    "aliases": [
+      "chickpeas dried cooked"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/",
+      "https://monashfodmap.com/about-fodmap-and-ibs/frequently-asked-questions/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "black_beans_cooked",
+    "name": "블랙빈(검정 강낭콩·삶은 것)",
+    "category": "콩류",
+    "fodmap": "고포드맵",
+    "serving": "",
+    "note": "병원 제한 콩류 목록. 일반 삶은 형태 기준이며 통조림·발효·아주 소량은 별도 확인.",
+    "aliases": [
+      "black beans cooked"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "soybeans_mature_cooked",
+    "name": "성숙 대두(삶은 것)",
+    "category": "콩류",
+    "fodmap": "고포드맵",
+    "serving": "",
+    "note": "병원 제한 콩류 목록. 일반 삶은 형태 기준이며 통조림·발효·아주 소량은 별도 확인.",
+    "aliases": [
+      "soybeans mature cooked"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "broad_beans_cooked",
+    "name": "잠두콩(삶은 것)",
+    "category": "콩류",
+    "fodmap": "고포드맵",
+    "serving": "",
+    "note": "병원 제한 콩류 목록. 일반 삶은 형태 기준이며 통조림·발효·아주 소량은 별도 확인.",
+    "aliases": [
+      "broad beans cooked"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "adzuki_beans_cooked",
+    "name": "팥(건조콩을 삶은 것)",
+    "category": "콩류",
+    "fodmap": "고포드맵",
+    "serving": "",
+    "note": "병원 제한 콩류 목록. 일반 삶은 형태 기준이며 통조림·발효·아주 소량은 별도 확인.",
+    "aliases": [
+      "adzuki beans cooked"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "seaweed",
+    "name": "김",
+    "category": "해조류",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "CUH는 해조류 일반 제한과 별도로 nori를 적합 대체품에 명시. 미역·다시마에 확장 불가.",
+    "aliases": [
+      "김(무가미 노리)",
+      "nori seaweed"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "coriander_leaves",
+    "name": "고수 잎",
+    "category": "허브",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "CUH의 적합 허브·향신료 목록에 명시. 조미용 기준이며 양파·마늘 혼합 제품은 별도 확인.",
+    "aliases": [
+      "coriander leaves"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "rosemary",
+    "name": "로즈메리",
+    "category": "허브",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "CUH의 적합 허브·향신료 목록에 명시. 조미용 기준이며 양파·마늘 혼합 제품은 별도 확인.",
+    "aliases": [
+      "rosemary"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "basil",
+    "name": "바질",
+    "category": "허브",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "CUH의 적합 허브·향신료 목록에 명시. 조미용 기준이며 양파·마늘 혼합 제품은 별도 확인.",
+    "aliases": [
+      "basil"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "ginger",
+    "name": "생강",
+    "category": "허브",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "CUH의 적합 허브·향신료 목록에 명시. 조미용 기준이며 양파·마늘 혼합 제품은 별도 확인.",
+    "aliases": [
+      "ginger"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "spring_onion_green_tops",
+    "name": "스프링어니언 초록잎",
+    "category": "허브",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "CUH는 초록 부분만 적합하다고 명시. 국내 대파 전체·흰대나 부추로 자동 대체하지 않음.",
+    "aliases": [
+      "spring onion green tops"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "chives",
+    "name": "차이브",
+    "category": "허브",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "CUH의 적합 허브·향신료 목록에 명시. 조미용 기준이며 양파·마늘 혼합 제품은 별도 확인.",
+    "aliases": [
+      "chives"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "thyme",
+    "name": "타임",
+    "category": "허브",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "CUH의 적합 허브·향신료 목록에 명시. 조미용 기준이며 양파·마늘 혼합 제품은 별도 확인.",
+    "aliases": [
+      "thyme"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "parsley",
+    "name": "파슬리",
+    "category": "허브",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "CUH의 적합 허브·향신료 목록에 명시. 조미용 기준이며 양파·마늘 혼합 제품은 별도 확인.",
+    "aliases": [
+      "parsley"
+    ],
+    "sourceUrls": [
+      "https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "secondary",
+    "origin": "seed"
+  },
+  {
+    "id": "chicken",
+    "name": "닭가슴살",
+    "category": "단백질",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "Monash의 무양념 육류·생선 분류를 적용했습니다. 기존 레시피와 냉장고의 식재료 ID를 보존합니다.",
+    "aliases": [],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/about-fodmap-and-ibs/frequently-asked-questions/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "salmon",
+    "name": "연어",
+    "category": "단백질",
+    "fodmap": "저포드맵",
+    "serving": "",
+    "note": "Monash의 무양념 육류·생선 분류를 적용했습니다. 기존 레시피와 냉장고의 식재료 ID를 보존합니다.",
+    "aliases": [],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/about-fodmap-and-ibs/frequently-asked-questions/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "primary",
+    "origin": "seed"
+  },
+  {
+    "id": "green-onion-top",
+    "name": "대파 초록 부분",
+    "category": "채소",
+    "fodmap": "주의",
+    "serving": "",
+    "note": "공개 근거는 spring onion 초록 부분이며 국내 대파 초록 부분의 직접 근거는 부족하여 주의로 보관합니다.",
+    "aliases": [],
+    "sourceUrls": [
+      "https://www.monashfodmap.com/about-fodmap-and-ibs/frequently-asked-questions/"
+    ],
+    "checkedAt": "2026-12-13",
+    "evidence": "limited",
+    "origin": "seed"
+  }
+]

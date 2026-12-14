@@ -3,13 +3,13 @@ import { foodItems } from '../lib/catalog';
 import type { Menu } from '../lib/types';
 import { Icon } from './icon';
 
-export function IngredientPills({ ids }: { ids: string[] }) {
+export function IngredientPills({ ids, foods = foodItems }: { ids: string[]; foods?: { id: string; name: string }[] }) {
   const colors = ['mint', 'butter', 'sky', 'coral', 'lavender'];
   return (
     <>
       {ids.map((id, index) => (
         <span className={`ing-pill ing-${colors[index % colors.length]}`} key={id}>
-          {foodItems.find((food) => food.id === id)?.name ?? id}
+          {foods.find((food) => food.id === id)?.name ?? foodItems.find((food) => food.id === id)?.name ?? id}
         </span>
       ))}
     </>
