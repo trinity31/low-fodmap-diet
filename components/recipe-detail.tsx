@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import Image from 'next/image';
-import { foodItems } from '../lib/catalog';
+import { menuFoods } from '../lib/catalog';
 import type { Menu } from '../lib/types';
 import { Icon } from './icon';
 
@@ -70,6 +70,7 @@ export function RecipeDetail({
             </button>
           </div>
           <p className="recipe-summary">{menu.summary}</p>
+          {menu.note && <p className="data-notice">{menu.note}</p>}
           <div className="ingredient-sections">
             {[
               { title: '보유 재료', items: owned },
@@ -81,7 +82,7 @@ export function RecipeDetail({
                   <ul className="recipe-ing-list">
                     {group.items.map((item) => (
                       <li className="ing-pill ing-mint" key={item.id}>
-                        {foodItems.find((food) => food.id === item.id)?.name} · {item.amount}
+                        {menuFoods.find((food) => food.id === item.id)?.name ?? item.id} · {item.amount}
                       </li>
                     ))}
                   </ul>
@@ -102,7 +103,7 @@ export function RecipeDetail({
               </li>
             ))}
           </ol>
-          <p className="data-notice">식품 분류와 섭취량은 출처 검토 전인 프로토타입 정보입니다.</p>
+          <p className="data-notice">식품별 분류를 참고한 조리 예시입니다. 표기량은 조리용이며, 완성 메뉴와 섭취량의 저포드맵 적합성은 검증되지 않았습니다.</p>
         </div>
       </div>
     </dialog>

@@ -1,0 +1,960 @@
+[
+  {
+    "id": "chicken-eggplant-green-beans",
+    "name": "가지 그린빈 닭구이",
+    "summary": "닭고기와 가지, 그린빈을 담백하게 구워 밥과 곁들입니다.",
+    "imageSrc": "/menus/chicken-eggplant-green-beans.webp",
+    "mainIngredientIds": [
+      "plain_chicken",
+      "eggplant",
+      "green_beans"
+    ],
+    "ingredients": [
+      {
+        "id": "plain_chicken",
+        "amount": "껍질 없는 닭고기 120g"
+      },
+      {
+        "id": "eggplant",
+        "amount": "50g"
+      },
+      {
+        "id": "green_beans",
+        "amount": "40g"
+      },
+      {
+        "id": "rice",
+        "amount": "쌀밥 150g"
+      },
+      {
+        "id": "olive_oil",
+        "amount": "1작은술"
+      }
+    ],
+    "steps": [
+      "닭고기와 가지를 한입 크기로 썰고 그린빈의 끝을 정리합니다.",
+      "기름을 두른 팬에서 닭고기를 속까지 익힙니다.",
+      "가지와 그린빈을 넣고 물 2큰술을 더해 뚜껑을 덮어 익힙니다.",
+      "채소가 부드러워지면 밥과 함께 담습니다."
+    ]
+  },
+  {
+    "id": "tofu-pumpkin-millet-bowl",
+    "name": "단호박 느타리 기장밥",
+    "summary": "기장밥에 구운 두부와 단호박, 느타리버섯을 올립니다.",
+    "imageSrc": "/menus/tofu-pumpkin-millet-bowl.webp",
+    "mainIngredientIds": [
+      "millet",
+      "kabocha_pumpkin",
+      "oyster_mushroom"
+    ],
+    "ingredients": [
+      {
+        "id": "millet",
+        "amount": "마른 기장 20g"
+      },
+      {
+        "id": "rice",
+        "amount": "쌀밥 100g"
+      },
+      {
+        "id": "kabocha_pumpkin",
+        "amount": "껍질·씨 제거 후 50g"
+      },
+      {
+        "id": "oyster_mushroom",
+        "amount": "40g"
+      },
+      {
+        "id": "tofu",
+        "amount": "압착한 단단한 두부 100g"
+      },
+      {
+        "id": "sesame_oil",
+        "amount": "1/2작은술"
+      }
+    ],
+    "steps": [
+      "기장을 씻어 물 100ml에 부드러워질 때까지 삶고 남은 물을 버립니다.",
+      "단호박을 얇게 썰어 찌고 느타리버섯은 잘게 찢습니다.",
+      "팬에 참기름을 두르고 두부와 버섯을 익힙니다.",
+      "기장과 쌀밥을 섞어 담고 두부, 단호박, 버섯을 올립니다."
+    ]
+  },
+  {
+    "id": "pork-cabbage-sprout-rice",
+    "name": "돼지고기 양배추 숙주볶음밥",
+    "summary": "잘게 썬 돼지고기와 양배추, 숙주를 넣어 볶은 한 그릇입니다.",
+    "imageSrc": "/menus/pork-cabbage-sprout-rice.webp",
+    "mainIngredientIds": [
+      "plain_pork",
+      "white_cabbage",
+      "mung_bean_sprouts"
+    ],
+    "ingredients": [
+      {
+        "id": "plain_pork",
+        "amount": "무양념 돼지고기 살코기 100g"
+      },
+      {
+        "id": "white_cabbage",
+        "amount": "40g"
+      },
+      {
+        "id": "mung_bean_sprouts",
+        "amount": "40g"
+      },
+      {
+        "id": "rice",
+        "amount": "쌀밥 150g"
+      },
+      {
+        "id": "soy_sauce",
+        "amount": "마늘·양파 없는 간장 1작은술"
+      },
+      {
+        "id": "olive_oil",
+        "amount": "1작은술"
+      }
+    ],
+    "steps": [
+      "돼지고기와 양배추를 잘게 썰고 숙주는 씻어 물기를 뺍니다.",
+      "기름을 두른 팬에서 돼지고기를 완전히 익힙니다.",
+      "양배추를 넣어 볶다가 밥과 간장을 넣습니다.",
+      "숙주를 마지막에 넣어 충분히 익힌 뒤 담습니다."
+    ]
+  },
+  {
+    "id": "shrimp-bok-choy-bamboo-rice",
+    "name": "새우 청경채 죽순 덮밥",
+    "summary": "새우와 청경채, 물기를 뺀 통조림 죽순을 밥 위에 올립니다.",
+    "imageSrc": "/menus/shrimp-bok-choy-bamboo-rice.webp",
+    "mainIngredientIds": [
+      "plain_shellfish_squid",
+      "bok_choy",
+      "bamboo_shoots"
+    ],
+    "ingredients": [
+      {
+        "id": "plain_shellfish_squid",
+        "amount": "무양념 새우 100g"
+      },
+      {
+        "id": "bok_choy",
+        "amount": "40g"
+      },
+      {
+        "id": "bamboo_shoots",
+        "amount": "통조림 죽순, 헹구고 물기 제거 후 40g"
+      },
+      {
+        "id": "rice",
+        "amount": "쌀밥 150g"
+      },
+      {
+        "id": "soy_sauce",
+        "amount": "마늘·양파 없는 간장 1작은술"
+      },
+      {
+        "id": "sesame_oil",
+        "amount": "1/2작은술"
+      }
+    ],
+    "steps": [
+      "새우를 손질하고 청경채를 나눕니다. 통조림 죽순은 헹궈 물기를 뺍니다.",
+      "팬에 참기름을 두르고 새우를 불투명해질 때까지 익힙니다.",
+      "청경채와 죽순, 간장, 물 2큰술을 넣어 완전히 익힙니다.",
+      "쌀밥 위에 익힌 재료를 올립니다."
+    ]
+  },
+  {
+    "id": "fish-taro-turnip-soup",
+    "name": "생선 토란 순무 맑은국",
+    "summary": "손질한 토란과 순무, 흰살생선을 물로 끓인 담백한 국입니다.",
+    "imageSrc": "/menus/fish-taro-turnip-soup.webp",
+    "mainIngredientIds": [
+      "plain_fish",
+      "taro",
+      "turnip"
+    ],
+    "ingredients": [
+      {
+        "id": "plain_fish",
+        "amount": "가시 제거한 무양념 흰살생선 120g"
+      },
+      {
+        "id": "taro",
+        "amount": "껍질 제거 후 50g"
+      },
+      {
+        "id": "turnip",
+        "amount": "40g"
+      },
+      {
+        "id": "carrot",
+        "amount": "30g"
+      },
+      {
+        "id": "rice",
+        "amount": "쌀밥 150g"
+      }
+    ],
+    "steps": [
+      "장갑을 끼고 토란 껍질을 벗겨 작게 썬 뒤 물에 충분히 삶아 첫 물을 버립니다.",
+      "냄비에 새 물 350ml와 순무, 당근, 데친 토란을 넣어 부드럽게 끓입니다.",
+      "생선을 넣고 속까지 완전히 익힙니다.",
+      "토란이 충분히 익었는지 확인하고 쌀밥과 따로 담아 먹습니다."
+    ]
+  },
+  {
+    "id": "buckwheat-broccoli-pepper-bowl",
+    "name": "브로콜리 피망 메밀알곡 볼",
+    "summary": "삶은 메밀 알곡과 익힌 채소에 달걀을 곁들입니다.",
+    "imageSrc": "/menus/buckwheat-broccoli-pepper-bowl.webp",
+    "mainIngredientIds": [
+      "buckwheat_groats",
+      "broccoli_heads",
+      "green_bell_pepper"
+    ],
+    "ingredients": [
+      {
+        "id": "buckwheat_groats",
+        "amount": "마른 메밀 알곡 40g"
+      },
+      {
+        "id": "broccoli_heads",
+        "amount": "꽃부분 40g"
+      },
+      {
+        "id": "green_bell_pepper",
+        "amount": "40g"
+      },
+      {
+        "id": "egg",
+        "amount": "1개"
+      },
+      {
+        "id": "olive_oil",
+        "amount": "1작은술"
+      }
+    ],
+    "steps": [
+      "메밀 알곡을 씻어 넉넉한 물에 삶고 물기를 뺍니다.",
+      "브로콜리 꽃부분과 피망을 잘게 썰어 찌거나 팬에서 익힙니다.",
+      "달걀을 삶아 반으로 자릅니다.",
+      "메밀과 채소에 올리브유를 섞고 달걀을 올립니다."
+    ]
+  },
+  {
+    "id": "mushroom-kale-brown-rice",
+    "name": "양송이 케일 치즈현미밥",
+    "summary": "물기를 뺀 통조림 양송이와 케일을 현미밥에 넣어 부드럽게 끓입니다.",
+    "imageSrc": "/menus/mushroom-kale-brown-rice.webp",
+    "mainIngredientIds": [
+      "brown_rice",
+      "button_mushroom_canned_drained",
+      "kale"
+    ],
+    "ingredients": [
+      {
+        "id": "brown_rice",
+        "amount": "익힌 무첨가 현미밥 150g"
+      },
+      {
+        "id": "button_mushroom_canned_drained",
+        "amount": "소금물 통조림, 헹구고 물기 제거 후 40g"
+      },
+      {
+        "id": "kale",
+        "amount": "40g"
+      },
+      {
+        "id": "lactose_free_milk",
+        "amount": "무첨가 100ml"
+      },
+      {
+        "id": "hard_cheese",
+        "amount": "체다 등 숙성 경성 치즈 15g"
+      },
+      {
+        "id": "olive_oil",
+        "amount": "1/2작은술"
+      }
+    ],
+    "steps": [
+      "통조림 양송이는 국물을 버리고 헹군 뒤 물기를 빼고, 케일은 잘게 썹니다.",
+      "팬에 기름을 두르고 버섯과 케일을 익힙니다.",
+      "익힌 현미밥과 락토프리 우유, 물 50ml를 넣고 저으며 끓입니다.",
+      "마지막에 잘게 썬 숙성 치즈를 녹여 담습니다."
+    ]
+  },
+  {
+    "id": "tomato-mozzarella-potato-bake",
+    "name": "토마토 모차렐라 감자구이",
+    "summary": "삶은 감자에 무첨가 토마토 통조림과 모차렐라를 올려 굽습니다.",
+    "imageSrc": "/menus/tomato-mozzarella-potato-bake.webp",
+    "mainIngredientIds": [
+      "tomato_canned",
+      "mozzarella",
+      "potato"
+    ],
+    "ingredients": [
+      {
+        "id": "potato",
+        "amount": "껍질 제거 후 150g"
+      },
+      {
+        "id": "tomato_canned",
+        "amount": "마늘·양파 없는 토마토 통조림 60g"
+      },
+      {
+        "id": "mozzarella",
+        "amount": "30g"
+      },
+      {
+        "id": "egg",
+        "amount": "1개"
+      },
+      {
+        "id": "olive_oil",
+        "amount": "1/2작은술"
+      }
+    ],
+    "steps": [
+      "감자를 한입 크기로 썰어 삶습니다.",
+      "내열 그릇에 기름을 바르고 감자와 토마토 통조림을 담습니다.",
+      "달걀을 풀어 붓고 모차렐라를 얹습니다.",
+      "180도 오븐에서 달걀이 완전히 굳고 치즈가 녹을 때까지 약 15~20분 굽습니다."
+    ]
+  },
+  {
+    "id": "quinoa-cabbage-beet-salad",
+    "name": "퀴노아 적양배추 비트피클 샐러드",
+    "summary": "삶은 퀴노아와 얇게 썬 채소를 비트 피클과 함께 담습니다.",
+    "imageSrc": "/menus/quinoa-cabbage-beet-salad.webp",
+    "mainIngredientIds": [
+      "quinoa",
+      "red_cabbage",
+      "pickled_beetroot"
+    ],
+    "ingredients": [
+      {
+        "id": "quinoa",
+        "amount": "마른 퀴노아 40g"
+      },
+      {
+        "id": "red_cabbage",
+        "amount": "40g"
+      },
+      {
+        "id": "pickled_beetroot",
+        "amount": "마늘·양파 없는 비트 피클, 물기 제거 후 20g"
+      },
+      {
+        "id": "lettuce",
+        "amount": "30g"
+      },
+      {
+        "id": "cucumber",
+        "amount": "30g"
+      },
+      {
+        "id": "lemon",
+        "amount": "레몬 과육 5g"
+      },
+      {
+        "id": "olive_oil",
+        "amount": "1작은술"
+      }
+    ],
+    "steps": [
+      "퀴노아를 충분히 씻어 물에 삶고 식힙니다.",
+      "적양배추와 오이, 상추를 잘게 썰고 비트 피클의 물기를 뺍니다.",
+      "레몬 과육을 잘게 다져 올리브유와 섞습니다.",
+      "모든 재료를 가볍게 섞어 한 접시에 담습니다."
+    ]
+  },
+  {
+    "id": "lime-peanut-tofu-wraps",
+    "name": "라임 땅콩 두부쌈",
+    "summary": "구운 두부를 상추에 싸서 다진 땅콩과 라임을 곁들입니다.",
+    "imageSrc": "/menus/lime-peanut-tofu-wraps.webp",
+    "mainIngredientIds": [
+      "tofu",
+      "peanuts",
+      "lime"
+    ],
+    "ingredients": [
+      {
+        "id": "tofu",
+        "amount": "압착한 단단한 두부 120g"
+      },
+      {
+        "id": "peanuts",
+        "amount": "무첨가 땅콩 10g"
+      },
+      {
+        "id": "lime",
+        "amount": "라임 과육 5g"
+      },
+      {
+        "id": "lettuce",
+        "amount": "40g"
+      },
+      {
+        "id": "cucumber",
+        "amount": "30g"
+      },
+      {
+        "id": "rice",
+        "amount": "쌀밥 100g"
+      },
+      {
+        "id": "olive_oil",
+        "amount": "1/2작은술"
+      }
+    ],
+    "steps": [
+      "두부의 물기를 닦고 길쭉하게 썰어 기름을 두른 팬에 굽습니다.",
+      "상추와 오이를 씻고 땅콩을 잘게 다집니다.",
+      "상추 위에 밥과 두부, 오이를 나누어 올립니다.",
+      "잘게 다진 라임 과육과 땅콩을 조금씩 얹어 싸 먹습니다."
+    ]
+  },
+  {
+    "id": "corn-rice-egg-pancakes",
+    "name": "옥수수 쌀가루 달걀 팬케이크",
+    "summary": "옥수수가루와 쌀가루를 섞어 작고 부드러운 팬케이크로 굽습니다.",
+    "imageSrc": "/menus/corn-rice-egg-pancakes.webp",
+    "mainIngredientIds": [
+      "maize_flour",
+      "rice_flour",
+      "egg"
+    ],
+    "ingredients": [
+      {
+        "id": "maize_flour",
+        "amount": "무첨가 옥수수가루 30g"
+      },
+      {
+        "id": "rice_flour",
+        "amount": "쌀가루 15g"
+      },
+      {
+        "id": "egg",
+        "amount": "1개"
+      },
+      {
+        "id": "lactose_free_milk",
+        "amount": "무첨가 70ml"
+      },
+      {
+        "id": "olive_oil",
+        "amount": "1작은술"
+      },
+      {
+        "id": "pure_maple_syrup",
+        "amount": "100% 메이플시럽 1작은술"
+      }
+    ],
+    "steps": [
+      "옥수수가루와 쌀가루를 섞고 달걀과 락토프리 우유를 넣어 풉니다.",
+      "반죽이 너무 되면 물을 1큰술씩 더합니다.",
+      "기름을 얇게 두른 팬에서 작은 팬케이크 3장을 앞뒤로 충분히 굽습니다.",
+      "메이플시럽을 소량 곁들입니다."
+    ]
+  },
+  {
+    "id": "potato-millet-vegetable-pancakes",
+    "name": "감자가루 기장가루 채소전",
+    "summary": "두 가지 가루에 당근과 시금치를 넣어 얇게 부친 채소전입니다.",
+    "imageSrc": "/menus/potato-millet-vegetable-pancakes.webp",
+    "mainIngredientIds": [
+      "potato_flour",
+      "millet_flour",
+      "carrot"
+    ],
+    "ingredients": [
+      {
+        "id": "potato_flour",
+        "amount": "감자가루 20g"
+      },
+      {
+        "id": "millet_flour",
+        "amount": "기장가루 20g"
+      },
+      {
+        "id": "carrot",
+        "amount": "30g"
+      },
+      {
+        "id": "spinach",
+        "amount": "30g"
+      },
+      {
+        "id": "egg",
+        "amount": "1개"
+      },
+      {
+        "id": "olive_oil",
+        "amount": "1작은술"
+      }
+    ],
+    "steps": [
+      "당근과 시금치를 잘게 썹니다.",
+      "감자가루와 기장가루, 달걀, 물 60ml를 섞고 채소를 넣습니다.",
+      "기름을 얇게 두른 팬에 반죽을 작고 얇게 펴 올립니다.",
+      "앞뒤로 뒤집어 반죽과 달걀이 완전히 익도록 굽습니다."
+    ]
+  },
+  {
+    "id": "buckwheat-sorghum-banana-pancakes",
+    "name": "메밀 수수 바나나 팬케이크",
+    "summary": "메밀가루와 수수가루에 단단한 바나나를 소량 넣어 굽습니다.",
+    "imageSrc": "/menus/buckwheat-sorghum-banana-pancakes.webp",
+    "mainIngredientIds": [
+      "buckwheat_flour",
+      "sorghum_flour",
+      "banana_firm"
+    ],
+    "ingredients": [
+      {
+        "id": "buckwheat_flour",
+        "amount": "메밀가루 20g"
+      },
+      {
+        "id": "sorghum_flour",
+        "amount": "수수가루 20g"
+      },
+      {
+        "id": "banana_firm",
+        "amount": "단단하고 끝이 초록인 바나나 과육 30g"
+      },
+      {
+        "id": "egg",
+        "amount": "1개"
+      },
+      {
+        "id": "almond_milk",
+        "amount": "이눌린·꿀 없는 무가당 아몬드 음료 60ml"
+      },
+      {
+        "id": "olive_oil",
+        "amount": "1작은술"
+      }
+    ],
+    "steps": [
+      "단단한 바나나 과육을 잘게 으깹니다.",
+      "메밀가루와 수수가루에 달걀, 아몬드 음료, 바나나를 넣고 섞습니다.",
+      "기름을 얇게 두른 팬에 작은 팬케이크로 나누어 올립니다.",
+      "앞뒤로 천천히 구워 속의 달걀까지 완전히 익힙니다."
+    ]
+  },
+  {
+    "id": "beer-rice-battered-fish",
+    "name": "쌀가루 반죽 생선 오븐구이",
+    "summary": "소량의 맥주를 섞은 쌀가루 반죽으로 생선을 코팅해 굽습니다.",
+    "imageSrc": "/menus/beer-rice-battered-fish.webp",
+    "mainIngredientIds": [
+      "plain_fish",
+      "rice_flour",
+      "corn_starch"
+    ],
+    "ingredients": [
+      {
+        "id": "plain_fish",
+        "amount": "가시 제거한 무양념 흰살생선 120g"
+      },
+      {
+        "id": "rice_flour",
+        "amount": "쌀가루 20g"
+      },
+      {
+        "id": "corn_starch",
+        "amount": "옥수수전분 10g"
+      },
+      {
+        "id": "beer",
+        "amount": "과일·감미료 없는 일반 맥주 30ml"
+      },
+      {
+        "id": "potato",
+        "amount": "껍질 제거 후 100g"
+      },
+      {
+        "id": "olive_oil",
+        "amount": "1작은술"
+      }
+    ],
+    "steps": [
+      "감자를 얇게 썰어 먼저 삶고 생선의 물기를 닦습니다.",
+      "쌀가루와 옥수수전분에 맥주를 조금씩 섞어 생선에 얇게 묻힙니다.",
+      "내열 팬에 감자와 생선을 놓고 기름을 얇게 바릅니다.",
+      "200도 오븐에서 생선 속까지 익도록 약 15~20분 굽고, 중간에 상태를 확인합니다."
+    ],
+    "note": "맥주를 사용해 알코올이 남을 수 있는 성인용 조리 예시입니다. 알코올을 피해야 하거나 민감한 경우 다른 메뉴를 선택하세요. 저포드맵 분류가 알코올의 적합성을 보장하지 않습니다."
+  },
+  {
+    "id": "blueberry-seed-soy-oatmeal",
+    "name": "블루베리 씨앗 두유 오트밀",
+    "summary": "대두단백 기반 두유로 끓인 오트밀에 블루베리와 씨앗을 소량 올립니다.",
+    "imageSrc": "/menus/blueberry-seed-soy-oatmeal.webp",
+    "mainIngredientIds": [
+      "rolled_oats",
+      "soy_protein_milk",
+      "blueberry"
+    ],
+    "ingredients": [
+      {
+        "id": "rolled_oats",
+        "amount": "무첨가 압착 귀리 30g"
+      },
+      {
+        "id": "soy_protein_milk",
+        "amount": "통콩이 아닌 대두단백 기반 무첨가 두유 150ml"
+      },
+      {
+        "id": "blueberry",
+        "amount": "20g"
+      },
+      {
+        "id": "flaxseeds",
+        "amount": "곱게 간 아마씨 3g"
+      },
+      {
+        "id": "chia_seeds",
+        "amount": "3g"
+      }
+    ],
+    "steps": [
+      "압착 귀리와 대두단백 기반 두유, 물 50ml를 냄비에 담습니다.",
+      "약한 불에서 저으며 귀리가 부드러워질 때까지 끓입니다.",
+      "치아씨드와 간 아마씨를 넣고 잠시 불립니다.",
+      "씻은 블루베리를 올려 한 그릇에 담습니다."
+    ]
+  },
+  {
+    "id": "kiwi-raspberry-seed-yogurt",
+    "name": "키위 라즈베리 씨앗 요거트",
+    "summary": "무첨가 락토프리 요거트에 두 과일과 씨앗을 조금씩 올립니다.",
+    "imageSrc": "/menus/kiwi-raspberry-seed-yogurt.webp",
+    "mainIngredientIds": [
+      "lactose_free_yogurt",
+      "kiwifruit",
+      "raspberry"
+    ],
+    "ingredients": [
+      {
+        "id": "lactose_free_yogurt",
+        "amount": "이눌린·과일·감미료 없는 락토프리 요거트 100g"
+      },
+      {
+        "id": "kiwifruit",
+        "amount": "껍질 제거 후 40g"
+      },
+      {
+        "id": "raspberry",
+        "amount": "20g"
+      },
+      {
+        "id": "hemp_seeds",
+        "amount": "껍질 벗긴 햄프씨드 3g"
+      },
+      {
+        "id": "sunflower_seeds",
+        "amount": "해바라기씨 3g"
+      }
+    ],
+    "steps": [
+      "키위 껍질을 벗겨 작게 썰고 라즈베리를 씻습니다.",
+      "요거트를 작은 그릇에 담습니다.",
+      "과일을 정해진 양만큼 올립니다.",
+      "햄프씨드와 해바라기씨를 소량 뿌립니다."
+    ]
+  },
+  {
+    "id": "mandarin-nut-rice-cakes",
+    "name": "귤 견과 라이스케이크",
+    "summary": "무첨가 뻥튀기형 라이스케이크에 요거트와 귤, 견과를 얹습니다.",
+    "imageSrc": "/menus/mandarin-nut-rice-cakes.webp",
+    "mainIngredientIds": [
+      "rice_cakes_plain",
+      "mandarin",
+      "macadamia_nuts"
+    ],
+    "ingredients": [
+      {
+        "id": "rice_cakes_plain",
+        "amount": "무첨가 뻥튀기형 라이스케이크 20g"
+      },
+      {
+        "id": "mandarin",
+        "amount": "껍질 제거 후 40g"
+      },
+      {
+        "id": "macadamia_nuts",
+        "amount": "무첨가 마카다미아 5g"
+      },
+      {
+        "id": "pecans",
+        "amount": "무첨가 피칸 5g"
+      },
+      {
+        "id": "lactose_free_yogurt",
+        "amount": "무첨가 락토프리 요거트 40g"
+      }
+    ],
+    "steps": [
+      "귤을 까서 작은 조각으로 나눕니다.",
+      "마카다미아와 피칸을 잘게 다집니다.",
+      "라이스케이크 위에 요거트를 얇게 바릅니다.",
+      "귤과 견과를 나누어 올리고 바로 먹습니다."
+    ]
+  },
+  {
+    "id": "dragon-fruit-orange-pine-nut-yogurt",
+    "name": "용과 오렌지 잣 요거트",
+    "summary": "용과와 오렌지, 잣을 소량 곁들인 락토프리 요거트 간식입니다.",
+    "imageSrc": "/menus/dragon-fruit-orange-pine-nut-yogurt.webp",
+    "mainIngredientIds": [
+      "dragon_fruit",
+      "orange",
+      "pine_nuts"
+    ],
+    "ingredients": [
+      {
+        "id": "dragon_fruit",
+        "amount": "껍질 제거 후 40g"
+      },
+      {
+        "id": "orange",
+        "amount": "껍질 제거 후 40g"
+      },
+      {
+        "id": "pine_nuts",
+        "amount": "잣 5g"
+      },
+      {
+        "id": "lactose_free_yogurt",
+        "amount": "무첨가 락토프리 요거트 100g"
+      }
+    ],
+    "steps": [
+      "용과와 오렌지 껍질을 벗겨 한입 크기로 썹니다.",
+      "요거트를 작은 그릇에 담습니다.",
+      "과일을 각각 정해진 양만큼 올립니다.",
+      "잣을 소량 뿌립니다."
+    ]
+  },
+  {
+    "id": "pineapple-brazil-nut-quinoa",
+    "name": "파인애플 퀴노아 요거트볼",
+    "summary": "식힌 퀴노아에 파인애플과 잘게 다진 브라질너트를 곁들입니다.",
+    "imageSrc": "/menus/pineapple-brazil-nut-quinoa.webp",
+    "mainIngredientIds": [
+      "pineapple",
+      "quinoa",
+      "brazil_nuts"
+    ],
+    "ingredients": [
+      {
+        "id": "pineapple",
+        "amount": "껍질·심 제거 후 40g"
+      },
+      {
+        "id": "quinoa",
+        "amount": "마른 퀴노아 30g"
+      },
+      {
+        "id": "brazil_nuts",
+        "amount": "무첨가 브라질너트 3g"
+      },
+      {
+        "id": "lactose_free_yogurt",
+        "amount": "무첨가 락토프리 요거트 70g"
+      }
+    ],
+    "steps": [
+      "퀴노아를 씻어 물에 삶고 완전히 식힙니다.",
+      "파인애플을 작게 썰고 브라질너트를 잘게 다집니다.",
+      "식힌 퀴노아와 요거트를 섞습니다.",
+      "파인애플과 브라질너트를 소량 올립니다."
+    ]
+  },
+  {
+    "id": "chestnut-walnut-pumpkin-seed-porridge",
+    "name": "밤 호두 호박씨 쌀죽",
+    "summary": "잘 익힌 밤과 쌀밥을 부드럽게 끓이고 다진 견과를 조금 올립니다.",
+    "imageSrc": "/menus/chestnut-walnut-pumpkin-seed-porridge.webp",
+    "mainIngredientIds": [
+      "chestnuts",
+      "walnuts",
+      "pumpkin_seeds"
+    ],
+    "ingredients": [
+      {
+        "id": "chestnuts",
+        "amount": "껍질 제거한 삶은 밤 25g"
+      },
+      {
+        "id": "walnuts",
+        "amount": "무첨가 호두 5g"
+      },
+      {
+        "id": "pumpkin_seeds",
+        "amount": "무첨가 호박씨 5g"
+      },
+      {
+        "id": "rice",
+        "amount": "쌀밥 100g"
+      },
+      {
+        "id": "lactose_free_milk",
+        "amount": "무첨가 락토프리 우유 100ml"
+      }
+    ],
+    "steps": [
+      "삶은 밤을 작게 으깨고 호두와 호박씨를 잘게 다집니다.",
+      "냄비에 밥과 밤, 물 150ml를 넣어 부드럽게 끓입니다.",
+      "락토프리 우유를 넣고 약한 불에서 한 번 더 끓입니다.",
+      "다진 호두와 호박씨를 소량 올립니다."
+    ]
+  },
+  {
+    "id": "peanut-seed-popcorn",
+    "name": "땅콩 씨앗 팝콘 간식",
+    "summary": "무첨가 팝콘에 소량의 땅콩과 해바라기씨를 섞습니다.",
+    "imageSrc": "/menus/peanut-seed-popcorn.webp",
+    "mainIngredientIds": [
+      "popcorn_plain",
+      "peanuts",
+      "sunflower_seeds"
+    ],
+    "ingredients": [
+      {
+        "id": "popcorn_plain",
+        "amount": "이미 튀긴 무첨가 팝콘 15g"
+      },
+      {
+        "id": "peanuts",
+        "amount": "무첨가 땅콩 5g"
+      },
+      {
+        "id": "sunflower_seeds",
+        "amount": "무첨가 해바라기씨 3g"
+      }
+    ],
+    "steps": [
+      "마늘·양파·감미료 코팅이 없는 팝콘을 준비합니다.",
+      "땅콩과 해바라기씨를 마른 팬에 짧게 데우고 식힙니다.",
+      "견과와 씨앗을 팝콘에 골고루 섞습니다.",
+      "한 번에 먹을 분량을 작은 그릇에 담습니다."
+    ]
+  },
+  {
+    "id": "green-tea-soy-latte",
+    "name": "녹차 두유 라테",
+    "summary": "연하게 우린 녹차에 대두단백 기반 두유를 섞은 따뜻한 음료입니다.",
+    "imageSrc": "/menus/green-tea-soy-latte.webp",
+    "mainIngredientIds": [
+      "green_tea",
+      "soy_protein_milk"
+    ],
+    "ingredients": [
+      {
+        "id": "green_tea",
+        "amount": "연하게 우린 무첨가 녹차 100ml"
+      },
+      {
+        "id": "soy_protein_milk",
+        "amount": "통콩이 아닌 대두단백 기반 무첨가 두유 100ml"
+      }
+    ],
+    "steps": [
+      "녹차 티백 1개를 물에 짧게 우려 연한 녹차 100ml를 준비합니다.",
+      "대두단백 기반 두유를 끓어넘치지 않도록 따뜻하게 데웁니다.",
+      "녹차와 두유를 컵에 섞습니다.",
+      "뜨겁지 않게 식혀 마십니다."
+    ],
+    "note": "녹차에는 카페인이 있습니다. 개인의 카페인 반응을 확인하세요. 말차가 아닌 연하게 우린 녹차를 사용합니다."
+  },
+  {
+    "id": "rooibos-lactose-free-milk-tea",
+    "name": "루이보스 우유차",
+    "summary": "무첨가 루이보스 차와 락토프리 우유를 섞은 따뜻한 음료입니다.",
+    "imageSrc": "/menus/rooibos-lactose-free-milk-tea.webp",
+    "mainIngredientIds": [
+      "rooibos_tea",
+      "lactose_free_milk"
+    ],
+    "ingredients": [
+      {
+        "id": "rooibos_tea",
+        "amount": "치커리·과일 혼합 없는 루이보스 차 120ml"
+      },
+      {
+        "id": "lactose_free_milk",
+        "amount": "무첨가 락토프리 우유 80ml"
+      }
+    ],
+    "steps": [
+      "무첨가 루이보스 티백을 물에 우려 차 120ml를 준비합니다.",
+      "락토프리 우유를 따뜻하게 데웁니다.",
+      "차와 우유를 컵에 섞습니다.",
+      "뜨겁지 않게 식혀 마십니다."
+    ]
+  },
+  {
+    "id": "peppermint-lime-tea",
+    "name": "페퍼민트 라임차",
+    "summary": "무첨가 페퍼민트 차에 라임 과육을 소량 곁들입니다.",
+    "imageSrc": "/menus/peppermint-lime-tea.webp",
+    "mainIngredientIds": [
+      "peppermint_tea",
+      "lime"
+    ],
+    "ingredients": [
+      {
+        "id": "peppermint_tea",
+        "amount": "무첨가 페퍼민트 차 200ml"
+      },
+      {
+        "id": "lime",
+        "amount": "라임 과육 5g"
+      }
+    ],
+    "steps": [
+      "무첨가 페퍼민트 티백을 물에 우려 차 200ml를 준비합니다.",
+      "라임을 깨끗이 씻고 과육 5g을 준비합니다.",
+      "티백을 꺼낸 차에 라임을 넣습니다.",
+      "뜨겁지 않게 식혀 마십니다."
+    ]
+  },
+  {
+    "id": "coffee-almond-latte",
+    "name": "아몬드 음료 커피 라테",
+    "summary": "연한 블랙커피에 무가당 아몬드 음료를 섞습니다.",
+    "imageSrc": "/menus/coffee-almond-latte.webp",
+    "mainIngredientIds": [
+      "black_coffee",
+      "almond_milk"
+    ],
+    "ingredients": [
+      {
+        "id": "black_coffee",
+        "amount": "무첨가 블랙커피 80ml"
+      },
+      {
+        "id": "almond_milk",
+        "amount": "이눌린·꿀 없는 무가당 아몬드 음료 100ml"
+      }
+    ],
+    "steps": [
+      "무첨가 블랙커피를 연하게 내려 80ml 준비합니다.",
+      "무가당 아몬드 음료를 따뜻하게 데웁니다.",
+      "두 재료를 컵에 섞습니다.",
+      "뜨겁지 않게 식혀 마십니다."
+    ],
+    "note": "커피에는 카페인이 있습니다. 개인의 카페인 반응을 확인하세요. 아몬드 음료의 첨가 성분을 확인합니다."
+  }
+]

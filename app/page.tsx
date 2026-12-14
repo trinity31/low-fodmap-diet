@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
-import { foodItems, menus } from '../lib/catalog';
+import { menuFoods, menus } from '../lib/catalog';
 import { filterMenusByIngredients, getRecommendations } from '../lib/recommendation';
 import { Icon, type IconName } from '../components/icon';
 import { IngredientPills, MenuCard } from '../components/menu-card';
@@ -58,12 +58,12 @@ export default function Page() {
   const [hydrated, setHydrated] = useState(false);
   const { client: foodClient, snapshot: foodCatalog } = useFoodCatalog([...state.fridge, ...state.favorites], hydrated);
   const ingredientChoices = useMemo(() => foodCatalog.status === 'error'
-    ? [...new Map([...foodItems, ...foodCatalog.records].map((food) => [food.id, food])).values()]
+    ? [...new Map([...menuFoods, ...foodCatalog.records].map((food) => [food.id, food])).values()]
     : foodCatalog.records, [foodCatalog.records, foodCatalog.status]);
   const selectionFoods = useMemo(() => {
     const known = new Map(ingredientChoices.map((food) => [food.id, { id: food.id, name: food.name }]));
     for (const id of [...state.fridge, ...state.favorites]) {
-      if (!known.has(id)) known.set(id, { id, name: foodItems.find((food) => food.id === id)?.name ?? `${id} (저장된 재료)` });
+      if (!known.has(id)) known.set(id, { id, name: menuFoods.find((food) => food.id === id)?.name ?? `${id} (저장된 재료)` });
     }
     return [...known.values()];
   }, [ingredientChoices, state.fridge, state.favorites]);
@@ -248,7 +248,7 @@ export default function Page() {
               <div className="empty-state" role="status">
                 <Icon name="search" />
                 <h2>{filterAllIngredients ? '선택한 재료를 모두 포함하는 메뉴가 없어요' : '조건에 맞는 등록 메뉴가 없어요'}</h2>
-                <p>{filterAllIngredients ? '선택한 재료를 줄이거나 전체 추천을 선택해 주세요.' : '재료를 바꾸거나 전체 추천을 선택해 주세요. AI 메뉴 생성은 아직 준비 중입니다.'}</p>
+                <p>{filterAllIngredients ? '선택한 재료를 줄이거나 전체 추천을 선택해 주세요.' : '재료를 바꾸거나 전체 추천을 선택해 주세요.'}</p>
                 <button className="mode-btn is-active" type="button" onClick={() => selectFilterMode('none')}>
                   전체 추천 보기
                 </button>
@@ -272,7 +272,7 @@ export default function Page() {
 
         {tab === '식품 분류' && (
           <FoodCatalog client={foodClient} snapshot={foodCatalog} fridge={state.fridge} favorites={state.favorites}
-            onToggleFridge={toggleFridge} onToggleFavorite={toggleFavorite} fallback={foodItems} />
+            onToggleFridge={toggleFridge} onToggleFavorite={toggleFavorite} fallback={menuFoods} />
         )}
 
         {tab === '냉장고' && (

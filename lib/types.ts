@@ -20,4 +20,5 @@ export type Menu = {
   mainIngredientIds: string[];
   ingredients: RecipeIngredient[];
   steps: string[];
+  note?: string;
 };

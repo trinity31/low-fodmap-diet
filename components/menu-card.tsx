@@ -1,15 +1,15 @@
 import Image from 'next/image';
-import { foodItems } from '../lib/catalog';
+import { menuFoods } from '../lib/catalog';
 import type { Menu } from '../lib/types';
 import { Icon } from './icon';
 
-export function IngredientPills({ ids, foods = foodItems }: { ids: string[]; foods?: { id: string; name: string }[] }) {
+export function IngredientPills({ ids, foods = menuFoods }: { ids: string[]; foods?: { id: string; name: string }[] }) {
   const colors = ['mint', 'butter', 'sky', 'coral', 'lavender'];
   return (
     <>
       {ids.map((id, index) => (
         <span className={`ing-pill ing-${colors[index % colors.length]}`} key={id}>
-          {foods.find((food) => food.id === id)?.name ?? foodItems.find((food) => food.id === id)?.name ?? id}
+          {foods.find((food) => food.id === id)?.name ?? menuFoods.find((food) => food.id === id)?.name ?? id}
         </span>
       ))}
     </>

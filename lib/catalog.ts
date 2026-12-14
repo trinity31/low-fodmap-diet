@@ -1,4 +1,8 @@
 import type { FoodItem, Menu } from './types';
+import seedFoods from '../data/foods-seed.json';
+
+// Keep the legacy seed crosswalk separate from names used by the expanded menu catalog.
+export const menuFoods = seedFoods as FoodItem[];
 
 export const foodItems: FoodItem[] = [
   { id: 'rice', name: '쌀밥', category: '곡류', fodmap: '저포드맵', serving: '밥 1공기', note: '출처 검토 전 샘플 기준입니다.' },
