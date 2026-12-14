@@ -78,7 +78,7 @@ export function FoodCatalog({ client, snapshot, fridge, favorites, onToggleFridg
       </div>
       <div className="catalog-status" aria-live="polite">
         {snapshot.loading ? <p>DB에서 식품을 찾는 중…</p> : snapshot.status === 'ready' && <p>총 {snapshot.total}개</p>}
-        {snapshot.notice && <p>{snapshot.notice}</p>}
+        {snapshot.notice && <p className="catalog-notice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6" /></svg>{snapshot.notice}</p>}
       </div>
       {snapshot.error && <p className="warning" role="alert">{snapshot.error} {snapshot.status === 'error' && <>
         기존 오프라인 목록을 표시합니다. <button className="mode-btn" type="button" onClick={() => { void client.search(); }}>다시 시도</button>

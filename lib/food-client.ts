@@ -101,7 +101,7 @@ export class FoodCatalogClient {
       const body: unknown = await response.json();
       if (!response.ok) throw new Error(apiErrorMessage(body));
       if (!object(body) || body.accepted !== true || !nonempty(body.id)) return invalid();
-      if (revision === this.revision) this.update({ notice: '요청이 접수되었습니다. 관리자가 검토한 뒤 등록합니다.' });
+      if (revision === this.revision) this.update({ notice: '요청이 접수되었습니다' });
     } catch (error) {
       if (revision === this.revision) this.update({ error: error instanceof Error ? error.message : '추가 요청을 완료하지 못했어요.' });
     } finally { this.update({ requesting: false }); }
