@@ -1207,3 +1207,20 @@ h1 {
     scroll-behavior: auto !important;
   }
 }
+
+/* Catalog additions: retain the existing cards, colors and layout. */
+.food-search-form { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; max-width: 100%; }
+.food-search-form .search-box { min-width: 0; max-width: 100%; }
+.food-research-btn { white-space: nowrap; }
+.food-research-btn:disabled, .catalog-more:disabled { opacity: .5; cursor: not-allowed; }
+.catalog-status { margin: 10px 0 18px; color: var(--ink-secondary); font-size: 13px; line-height: 1.7; }
+.food-source { margin-top: 8px; color: var(--ink-secondary); font-size: 12px; line-height: 1.7; overflow-wrap: anywhere; }
+.food-source summary { cursor: pointer; width: fit-content; }
+.food-source p { margin-top: 6px; }
+.food-source ul { list-style: none; margin-top: 4px; }
+.food-source a { color: var(--ink-primary); text-underline-offset: 3px; }
+.catalog-more { margin: 10px 0 20px; }
+@media (max-width: 720px) {
+  .food-search-form { width: 100%; }
+  .food-search-form .search-box { width: 100%; }
+}

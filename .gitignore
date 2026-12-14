@@ -3,3 +3,7 @@ node_modules/
 *.tsbuildinfo
 .env*
 !.env.example
+.runtime/
+evidence/
+playwright-report/
+test-results/
