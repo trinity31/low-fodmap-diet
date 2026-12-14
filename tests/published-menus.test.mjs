@@ -15,3 +15,8 @@ test('published menu parsing and components preserve approved food names without
  assert.match(detail,/새 승인 재료/);assert.doesNotMatch(detail,/AI 생성 이미지/);
  for(const payload of [{items:[menu,menu],foods:[food]},{items:[{...menu,ingredients:[{id:'unknown',amount:'1g'}]}],foods:[food]},{items:[menu],foods:[{...food,fodmap:'고포드맵'}]}])assert.throws(()=>parsePublishedMenus(payload));
 });
+test('approved stored-image paths survive menu parsing while remote and private endpoints are rejected',()=>{
+ const src='/api/menu-images/11111111-2222-4333-8444-555555555555';
+ const parsed=parsePublishedMenus({items:[{...menu,imageSrc:src}],foods:[food]});assert.equal(parsed.items[0].imageSrc,src);
+ for(const imageSrc of ['https://evil.test/image.webp','/api/admin/menu-images/11111111-2222-4333-8444-555555555555','/api/foods','/api/menu-images/not-an-id'])assert.throws(()=>parsePublishedMenus({items:[{...menu,imageSrc}],foods:[food]}));
+});

@@ -4,10 +4,11 @@ import {sessionDigest,SESSION_SECONDS} from './admin-auth';
 import type {AdminFoodRequest} from '../admin-types';
 import type {FoodRecord} from '../food-types';
 import type {Menu} from '../types';
-import {recipeDraft} from '../recipe-validation';
+import {recipeDraft,menuImageSrc} from '../recipe-validation';
+import {recipeImageKey} from './menu-image-provider';
 
-type Row={id:string;query:string;request_count:number;status:AdminFoodRequest['status'];version:number;created_at:Date;updated_at:Date;food:AdminFoodRequest['food'];approved_food_id:string|null;recipe:AdminFoodRequest['recipe'];recipe_published:boolean;lease_until:Date|null;lease_kind:string|null};
-const dto=(r:Row):AdminFoodRequest=>({id:r.id,query:r.query,count:r.request_count,status:r.status,version:r.version,createdAt:r.created_at.toISOString(),updatedAt:r.updated_at.toISOString(),food:r.food,approvedFoodId:r.approved_food_id,recipe:r.recipe,recipePublished:r.recipe_published,generating:r.lease_kind==='recipe'&&!!r.lease_until&&r.lease_until.getTime()>Date.now(),processing:!!r.lease_until&&r.lease_until.getTime()>Date.now()});
+type Row={id:string;query:string;request_count:number;status:AdminFoodRequest['status'];version:number;created_at:Date;updated_at:Date;food:AdminFoodRequest['food'];approved_food_id:string|null;recipe:AdminFoodRequest['recipe'];recipe_published:boolean;lease_until:Date|null;lease_kind:string|null;image_draft_id:string|null;image_approved_id:string|null};
+const dto=(r:Row):AdminFoodRequest=>({id:r.id,query:r.query,count:r.request_count,status:r.status,version:r.version,createdAt:r.created_at.toISOString(),updatedAt:r.updated_at.toISOString(),food:r.food,approvedFoodId:r.approved_food_id,recipe:r.recipe,recipePublished:r.recipe_published,generating:r.lease_kind==='recipe'&&!!r.lease_until&&r.lease_until.getTime()>Date.now(),imaging:r.lease_kind==='image'&&!!r.lease_until&&r.lease_until.getTime()>Date.now(),processing:!!r.lease_until&&r.lease_until.getTime()>Date.now(),imageDraftId:r.image_draft_id,imageApprovedId:r.image_approved_id});
 
 export class AdminRepository {
  constructor(readonly foods:FoodRepository){}
@@ -23,6 +24,9 @@ export class AdminRepository {
    lease_token TEXT,lease_kind TEXT,lease_until TIMESTAMPTZ)`);
   await tx.query('CREATE TABLE IF NOT EXISTS fodmap_admin_sessions (token_hash TEXT PRIMARY KEY,password_version TEXT NOT NULL,expires_at TIMESTAMPTZ NOT NULL)');
   await tx.query('CREATE TABLE IF NOT EXISTS fodmap_admin_limits (key TEXT PRIMARY KEY,count INTEGER NOT NULL,expires_at TIMESTAMPTZ NOT NULL)');
+  await tx.query(`CREATE TABLE IF NOT EXISTS fodmap_menu_images (id TEXT PRIMARY KEY,request_id TEXT NOT NULL REFERENCES fodmap_requests(id),recipe_key TEXT NOT NULL,bytes BYTEA NOT NULL,mime_type TEXT NOT NULL,model TEXT NOT NULL,prompt TEXT NOT NULL,created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,published_at TIMESTAMPTZ)`);
+  await tx.query('ALTER TABLE fodmap_requests ADD COLUMN IF NOT EXISTS image_draft_id TEXT REFERENCES fodmap_menu_images(id)');
+  await tx.query('ALTER TABLE fodmap_requests ADD COLUMN IF NOT EXISTS image_approved_id TEXT REFERENCES fodmap_menu_images(id)');
   });
  }
  async limit(key:string,max:number,seconds:number,tx?:Queryable):Promise<void>{
@@ -101,11 +105,13 @@ export class AdminRepository {
    await tx.query("UPDATE fodmap_requests SET status='rejected',version=version+1,updated_at=CURRENT_TIMESTAMP WHERE id=$1",[id]);
   });
  }
- async beginWork(id:string,version:number,kind:'food'|'recipe'){
+ async beginWork(id:string,version:number,kind:'food'|'recipe'|'image'){
   const token=randomUUID();
   const item=await this.change(id,version,async(item,tx)=>{
-   if(kind==='food'?!!item.approvedFoodId:(!item.approvedFoodId||item.food?.fodmap!=='저포드맵'||item.recipePublished))throw new Error('conflict');
-   await tx.query("UPDATE fodmap_requests SET lease_token=$2,lease_kind=$3,lease_until=CURRENT_TIMESTAMP+INTERVAL '120 seconds',status=CASE WHEN $3='food' THEN 'researching' ELSE status END,version=version+1,updated_at=CURRENT_TIMESTAMP WHERE id=$1",[id,token,kind]);
+   if(kind==='food'&&item.approvedFoodId)throw new Error('conflict');
+   if(kind==='recipe'&&(!item.approvedFoodId||item.food?.fodmap!=='저포드맵'||item.recipePublished))throw new Error('conflict');
+   if(kind==='image'&&(!item.approvedFoodId||!item.recipe))throw new Error('conflict');
+   await tx.query("UPDATE fodmap_requests SET lease_token=$2,lease_kind=$3,lease_until=CURRENT_TIMESTAMP+$4*INTERVAL '1 second',status=CASE WHEN $3='food' THEN 'researching' ELSE status END,version=version+1,updated_at=CURRENT_TIMESTAMP WHERE id=$1",[id,token,kind,kind==='image'?360:120]);
   });
   return {item,token};
  }
@@ -120,8 +126,11 @@ export class AdminRepository {
   const r=await this.db.query<{record:FoodRecord}>("SELECT record FROM fodmap_foods WHERE record->>'fodmap'='저포드맵' ORDER BY record->>'name'");return r.rows.map(row=>row.record);
  }
  async finishRecipe(id:string,token:string,recipe:Menu){
-  const r=await this.db.query('UPDATE fodmap_requests SET recipe=$3::jsonb,recipe_published=FALSE,lease_token=NULL,lease_kind=NULL,lease_until=NULL,version=version+1,updated_at=CURRENT_TIMESTAMP WHERE id=$1 AND lease_token=$2 RETURNING id',[id,token,JSON.stringify(recipe)]);
-  if(!r.rows.length)throw new Error('conflict');return this.get(id);
+  return this.db.transaction(async tx=>{
+   await tx.query('SELECT id FROM fodmap_mutex WHERE id=1 FOR UPDATE');
+   const r=await tx.query('UPDATE fodmap_requests SET recipe=$3::jsonb,recipe_published=FALSE,image_draft_id=NULL,image_approved_id=NULL,lease_token=NULL,lease_kind=NULL,lease_until=NULL,version=version+1,updated_at=CURRENT_TIMESTAMP WHERE id=$1 AND lease_token=$2 RETURNING id',[id,token,JSON.stringify(recipe)]);
+   if(!r.rows.length)throw new Error('conflict');await this.pruneImageDrafts(id,tx);return this.get(id,tx);
+  });
  }
  async saveRecipe(id:string,version:number,value:unknown,publish=false){
   return this.change(id,version,async(item,tx)=>{
@@ -129,8 +138,15 @@ export class AdminRepository {
    // Re-read classifications inside the publication transaction, not from browser choices.
    const r=await tx.query<{record:FoodRecord}>("SELECT record FROM fodmap_foods WHERE record->>'fodmap'='저포드맵'");
    const recipe=recipeDraft(value,r.rows.map(row=>row.record),item.approvedFoodId,item.recipe.id);
-   await tx.query('UPDATE fodmap_requests SET recipe=$2::jsonb,recipe_published=$3,version=version+1,updated_at=CURRENT_TIMESTAMP WHERE id=$1',[id,JSON.stringify(recipe),publish]);
+   const unchanged=recipeImageKey(recipe)===recipeImageKey(item.recipe);
+   if(unchanged&&item.imageApprovedId)recipe.imageSrc=menuImageSrc(item.imageApprovedId);
+   await tx.query('UPDATE fodmap_requests SET recipe=$2::jsonb,recipe_published=$3,image_draft_id=$4,image_approved_id=$5,version=version+1,updated_at=CURRENT_TIMESTAMP WHERE id=$1',[id,JSON.stringify(recipe),publish,unchanged?item.imageDraftId:null,unchanged?item.imageApprovedId:null]);
+   if(publish&&unchanged&&item.imageApprovedId)await tx.query('UPDATE fodmap_menu_images SET published_at=COALESCE(published_at,CURRENT_TIMESTAMP) WHERE id=$1',[item.imageApprovedId]);
+   await this.pruneImageDrafts(id,tx);
   });
+ }
+ async pruneImageDrafts(id:string,tx:Queryable){
+  await tx.query('DELETE FROM fodmap_menu_images i WHERE i.request_id=$1 AND i.published_at IS NULL AND NOT EXISTS(SELECT 1 FROM fodmap_requests r WHERE r.image_draft_id=i.id OR r.image_approved_id=i.id)',[id]);
  }
  async published(){
   const r=await this.db.query<{recipe:Menu}>('SELECT recipe FROM fodmap_requests WHERE recipe_published=TRUE ORDER BY created_at,id');
