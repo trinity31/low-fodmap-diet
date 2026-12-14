@@ -18,6 +18,11 @@ test('image generation uses one compressed WebP and recipe ingredients without a
  assert.equal(recipeImageKey({...recipe,imageSrc:'/api/menu-images/changed',note:'다른 안내'}),recipeImageKey(recipe));
  assert.notEqual(recipeImageKey({...recipe,name:'다른 메뉴'}),recipeImageKey(recipe));
 });
+test('image API account access, billing and rate errors are distinct and never expose provider messages',async()=>{
+ for(const [status,code,expected] of [[403,'organization_unverified','image_access_required'],[429,'insufficient_quota','image_quota_exceeded'],[429,'rate_limit_exceeded','image_rate_limited']]){
+  await assert.rejects(()=>generateMenuImage(recipe,foods,{OPENAI_API_KEY:'synthetic'},async()=>Response.json({error:{code,message:'private-provider-detail'}},{status})),error=>error.message===expected&&!error.message.includes('private-provider-detail'));
+ }
+});
 test('image failures, malformed binary and missing ingredients never produce an asset or retry automatically',async()=>{
  for(const body of [{data:[{url:'https://evil.test/image.webp'}]},{data:[{b64_json:Buffer.from('<svg/>').toString('base64')}]},{data:[]},{data:[{b64_json:bytes.toString('base64')},{b64_json:bytes.toString('base64')}]}]){
   let calls=0;await assert.rejects(()=>generateMenuImage(recipe,foods,{OPENAI_API_KEY:'synthetic'},async()=>{calls++;return Response.json(body);}));assert.equal(calls,1);

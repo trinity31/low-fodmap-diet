@@ -2,10 +2,10 @@
 import {useId,useState} from 'react';
 import type {Menu} from '../lib/types';
 
-export function RecipeReviewForm({recipe,foods,target,busy,onAction}:{recipe:Menu;foods:{id:string;name:string}[];target:string;busy:boolean;onAction:(action:'saveRecipe'|'publishRecipe',recipe:Menu)=>void}){
+export function RecipeReviewForm({recipe,foods,target,busy,onAction,onDirtyChange}:{recipe:Menu;foods:{id:string;name:string}[];target:string;busy:boolean;onAction:(action:'saveRecipe'|'publishRecipe',recipe:Menu)=>void;onDirtyChange?:()=>void}){
  const [draft,setDraft]=useState(recipe),[steps,setSteps]=useState(recipe.steps.join('\n')),[reviewed,setReviewed]=useState(false);
  const id=useId();
- function update(patch:Partial<Menu>){setDraft(previous=>({...previous,...patch}));setReviewed(false);}
+ function update(patch:Partial<Menu>){setDraft(previous=>({...previous,...patch}));setReviewed(false);onDirtyChange?.();}
  const payload=()=>({...draft,steps:steps.split('\n').map(step=>step.trim()).filter(Boolean)});
  const unused=foods.filter(food=>!draft.ingredients.some(ingredient=>ingredient.id===food.id));
  return <form className="admin-review" onSubmit={event=>{event.preventDefault();onAction('saveRecipe',payload());}}><fieldset disabled={busy}>
@@ -23,7 +23,7 @@ export function RecipeReviewForm({recipe,foods,target,busy,onAction}:{recipe:Men
   </div>)}
   <button className="mode-btn" type="button" disabled={!unused.length||draft.ingredients.length>=16} onClick={()=>update({ingredients:[...draft.ingredients,{id:unused[0].id,amount:''}]})}>재료 추가</button>
   <div className="admin-fields">
-   <label className="admin-wide" htmlFor={`${id}-steps`}>조리 순서, 한 줄에 한 단계<textarea id={`${id}-steps`} required rows={7} maxLength={8000} value={steps} onChange={e=>{setSteps(e.target.value);setReviewed(false);}}/></label>
+   <label className="admin-wide" htmlFor={`${id}-steps`}>조리 순서, 한 줄에 한 단계<textarea id={`${id}-steps`} required rows={7} maxLength={8000} value={steps} onChange={e=>{setSteps(e.target.value);setReviewed(false);onDirtyChange?.();}}/></label>
    <label className="admin-wide" htmlFor={`${id}-note`}>주의사항<textarea id={`${id}-note`} rows={3} maxLength={1500} value={draft.note??''} onChange={e=>update({note:e.target.value})}/></label>
   </div>
   <label className="admin-check"><input type="checkbox" checked={reviewed} onChange={e=>setReviewed(e.target.checked)}/>재료와 분량, 조리법을 검토했습니다.</label>

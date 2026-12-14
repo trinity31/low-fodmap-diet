@@ -1319,3 +1319,8 @@ h1 {
 .admin-ingredient label { display: grid; gap: 8px; }
 .admin-page input:disabled, .admin-page select:disabled { background: #f4f4f3; color: #555; }
 @media (max-width: 600px) { .admin-ingredient { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .admin-ingredient button { grid-column: 2; justify-self: end; } }
+.admin-image-review { margin: 24px 0; padding-top: 24px; border-top: 1px solid var(--hairline-strong); }
+.admin-image-review h3 { font-size: 20px; margin-bottom: 12px; }
+.admin-image-preview { margin: 16px 0; max-width: 640px; }
+.admin-image-preview img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 16px; background: var(--mint-soft); }
+.admin-image-preview figcaption { margin-top: 10px; color: var(--ink-secondary); font-size: 13px; line-height: 1.7; }
