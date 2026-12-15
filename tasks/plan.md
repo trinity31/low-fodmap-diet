@@ -1,6 +1,6 @@
 # 속편한끼 토스 미니앱 전환 계획
 
-상태: 웹 공개 API·미니앱 구현·자동 검사·브라우저 검증 완료. 사용자가 토스 테스트 버전 `20261215-12`의 테스트 완료와 심사 제출을 요청했다. 최초 심사 자료를 준비했으며 토스 필수 확약 동의 대기 중이다. 아직 심사·출시는 진행하지 않았다. [제출안](../docs/toss-review-submission.md), [검증 기록](../docs/toss-miniapp-verification.md).
+상태: 사용자 테스트와 운영자 확약 동의를 마친 `20261215-12` 버전의 최초 심사 제출 완료. 앱 정보 `IN_REVIEW`, 번들 `REVIEWING`으로 확인했다. 승인 대기 중이며 라이브 출시는 하지 않았다. [제출 기록](../docs/toss-review-submission.md), [검증 기록](../docs/toss-miniapp-verification.md).
 
 작성일: 2026-12-15, Asia/Seoul.
 
