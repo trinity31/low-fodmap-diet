@@ -17,7 +17,7 @@ export function Home(props:Props){
   return <>
     <PageTitle title="오늘, 속편한 한 끼" description="먹고 싶은 메뉴를 골라보세요."/>
     <section className="filters" aria-label="메뉴 재료 필터">
-      <div className="filter-modes" role="group" aria-label="추천 기준">{([['none','전체 메뉴'],['fridge','냉장고 재료'],['favorites','좋아하는 재료'],['ingredients','재료 직접 선택']] as const).map(([value,label])=><button key={value} className={mode===value?'is-active':''} aria-pressed={mode===value} onClick={()=>props.onMode(value)}>{label}</button>)}</div>
+      <div className="filter-modes" role="group" aria-label="추천 기준">{([['none','전체'],['fridge','냉장고'],['favorites','즐겨찾기'],['ingredients','직접선택']] as const).map(([value,label])=><button key={value} className={mode===value?'is-active':''} aria-pressed={mode===value} onClick={()=>props.onMode(value)}>{label}</button>)}</div>
       {mode==='ingredients'?<div className="ingredient-picker">
         <p>선택한 재료가 <strong>모두 들어간 메뉴</strong>를 찾아요.</p>
         <SearchField aria-label="추천할 재료 검색" placeholder="재료 이름을 검색해 보세요" value={query} onChange={event=>setQuery(event.target.value)} onDeleteClick={()=>setQuery('')}/>
