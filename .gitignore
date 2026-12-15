@@ -9,3 +9,7 @@ playwright-report/
 test-results/
 .vercel
 .env*.local
+miniapp/dist/
+miniapp/*.ait
+miniapp/.ait/
+miniapp/.apps-in-toss/

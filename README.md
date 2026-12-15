@@ -11,6 +11,10 @@ npm run dev
 
 검사: `npm test`, `npm run typecheck`, `npm run build`. 실행 환경에서 Turbopack이 포트 생성 제한으로 실패하면 `npm run build -- --webpack`으로 검사할 수 있습니다.
 
+## 토스 미니앱
+
+`miniapp/`에 별도 React 18·Vite·앱인토스 SDK 프런트엔드를 구현했습니다. 기존 공개 API·DB·사진을 재사용하며 웹 관리자 화면은 유지합니다. [실행 안내](miniapp/README.md), [검증 기록과 실기기 확인 항목](docs/toss-miniapp-verification.md)을 참고하세요.
+
 ## 디자인 원본과 에셋
 
 - 원본: [Juice 디자인](https://designs.tryjuice.ai/h/Ojl3AwZ0ZO1RRvM6hsrroDjA_sCQmJR3PTFp9cLjDnE/design.html)
