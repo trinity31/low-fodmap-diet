@@ -5,6 +5,7 @@ import {reviewedFood} from './admin-validation';
 import {generateRecipe} from './recipe-provider';
 import {AdminImageRepository} from './admin-image-repository';
 import {authConfigured,clientIdentity,passwordVersion,sameSiteRequest,sessionCookie,sessionToken,verifyPassword} from './admin-auth';
+import {publicRequestOrigin} from './public-api';
 
 const failures={invalid_request:[400,'입력 내용을 확인해 주세요.'],unauthorized:[401,'관리자 로그인이 필요합니다.'],forbidden:[403,'허용되지 않은 요청입니다.'],rate_limited:[429,'요청 한도에 도달했습니다. 잠시 후 다시 시도해 주세요.'],configuration_required:[503,'서버 설정이 필요합니다.'],already_exists:[409,'이미 등록된 식품입니다. 다시 검색해 주세요.'],not_found:[404,'요청을 찾을 수 없습니다.'],conflict:[409,'다른 작업으로 내용이 변경되었습니다. 목록을 새로고침해 주세요.'],provider_failed:[502,'조사 또는 생성 결과를 검증하지 못했습니다. 다시 시도해 주세요.'],image_access_required:[503,'이미지 API 인증 또는 모델 사용 권한을 확인해 주세요.'],image_quota_exceeded:[503,'이미지 API의 결제 잔액 또는 사용 한도를 확인해 주세요.'],image_rate_limited:[429,'이미지 제공자의 요청 한도에 도달했습니다. 잠시 후 다시 시도해 주세요.'],image_provider_failed:[502,'이미지 생성 결과를 확인하지 못했습니다. 다시 시도해 주세요.'],image_timeout:[504,'이미지 생성 시간이 초과되었습니다. 잠시 후 목록을 확인해 주세요.']} as const;
 type Failure=keyof typeof failures;
@@ -43,7 +44,8 @@ export function createAdminHandlers({repository,env,transport}:{repository:Admin
   }catch(error){return adminError(error);}},
   async sessionDELETE(request:Request){try{origin(request);await repository.logout(sessionToken(request));return adminJson({authenticated:false},200,{'Set-Cookie':sessionCookie('',env,true)});}catch(error){return adminError(error);}},
   async requestsPOST(request:Request){try{
-   origin(request);const data=await jsonBody(request,1024);
+   if(!publicRequestOrigin(request,env))throw new Error('forbidden');
+   const data=await jsonBody(request,1024);
    if(Object.keys(data).length!==1||typeof data.query!=='string'||!/[가-힣]/u.test(data.query))throw new Error('invalid_request');
    const id=await repository.request(data.query,clientIdentity(request,env));return adminJson({accepted:true,id},202);
   }catch(error){return adminError(error);}},

@@ -1,4 +1,5 @@
-import {handleAdminRequest} from '../../../lib/server/food-runtime';
+import {handlePublicRequest,handlePublicOptions} from '../../../lib/server/food-runtime';
 export const runtime='nodejs';
 export const dynamic='force-dynamic';
-export const GET=(request:Request)=>handleAdminRequest('menusGET',request);
+export const GET=(request:Request)=>handlePublicRequest('menusGET',request);
+export const OPTIONS=(request:Request)=>handlePublicOptions('GET',request);

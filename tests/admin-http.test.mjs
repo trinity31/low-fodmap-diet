@@ -2,6 +2,21 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {setup,request,password} from './helpers/admin-context.mjs';
 
+test('Toss can submit public food requests without gaining administrator write access',async()=>{
+ let calls=0;const c=await setup(async()=>{calls++;throw new Error('unexpected provider call');});
+ try{
+  const cookie=await c.login();
+  for(const origin of ['https://low-fodmap-diet.apps.tossmini.com','https://low-fodmap-diet.private-apps.tossmini.com']){
+   const response=await c.handlers.requestsPOST(request('/api/food-requests',{query:'토스 검증 재료'},'',origin));
+   assert.equal(response.status,202);
+   assert.equal((await response.json()).accepted,true);
+   assert.equal((await c.handlers.sessionPOST(request('/api/admin/session',{password},'',origin))).status,403);
+   assert.equal((await c.handlers.actionPOST(request('/api/admin/requests',{action:'research',id:'any',version:1},cookie,origin))).status,403);
+  }
+  assert.equal((await c.repository.list(0)).total,1);assert.equal(calls,0);
+ }finally{await c.close();}
+});
+
 test('public requests never dispatch AI; unauthorized and cross-origin admin operations fail closed',async()=>{
  let calls=0;const c=await setup(async()=>{calls++;throw new Error('should not call provider');});
  try {

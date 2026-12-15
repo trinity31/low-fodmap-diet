@@ -4,6 +4,7 @@ import {FoodRepository,openDatabase,type Database,type Environment} from './food
 import {createFoodHandlers,errorResponse} from './food-http';
 import {AdminRepository} from './admin-repository';
 import {createAdminHandlers,adminError} from './admin-http';
+import {publicApiResponse,publicApiOptions} from './public-api';
 
 type Runtime={db:Database;handlers:ReturnType<typeof createFoodHandlers>;admin:ReturnType<typeof createAdminHandlers>};
 let pending:Promise<Runtime>|undefined;
@@ -33,6 +34,12 @@ export async function handleAdminRequest(method:keyof ReturnType<typeof createAd
 }
 export async function handleFoodRequest(method:'GET'|'POST',request:Request):Promise<Response> {
  try{return await (await getRuntime()).handlers[method](request);}catch{return errorResponse('configuration_required');}
+}
+export function handlePublicRequest(action:'foodsGET'|'menusGET'|'requestsPOST',request:Request):Promise<Response>{
+ return publicApiResponse(request,environment(),()=>action==='foodsGET'?handleFoodRequest('GET',request):handleAdminRequest(action,request));
+}
+export function handlePublicOptions(method:'GET'|'POST',request:Request):Response{
+ return publicApiOptions(request,environment(),method);
 }
 /** Explicit lifecycle shutdown, also used by local persistence tests. Never exposed as an HTTP operation. */
 export async function closeFoodRuntime():Promise<void> {

@@ -1,4 +1,5 @@
-import {handleFoodRequest} from '../../../lib/server/food-runtime';
+import {handlePublicRequest,handlePublicOptions} from '../../../lib/server/food-runtime';
 export const runtime='nodejs';
 export const dynamic='force-dynamic';
-export async function GET(request:Request):Promise<Response> {return handleFoodRequest('GET',request);}
+export const GET=(request:Request)=>handlePublicRequest('foodsGET',request);
+export const OPTIONS=(request:Request)=>handlePublicOptions('GET',request);
