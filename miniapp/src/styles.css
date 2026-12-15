@@ -258,6 +258,7 @@ a {
 .result-count {
   font-size:0.875rem;
   color:var(--muted);
+  text-align:right;
   margin-bottom:16px;
 }
 
