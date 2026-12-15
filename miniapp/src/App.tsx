@@ -27,7 +27,7 @@ export function App(){
   const toggleSaved=(id:string)=>personalStore.toggle('savedMenus',id);
   return <>
     <a href="#main" className="skip-link">본문으로 바로가기</a>
-    <main id="main" className={route.menuId?'app-content detail-content':route.tab==='home'?'app-content home-content':'app-content'}>
+    <main id="main" className={route.menuId?'app-content detail-content':route.tab==='home'?'app-content home-content':route.tab==='foods'?'app-content food-content':'app-content'}>
       {personal.status==='loading'&&<p className="connection-status" role="status">저장한 목록을 확인하고 있어요…</p>}
       {personal.status==='error'&&<Notice onRetry={()=>void personalStore.connect()}>내 목록을 연결하지 못했어요. 메뉴와 식품 정보는 계속 볼 수 있어요.</Notice>}
       {personal.saveError&&<Notice onRetry={()=>void personalStore.retrySave()}>변경한 목록을 저장하지 못했어요. 앱을 닫기 전에 다시 시도해 주세요.</Notice>}

@@ -452,12 +452,25 @@ a {
   height:23px;
 }
 
+.food-content {
+  padding-top:14px;
+}
+
+.food-content .page-heading {
+  margin-bottom:12px;
+}
+
 .food-search {
-  margin-bottom:20px;
+  margin-bottom:10px;
 }
 
 .food-search>div {
   margin:0;
+}
+
+/* This page owns the search section spacing instead of SearchField's default padding. */
+.food-search .tds-mobile-search-field>div:first-child {
+  padding:0;
 }
 
 .request-button {
@@ -474,7 +487,7 @@ a {
 }
 
 .catalog-status {
-  margin-bottom:12px;
+  margin-bottom:6px;
   font-size:0.875rem;
   color:var(--muted);
 }
@@ -497,9 +510,16 @@ a {
   height:20px;
 }
 
+.food-list {
+  display:grid;
+  gap:12px;
+}
+
 .food-row {
-  padding:22px 0;
-  border-bottom:1px solid var(--line);
+  min-width:0;
+  padding:16px;
+  border:1px solid #d8dfe3;
+  border-radius:16px;
 }
 
 .food-row-heading {
@@ -511,7 +531,7 @@ a {
 
 .food-row h2 {
   min-width:0;
-  font-size:1.0625rem;
+  font-size:1.59375rem;
   font-weight:650;
   letter-spacing:-.3px;
   line-height:1.5;
@@ -835,7 +855,7 @@ a {
   .food-list {
     display:grid;
     grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:0 28px;
+    gap:16px;
   }
   .floating-tabs {
     bottom:calc(20px + var(--bottom-space));
