@@ -661,11 +661,16 @@ a {
   margin:16px 0;
 }
 
-.selection-cta .recommend-button {
+.app-content .recommend-button {
   min-height:56px;
   border:1px solid #bce9d9;
   background:var(--mint);
   color:var(--mint-ink);
+}
+
+.app-content[data-tab='fridge'],
+.app-content[data-tab='favorites'] {
+  padding-top:14px;
 }
 
 .app-content[data-tab='fridge'] .page-heading,
