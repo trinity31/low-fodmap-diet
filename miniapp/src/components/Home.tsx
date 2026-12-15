@@ -4,6 +4,7 @@ import type {Menu} from '../../../lib/types';
 import {selectHomeMenus,type FilterMode} from '../home-menus';
 import {normalizeFoodQuery} from '../../../lib/food-client';
 import {MenuCard} from './MenuCard';
+import {BackToTop} from './BackToTop';
 import {Empty,Icon,PageTitle,type NamedFood} from './shared';
 
 export type {FilterMode} from '../home-menus';
@@ -29,5 +30,6 @@ export function Home(props:Props){
     </section>
     <p className="result-count">메뉴 {results.length}개</p>
     {results.length?<div className="menu-grid">{results.map((menu,index)=><MenuCard key={menu.id} menu={menu} foods={foods} saved={savedMenus.includes(menu.id)} disabled={disabled} eager={index===0} onOpen={()=>props.onOpen(menu.id)} onSave={()=>props.onSave(menu.id)}/>)}</div>:emptySelection?<section className="home-empty"><Empty title={mode==='fridge'?'냉장고에 담아둔 재료가 없어요.':'즐겨찾기에 담아둔 재료가 없어요.'} action="식품 분류에서 추가하기" onAction={props.onFoodSearch}>식품 분류에서 추가해 주세요.</Empty></section>:<Empty title={mode==='ingredients'&&!selected.length?'재료를 선택해 주세요':'조건에 맞는 메뉴가 없어요'} action={mode==='ingredients'&&selected.length?'전체 메뉴 보기':'식품 찾아보기'} onAction={()=>mode==='ingredients'&&selected.length?props.onMode('none'):props.onFoodSearch()}>재료를 바꾸거나 다른 메뉴를 살펴보세요.</Empty>}
+    <BackToTop/>
   </>;
 }
