@@ -1,6 +1,6 @@
 import {useCallback,useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {closeMiniapp,initialURL,subscribeBack} from './platform';
-import {isRouteState,initialRoute,routePath,type Route,type RouteState,type Tab} from './navigation';
+import {isRouteState,initialRoute,routePath,backAction,type Route,type RouteState,type Tab} from './navigation';
 
 export function useNavigation(){
   const [route,setRoute]=useState<Route>({tab:'home'}),[error,setError]=useState('');
@@ -14,9 +14,12 @@ export function useNavigation(){
     setRoute(next);
   },[]);
   const back=useCallback(()=>{
-    if(isRouteState(history.state)&&history.state.depth>0)history.back();
+    const action=backAction(current.current,history.state);
+    if(action==='history')history.back();
+    else if(action==='parent')apply({tab:current.current.tab},true);
+    else if(action==='home')apply({tab:'home'},true);
     else void closeMiniapp().catch(()=>setError('화면을 닫지 못했어요. 상단 닫기 버튼을 이용해 주세요.'));
-  },[]);
+  },[apply]);
   useEffect(()=>{
     const previous=history.scrollRestoration;history.scrollRestoration='manual';
     if(isRouteState(history.state))setRoute(history.state.route);

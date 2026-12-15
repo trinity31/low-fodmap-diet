@@ -25,3 +25,8 @@ export function isRouteState(value:unknown):value is RouteState{
     (state.route.menuId===undefined||typeof state.route.menuId==='string'&&state.route.menuId.length<=80)&&
     (state.route.query===undefined||typeof state.route.query==='string'&&state.route.query.length<=80);
 }
+
+export function backAction(route:Route,state:unknown):'history'|'parent'|'home'|'close'{
+  if(route.menuId)return isRouteState(state)&&state.depth>0?'history':'parent';
+  return route.tab==='home'?'close':'home';
+}
