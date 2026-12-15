@@ -15,7 +15,7 @@ export function Home(props:Props){
   const results=useMemo(()=>mode==='ingredients'?filterMenusByIngredients(menus,selected):getRecommendations(menus,filterIds,11,menus.length).items,[menus,mode,selected,filterIds]);
   const candidates=[...foods.values()].filter(food=>!selected.includes(food.id)&&normalizeFoodQuery(food.name).includes(normalizeFoodQuery(query))).slice(0,query?30:12);
   return <>
-    <PageTitle title="오늘, 속편한 한 끼" description="먹고 싶은 메뉴를 골라보세요."/>
+    <PageTitle title="오늘, 속편한 한 끼"/>
     <section className="filters" aria-label="메뉴 재료 필터">
       <div className="filter-modes" role="group" aria-label="추천 기준">{([['none','전체'],['fridge','냉장고'],['favorites','즐겨찾기'],['ingredients','직접선택']] as const).map(([value,label])=><button key={value} className={mode===value?'is-active':''} aria-pressed={mode===value} onClick={()=>props.onMode(value)}>{label}</button>)}</div>
       {mode==='ingredients'?<div className="ingredient-picker">

@@ -30,6 +30,6 @@ export function MenuPhoto({src,name,eager=false}:{src:string;name:string;eager?:
   useEffect(()=>setFailed(false),[src]);
   return <div className="menu-photo">{failed||src==='/menus/recipe-placeholder.svg'?<div className="photo-placeholder"><svg viewBox="0 0 80 64" aria-hidden="true"><path d="M10 26h60c0 20-12 29-30 29S10 46 10 26Z"/><path d="M22 17c-5-7 5-6 0-13m18 13c-5-7 5-6 0-13m18 13c-5-7 5-6 0-13"/></svg><span>{failed?'사진을 불러오지 못했어요':'사진 준비 중'}</span></div>:<img src={imageUrl(src)} alt={`${name} AI 생성 이미지`} width={960} height={640} loading={eager?'eager':'lazy'} decoding="async" onError={()=>setFailed(true)}/>}{!failed&&src!=='/menus/recipe-placeholder.svg'&&<span className="photo-credit">AI 생성 이미지</span>}</div>;
 }
-export function PageTitle({title,description}:{title:string;description:string}){
-  return <header className="page-heading"><h1 tabIndex={-1}>{title}</h1><p>{description}</p></header>;
+export function PageTitle({title,description}:{title:string;description?:string}){
+  return <header className="page-heading"><h1 tabIndex={-1}>{title}</h1>{description&&<p>{description}</p>}</header>;
 }
